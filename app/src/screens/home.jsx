@@ -1,8 +1,10 @@
 import { useState } from 'preact/hooks';
-import { S, root, hid, act, go, m, total, afterBills, spending, period, prevPeriod, catInfo, matchTx, upcoming, useF, toast, helpGo, allSpendCats, session, notify, done } from '../store.js';
+import { mc, inEur, fxTotal, potsTotal, savedTotal, here, elsewhere, S, root, hid, act, go, m, total, afterBills, spending, period, prevPeriod, catInfo, matchTx, upcoming, useF, toast, helpGo, allSpendCats, session, notify, done } from '../store.js';
 import { TopBar, Screen, Card, Row, Rows, H2, Btn, LinkBtn, Note, Icon, TxRow, Bar, Empty, Field, Proto, eur, plain } from '../ui.jsx';
 import { day, longDay, TODAY, shortDate, plural, lev } from '../lib.js';
 import { FEATURES } from '../find.js';
+import { bankNote } from './link.jsx';
+import { list as words } from '../lib.js';
 
 const fit = (txt) => ({ '--n': Math.max(txt.length, 7) }); // very large amounts shrink, never "…" (HOME-E6)
 export const Attention = ({ all }) => {
@@ -12,9 +14,9 @@ export const Attention = ({ all }) => {
   return <section class="sec"><H2>Needs attention</H2>{shown.map((n) => <Card key={n.id} tone={n.kind === 'sec' ? 'warnish' : ''}><Row plainRow icon={n.icon} name={hid(n.title)} note={hid(n.text)} /><Btn kind="second" small onClick={() => { act(() => { const x = s.notifs.find((y) => y.id === n.id); if (x) x.read = true; }); openNotif(n); }}>{n.action}</Btn></Card>)}
     {!all && items.length > 3 && <LinkBtn onClick={() => go('messages')}>See {items.length - 3} more</LinkBtn>}</section>;
 };
-const ORDER = { sec: 0, request: 1, bills: 2, budget: 3 };
-const ICON = { sec: 'ShieldAlert', request: 'HandCoins', bills: 'ReceiptText', budget: 'ChartColumn', in: 'ArrowDownLeft', out: 'ArrowUpRight', doc: 'FileText', card: 'CreditCard' };
-const ACT = { sec: 'Check it now', request: 'Answer', bills: 'See the bills', budget: 'See my budget', doc: 'Add money', card: 'See what to do' };
+const ORDER = { sec: 0, out: 0.5, request: 1, bills: 2, budget: 3 };
+const ICON = { sec: 'ShieldAlert', request: 'HandCoins', bills: 'ReceiptText', budget: 'ChartColumn', in: 'ArrowDownLeft', out: 'ArrowUpRight', doc: 'FileText', card: 'CreditCard', save: 'PiggyBank' };
+const ACT = { sec: 'Check it now', request: 'Answer', bills: 'See the bills', budget: 'See my budget', doc: 'Add money', card: 'See what to do', save: 'See it', in: 'See it', out: 'See it' };
 export const notifIcon = (k) => ICON[k] || 'Bell';
 export const attention = () => S().notifs.filter((n) => n.attention && !n.done).sort((a, b) => (ORDER[a.kind] ?? 5) - (ORDER[b.kind] ?? 5)).map((n) => ({ ...n, icon: ICON[n.kind] || 'Bell', action: n.action || ACT[n.kind] || 'Open' }));
 export const openNotif = (n) => {
@@ -35,13 +37,15 @@ export function Home() {
   return <div class="screen hero-top">
     <div class="hero"><TopBar tab home />
       <div><h1 class="say" tabIndex={-1}>Hello {s.details.preferred}, you have</h1><div class="sumline"><div class="sum" style={fit(t)}>{t}</div><button class="link" onClick={() => act(() => { s.hidden = !s.hidden; })} aria-pressed={s.hidden}><Icon n={s.hidden ? 'Eye' : 'EyeOff'} s={22} />{s.hidden ? 'Show amounts' : 'Hide'}</button></div>
-        {a.shared && !s.street && <p>Includes {a.shared.broken ? 'no amount from your shared account, because it can\'t be loaded' : `${m(a.shared.bal)} you share with ${a.shared.with}`}.</p>}</div>
+        {a.shared && !s.street && <p>Includes {a.shared.broken ? 'no amount from your shared account, because it can\'t be loaded' : `${m(a.shared.bal)} you share with ${a.shared.with}`}.</p>}{s.banks.length > 0 && !s.street && <p>At Plainly {m(here())}, at other banks {m(elsewhere())}.</p>}</div>
       <div class="acts four">{[['Send', 'Send', 'send'], ['Request', 'HandCoins', 'request'], ['Add money', 'Plus', 'add-money'], ['Card', 'CreditCard', 'cards']].map(([l, i, r]) => <button key={r} class="act" onClick={() => go(r)}><Icon n={i} s={26} />{l}</button>)}</div>
     </div>
     {s.call && <Note kind="warn" icon="PhoneOff" title="We are not calling you right now. Hang up."><p>Plainly never asks for your passcode, or asks you to move money to keep it safe.</p><Btn kind="danger" small onClick={() => go('scam-help')}>Get help now</Btn></Note>}
     {s.manual && <Note title="We're checking your photo"><p>This takes up to 1 working day. You can already use your account.</p></Note>}
     {a.main.bal <= 0 && !empty && <Note title={a.main.bal < 0 ? `Your main account is ${eur(a.main.bal)}` : 'Your main account is at €0.00'}><p>You can add money at any time. There is no fee.</p><Btn small onClick={() => go('add-money')}>Add money</Btn>{s.id === 'nina' && <LinkBtn onClick={() => go('reset')}>Or reset the prototype</LinkBtn>}</Note>}
-    <section class="sec"><h2 class={simple ? 'sr' : ''}>Your accounts</h2><Rows>{Object.values(a).filter((x) => !s.street || x.id === 'main').map((x) => <Row key={x.id} icon={x.id === 'shared' ? 'Users' : 'Wallet'} name={x.name} note={x.broken ? 'Last known amount, today at 09:15. Not in the total.' : x.id === 'shared' ? `With ${x.with}` : 'Yours only'} right={m(x.bal)} onClick={() => go('account', { acc: x.id })} />)}</Rows>{a.shared?.broken && <Btn kind="second" small onClick={() => act(() => { a.shared.broken = false; toast('Shared account loaded.'); })}>Try again</Btn>}</section>
+    <section class="sec"><h2 class={simple ? 'sr' : ''}>Your accounts</h2><Rows>{Object.values(a).filter((x) => !s.street || x.id === 'main').map((x) => <Row key={x.id} icon={x.id === 'shared' ? 'Users' : 'Wallet'} name={x.name} note={x.broken ? 'Last known amount, today at 09:15. Not in the total.' : x.id === 'shared' ? `With ${x.with}` : 'Yours only'} right={m(x.bal)} onClick={() => go('account', { acc: x.id })} />)}
+        {!s.street && <>{Object.keys(s.cur).length > 0 && <Row icon="Coins" name="Other currencies" note={words(Object.entries(s.cur).map(([c, x]) => mc(c, x.bal)))} right={m(fxTotal())} onClick={() => go('currencies')} />}{(s.pots.length > 0 || s.save.open || s.fixed.length > 0) && <Row icon="PiggyBank" name="Savings and pots" note={words([s.pots.length && plural(s.pots.length, 'pot'), (s.save.open || s.fixed.length) && 'savings'].filter(Boolean))} right={m(potsTotal() + savedTotal())} onClick={() => go('grow')} />}
+          {s.banks.map((b) => <Row key={b.id} icon="Building2" name={b.name} note={bankNote(b)} right={m(b.accs.reduce((x, y) => x + y.bal, 0))} onClick={() => go('bank', { id: b.id })} />)}{s.young && <Row icon="School" name={`${s.young.first}'s account`} note={s.young.st === 'wait' ? 'Waiting for the other parent' : 'Not in your total'} right={s.young.st === 'open' ? m(s.young.bal) : undefined} onClick={() => go('young')} />}<Row icon="Plus" name="Add an account" note="Currency, pot, savings, child, other bank" onClick={() => go('add-account')} /></>}</Rows>{a.shared?.broken && <Btn kind="second" small onClick={() => act(() => { a.shared.broken = false; toast('Shared account loaded.'); })}>Try again</Btn>}</section>
     {empty && <section class="sec"><H2>Three first steps</H2><Rows><Row icon="Plus" name="Add money" note="By transfer or by card" onClick={() => go('add-money')} /><Row icon="CreditCard" name="Order a card" note="Your virtual card works already" onClick={() => go('cards')} /><Row icon="BookOpen" name="Look around" note="Short tours, with practice amounts" onClick={() => go('tours')} /></Rows></section>}
     {simple ? <>{blocks.attention}{blocks.latest}</> : s.homeOrder.filter((k) => !s.homeHide.includes(k)).map((k) => blocks[k])}
     {!simple && !empty && <Btn kind="second" icon="SlidersHorizontal" onClick={() => go('home-edit')}>Arrange Home</Btn>}
@@ -58,6 +62,7 @@ export function HomeEdit() {
     <Proto items={[!!s.accounts.shared && ["A balance can't be loaded", () => { act(() => { s.accounts.shared.broken = true; }); go('home'); }], ['A very large balance', () => { act(() => { s.accounts.main.bal += 98765432100; }); toast('Reset brings the normal amount back.'); go('home'); }], ['No regular payday', () => { act(() => { s.payday = null; }); go('home'); }]]} />
   </Screen>;
 }
+export const AddAccount = () => { const s = S(); return <Screen title="Add an account" sub="All of these have no monthly fee."><Rows><Row icon="PiggyBank" name="Pot" note="Put money aside for something" onClick={() => go('pot-new')} /><Row icon="Percent" name="Savings account" note="Earn interest, take money out at any time" onClick={() => go('savings')} /><Row icon="Lock" name="Fixed savings" note="A higher rate, for 6 to 24 months" onClick={() => go('fixed-new')} /><Row icon="Coins" name="Another currency" note="Pounds, dollars and 5 more" onClick={() => go('currency-open')} /></Rows><H2>With others</H2><Rows><Row icon="Users" name="Shared account" note={s.accounts.shared ? `You have one with ${s.accounts.shared.with}` : 'For home costs, with someone you trust'} onClick={() => go('shared-open')} /><Row icon="School" name="Account for your child" note="Ages 10 to 17" onClick={() => go('young')} /></Rows><H2>From somewhere else</H2><Rows><Row icon="Building2" name="Account at another bank" note="See it here, next to the rest" onClick={() => go('banks')} /></Rows></Screen>; };
 export function AfterBills() {
   const s = S(), ab = afterBills();
   return <Screen title={`${m(ab.left)} after your bills`} sub={ab.payday ? `This is what's left in your main account until payday, ${longDay(ab.payday)}.` : 'This covers the next 30 days, because we see no regular payday.'}>

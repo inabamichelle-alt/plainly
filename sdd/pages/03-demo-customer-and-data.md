@@ -117,7 +117,7 @@ Each contact leads to a different path, so visitors can meet the edge cases natu
 | Marta Silva | PT50 0002 0123 1234 5678 9015 4 | Her bank can't check the name right now |
 | Riverside Rentals | ES91 2100 0418 4502 0005 1332 | Name does not match. Triggers the scam check |
 | Lucas Peeters | Phone number only | Not registered for phone payments. Offers a link instead |
-| Priya Nair | United Kingdom, GB29 NWBK 6016 1331 9268 19 | Payment in pounds (Stage 2) |
+| Priya Nair | United Kingdom, sort code 60-16-13, account number 31926819 | Payment in pounds (Stage 2) |
 | Dirk Maes | NL91 ABNA 0417 1643 00 | The transfer is returned after sending: account closed |
 | Ines Gruber | AT61 1904 3002 3457 3201 | Not saved, offered as an example. Her bank can't receive instant payments |
 | Sean Byrne | IE29 AIBK 9311 5212 3456 78 | Not saved, offered as an example. His bank refuses the transfer |
@@ -156,6 +156,33 @@ All invented and all fixed. The app calls them "example rates".
 | Swedish krona | 11.00 |
 | Japanese yen | 160 |
 | Brazilian real | 5.80 |
+
+## Extra details for Stage 2
+
+These were needed to build currencies, travel and savings. No earlier figure changed.
+
+| Detail | Value |
+| --- | --- |
+| Where the pounds come from | £412.25 from Priya Nair on 16 March 2027, "Your part of the cottage, returned" |
+| Where the dollars come from | $154.00 from Hudson Craft Museum on 9 February 2027, "Online talk in January" |
+| Past trips to the United Kingdom | London on 12 March 2027 (€25.00), and Bath from 16 to 18 October 2026 (€110.00: Nordrail €86.00 and Priory Books €24.00) |
+| Interest earned in 2026 | €187.40 on the savings account, and €0.00 on fixed savings, which are paid at the end |
+| Tomas's salary, for splitting by income | €2,460.00 a month. Nina's part is 54% and his is 46% |
+| Example child for the Young account | Mila Keller, 12, born 4 May 2014 |
+| Accounts at Banque Horizon | Current account ending in 8810 (€1,830.40) and savings book ending in 4027 (€2,400.00) |
+| Company that no payment can reach | Meridian Export House, an invented name, for INTL-E6 |
+
+**Lowest and highest rate of the year,** for the charts in CURR-7. Each chart ends at today's rate.
+
+| €1.00 equals | Lowest | Highest |
+| --- | --- | --- |
+| British pound | 0.83 | 0.87 |
+| US dollar | 1.04 | 1.14 |
+| Swiss franc | 0.93 | 0.98 |
+| Polish zloty | 4.17 | 4.36 |
+| Swedish krona | 10.80 | 11.45 |
+| Japanese yen | 153 | 167 |
+| Brazilian real | 5.55 | 6.15 |
 
 ## Investments (Stage 3)
 

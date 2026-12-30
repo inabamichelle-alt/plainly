@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { S, root, act, go, back, toast, useF, notify, resetAll, ask, later, addTx, top, enterNina, startAlex, copy } from '../store.js';
+import { S, salaryIn, root, act, go, back, toast, useF, notify, resetAll, ask, later, addTx, top, enterNina, startAlex, copy } from '../store.js';
 import { Screen, Card, Row, Rows, H2, Btn, LinkBtn, Note, Icon, Field, KV, Proto, Done, eur, Empty, plain, openModal, Chips } from '../ui.jsx';
 import { day, longDay, TODAY, addWorking, uid, plural } from '../lib.js';
 import { startCheck } from './safe.jsx';
@@ -12,14 +12,17 @@ export const TOPICS = [
   ['Cards', 'CreditCard', [['How do I freeze my card?', 'Open Cards and press Freeze card. You can undo it at any time.', 'cards', 'Go to my card'], ['Why was my card declined?', 'Usually because it is frozen, a limit was reached, or that part of the world is switched off.', 'card-where', 'See where it works'], ['My card is lost', 'Freeze it first. If you are sure it is gone, block it and get a new one.', 'card-replace', 'Replace my card']]],
   ['My account', 'UserRound', [['Where is my IBAN?', 'At the top of My account. Press Copy to share it.', 'account-details', 'See my IBAN'], ['How do I make the text bigger?', 'Open My account, then Display.', 'display', 'Change text size'], ['How do I change my address?', 'Open My account, then Personal details.', 'personal-details', 'Change my details']]],
   ['Bills', 'ReceiptText', [['How do I stop a company from taking money?', 'Open Direct debits, choose the company and press "Stop this company". Your contract with them continues.', 'mandates', 'See direct debits'], ['How do I pay a bill?', 'Open Payments, then Pay a bill. Scan the code or type the details.', 'pay-bill', 'Pay a bill']]],
+  ['Other countries', 'Globe', [['How do I send money to another country?', 'Open Payments, then Send abroad. Choose the country first. You see the fee, the rate and the day it arrives before you send.', 'abroad', 'Send abroad'], ['What does it cost to convert money?', '0.5% of the amount, at least €0.50. Paying by card in another currency has no fee.', 'convert', 'Convert money'], ['What should I do before a trip?', 'Open Travel and choose the country. You get a short checklist for your card, cash, insurance and mobile data.', 'trip-new', 'Prepare a trip']]],
+  ['Pots and savings', 'PiggyBank', [['What is the difference between a pot and savings?', "A pot puts money aside for a goal, and earns no interest. Savings earn interest, and you can take the money out at any time.", 'save-compare', 'Compare savings'], ['How do I save automatically?', 'Open Grow and choose a pot. You can save a fixed amount, a share of your salary, or round up card payments.', 'grow', 'Go to Grow'], ['Can I close fixed savings early?', 'Yes. It costs 90 days of interest, and never more than you earned. The amount you saved always comes back in full.', 'grow', 'See my savings']]],
+  ['Shared money', 'Users', [['How do I open a shared account?', 'Send an invitation. Both of you confirm who you are, and both sign.', 'shared-open', 'Shared account'], ['Can my child have an account?', 'Yes, from 10 to 17. You set the rules, and your child has their own card.', 'young', 'Young account'], ['Can I see my other bank here?', 'Yes. You approve it on the page of the other bank, for 180 days. We can only look.', 'banks', 'Other banks']]],
 ];
-const HERE = { cards: 1, 'card-where': 1, 'card-pin': 1, send: 0, payments: 0, bills: 3, mandates: 3, 'my-account': 2, 'personal-details': 2 };
+const HERE = { abroad: 4, currencies: 4, convert: 4, travel: 4, trip: 4, grow: 5, pot: 5, savings: 5, fixed: 5, shared: 6, young: 6, banks: 6, cards: 1, 'card-where': 1, 'card-pin': 1, send: 0, payments: 0, bills: 3, mandates: 3, 'my-account': 2, 'personal-details': 2 };
 export function Help({ from }) {
   const f = useF({ q: '', open: '' }), q = plain(f.q.trim()), order = HERE[from] !== undefined ? [TOPICS[HERE[from]], ...TOPICS.filter((_, i) => i !== HERE[from])] : TOPICS;
   const l = order.map(([t, i, a]) => [t, i, a.filter((x) => !q || q.split(/\s+/).every((w) => plain(x[0] + x[1]).includes(w)))]).filter((x) => x[2].length);
   return <Screen title="Help"><Btn icon="MessageCircle" onClick={() => go('ask')}>Ask Plainly</Btn><Btn kind="second" icon="ShieldAlert" onClick={() => go('emergency')}>Something's wrong, I need help now</Btn><Field label="Search help" type="search" value={f.q} onInput={(v) => f.set({ q: v })} />
     {l.length ? l.map(([t, i, a]) => <section class="sec" key={t}><H2>{t}</H2><div class="rows card">{a.map((x) => <div key={x[0]} class="qa"><button class="row" aria-expanded={f.open === x[0]} onClick={() => f.set({ open: f.open === x[0] ? '' : x[0] })}><span class="txt"><strong>{x[0]}</strong></span><Icon n={f.open === x[0] ? 'ChevronUp' : 'ChevronDown'} /></button>{f.open === x[0] && <div class="qa-a"><p>{x[1]}</p><Btn small kind="second" onClick={() => go(x[2])}>{x[3]}</Btn></div>}</div>)}</div></section>) : <Empty text="No help page matches."><Btn onClick={() => go('ask', { q: f.q })}>Ask Plainly</Btn><Btn kind="second" onClick={() => go('write')}>Send us a question</Btn></Empty>}
-    <H2>More help</H2><Rows><Row icon="Play" name="Guided tours" note="Learn by doing, with practice amounts" onClick={() => go('tours')} /><Row icon="BookOpen" name="Word list" note="60 banking words in one sentence each" onClick={() => go('glossary')} /><Row icon="Phone" name="Lost card or fraud: speak to a person" onClick={() => go('phones')} /><Row icon="Mail" name="Make a complaint" onClick={() => go('complaint')} /><Row icon="ShieldCheck" name="Is this message really from Plainly?" onClick={() => go('phishing')} /><Row icon="Accessibility" name="Accessibility" note="How easy the app is to use for everyone" onClick={() => go('accessibility')} /><Row icon="HeartHandshake" name="Money is tight" note="What can wait, and who can help" onClick={() => go('debt-help')} /></Rows></Screen>;
+    <H2>More help</H2><Rows><Row icon="Play" name="Guided tours" note="Learn by doing, with practice amounts" onClick={() => go('tours')} /><Row icon="BookOpen" name="Word list" note={`${GLOSSARY.length} banking words in one sentence each`} onClick={() => go('glossary')} /><Row icon="Phone" name="Lost card or fraud: speak to a person" onClick={() => go('phones')} /><Row icon="Mail" name="Make a complaint" onClick={() => go('complaint')} /><Row icon="ShieldCheck" name="Is this message really from Plainly?" onClick={() => go('phishing')} /><Row icon="Accessibility" name="Accessibility" note="How easy the app is to use for everyone" onClick={() => go('accessibility')} /><Row icon="HeartHandshake" name="Money is tight" note="What can wait, and who can help" onClick={() => go('debt-help')} /></Rows></Screen>;
 }
 export const Phones = () => <Screen title="Speak to a person" sub="For emergencies, day and night."><Phone what="Lost or stolen card" num="+32 2 555 01 11" /><Phone what="Fraud and scams" num="+32 2 555 01 12" /><Btn kind="danger" icon="ShieldAlert" onClick={() => go('emergency')}>Stop everything now</Btn></Screen>;
 export const Phishing = () => <Screen title="Is this message really from Plainly?"><Card><h2>We never</h2><ul class="list"><li>Ask for your passcode, PIN or a code</li><li>Send a link to sign in</li><li>Threaten to close your account today</li></ul></Card><Card><h2>If you're not sure</h2><p>Don't press anything in the message. Open this app and look in Messages. If it's not there, it's not from us.</p></Card><Btn onClick={() => go('report-scam')}>Report a fake message</Btn><Btn kind="second" onClick={() => go('messages')}>See my messages</Btn></Screen>;
@@ -33,11 +36,13 @@ export function ComplaintStatus({ id }) {
   return <Screen title={c.late ? 'We need more time' : 'Your complaint'} sub={c.id}><Card><KV k="You wrote" v={c.t} /><KV k="Answer by" v={longDay(addWorking(TODAY, c.late ? 35 : 15))} /></Card>{c.late && <Note title="We're sorry for the delay">We're waiting for another company. You get an answer in 35 working days at most.</Note>}<Card><h2>If you don't agree with our answer</h2><p>In Belgium, you can go to Ombudsfin, the independent ombudsman for financial services. It's free.</p></Card>{!c.late && <Proto items={[['Still open after 15 working days', () => act(() => { c.late = true; })]]} />}</Screen>;
 }
 const G = `Account holder|The person whose name is on the account.
+Account information|Letting one bank show what you have at another bank.
 Available balance|The money you can use now, with payments on their way already taken off.
 Balance|How much money is in an account.
+Bank holiday|A day when banks don't process standard transfers.
+Before tax|The amount you earn before the state takes its part.
 Beneficiary|The person or company you're paying.
 BIC|A code that identifies the bank, not the account.
-Bank holiday|A day when banks don't process standard transfers.
 Booking date|The day a payment is recorded on your account.
 Budget|The amount you plan to spend in a period.
 Cash withdrawal|Taking banknotes out of a cash machine.
@@ -46,6 +51,7 @@ Chip|The small metal square on a card that keeps its data safe.
 Close match|A name that is almost the same as the real one on the account.
 Complaint|Telling the bank that something went wrong, so that it must answer.
 Contactless|Paying by holding a card or phone near the machine.
+Conversion|Changing money from one currency to another.
 Credit card|A card you use now and pay back later.
 Credit transfer|Another name for sending money to an account.
 Currency|The money of a country, such as euros or pounds.
@@ -53,10 +59,14 @@ Daily limit|The most you can spend or send in one day.
 Debit card|A card that takes the money from your account at once.
 Debt adviser|A person who helps you organise what you owe.
 Deposit guarantee|A protection that returns your money if a bank fails, up to €100,000 in the European Union.
+Digital SIM|A SIM card inside the phone, with no plastic. Also called eSIM.
 Direct debit|A permission you give a company to take money from your account.
 Dispute|Asking your bank to check a card payment and try to get the money back.
+Easy access|Savings you can take out at any time.
+Emergency cash|Money you can collect abroad when your card is lost.
 Exchange rate|How much of one currency you get for another.
 Fee|The price of a service.
+Fixed savings|Money you leave for a set time, at a rate that doesn't change.
 Fraud|Tricking someone to take their money.
 Freeze|Switching a card off for a while. You can undo it.
 IBAN|The full number of your account, which people use to pay you.
@@ -66,6 +76,7 @@ Instant transfer|A transfer that arrives in seconds, at any time of any day.
 Interest|Money you earn on savings, or pay on a loan.
 Joint account|An account that belongs to two or more people.
 Limit|The most you can spend, send or withdraw.
+Local currency|The money used in the country where you are.
 Magnetic strip|The dark line on the back of a card, read by older machines.
 Mandate|The permission behind a direct debit.
 Merchant|A shop or company that takes payments.
@@ -74,26 +85,38 @@ Ombudsman|An independent person who settles complaints for free.
 One-time card|A virtual card that stops working after one purchase.
 Overdraft|Spending more than you have in the account.
 Passcode|The 6 digits that open the app.
+Payday|The day your salary arrives.
 Payee|Another word for the person or company you're paying.
 Payment link|A web address that lets someone pay you.
-Payday|The day your salary arrives.
 Phishing|A fake message that tries to steal your codes or money.
 PIN|The 4 digits you use with your card.
+Pocket money|A regular amount a parent gives a child.
+Pot|Money put aside for one goal, without another account.
 Power of attorney|A legal document that lets someone act for you.
 Proof of account|A document that shows the account is yours.
 QR code|A square pattern that a phone can read.
 Reference|A number or text that tells a company which bill you're paying.
 Refund|Money a shop gives back.
 Repeating payment|A fixed amount you send regularly. Some banks call it a standing order.
+Roaming|Using your phone plan in another country.
+Rounding up|Paying the next whole euro and saving the difference.
+Routing number|The 9 digits that identify a bank in the United States.
+Sanctions|Rules that forbid payments to some people, companies or countries.
+Savings rate|How much interest your savings earn in a year.
 Scam|A trick to make you pay or share a code.
 Security code|The 3 digits you need to pay online by card.
+Sent back|A transfer that returns because the other bank couldn't use it.
 SEPA|The system that makes euro payments between European countries work like payments at home.
+Shared costs|What people who live together pay for together.
+Sort code|The 6 digits that identify a bank branch in the United Kingdom.
 Standard transfer|A transfer that takes 1 working day.
 Statement|A list of everything that came in and went out in a period.
 Subscription|A service you pay for regularly.
+Term|How long fixed savings last.
 Transaction|Any movement of money in or out.
 Trusted contact|A person you marked as safe to pay.
 Virtual card|A card that exists only in the app.
+Withholding tax|Tax the bank takes from your interest and gives to the state.
 Working day|Any day from Monday to Friday that isn't a bank holiday.`;
 export const GLOSSARY = G.split('\n').map((l) => l.split('|'));
 export function Glossary() { const f = useF({ q: '' }), l = GLOSSARY.filter((x) => plain(x[0]).includes(plain(f.q.trim()))); return <Screen title="Word list" sub={`${GLOSSARY.length} words, in one sentence each.`}><Field label="Find a word" type="search" value={f.q} onInput={(v) => f.set({ q: v })} />{l.length ? <Card><dl class="gl">{l.map(([w, d]) => <div key={w}><dt>{w}</dt><dd>{d}</dd></div>)}</dl></Card> : <Empty text="This word isn't in the list."><Btn onClick={() => go('ask', { q: `What does ${f.q} mean?` })}>Ask Plainly</Btn></Empty>}</Screen>; }
@@ -114,11 +137,11 @@ export const situations = () => {
   const s = S(), card = s.cards.find((c) => c.status === 'active' && !c.virtual) || s.cards.find((c) => c.status === 'active'), home = () => go('home'), N = s.id === 'nina';
   return [
     line(1, 'ArrowDownLeft', 'Money arrives from Amélie', '€25.00, for lunch', () => { act(() => { const t = addTx({ name: 'Amélie Laurent', amt: 2500, cat: 'transfer', type: 'transfer', person: N ? 'amelie' : undefined, ref: 'Lunch' }); notify({ kind: 'in', title: 'You received €25.00', text: 'From Amélie Laurent: Lunch', go: ['tx', { id: t.id }] }); }); home(); }),
-    line(2, 'CreditCard', 'A card payment is declined', 'See why, and fix it', () => { act(() => { const c = card, frozen = c.frozen, short = !frozen && c.regions.Asia, r = frozen ? 'frozen' : short ? 'funds' : 'region', amt = short ? -(s.accounts.main.bal + 1240) : -3200; const t = addTx({ name: 'Kyoto Paper', amt, status: 'declined', reason: r, region: 'Asia', cat: 'shopping', type: 'card', card: c.last4, place: 'Online, Japan', raw: 'KYOTO PAPER CO' }); notify({ kind: 'sec', title: `${eur(-amt)} was declined`, text: `Kyoto Paper. ${{ frozen: 'Your card is frozen.', funds: "You're €12.40 short for this payment.", region: 'Your card is switched off for Asia.' }[r]} Nothing was taken.`, go: r === 'frozen' ? ['cards'] : r === 'funds' ? ['add-money'] : ['card-where', { id: c.id }], action: { frozen: 'Unfreeze my card', funds: 'Add money', region: 'Allow Asia' }[r], attention: true, ref: 'region' }); }); home(); }, !card && 'You have no working card right now.'),
+    line(2, 'CreditCard', 'A card payment is declined', 'See why, and fix it', () => { act(() => { const c = card, frozen = c.frozen, short = !frozen && c.regions.Asia, r = frozen ? 'frozen' : short ? 'funds' : 'region', amt = short ? -(s.accounts.main.bal + 1240) : -3200; const t = addTx({ name: 'Kyoto Paper', amt, status: 'declined', reason: r, region: 'Asia', cat: 'shopping', type: 'card', card: c.last4, place: 'Online, Japan', raw: 'KYOTO PAPER CO' }); notify({ kind: 'sec', title: `${eur(-amt)} was declined`, text: `Kyoto Paper. ${{ frozen: 'Your card is frozen.', funds: "You're €12.40 short for this payment.", region: 'Your card is switched off for Asia.' }[r]} Nothing was taken.`, go: r === 'frozen' ? ['cards'] : r === 'funds' ? ['add-money'] : ['region-trip', { region: 'Asia', card: c.id }], action: { frozen: 'Unfreeze my card', funds: 'Add money', region: 'Allow Asia' }[r], attention: true, ref: 'region' }); }); home(); }, !card && 'You have no working card right now.'),
     line(3, 'ShieldAlert', 'A suspicious purchase needs checking', '€349.00 in Warsaw', () => { startCheck(); home(); }, s.check && !s.check.answer ? 'A purchase is already waiting for your answer.' : !card && 'You have no working card right now.'),
     line(4, 'PhoneOff', 'A caller claims to be from Plainly', 'See how Home warns you', () => { act(() => { s.call = true; }); home(); }, s.call && 'The warning is already on Home.'),
     line(5, 'WifiOff', root.offline ? 'The internet comes back' : 'The internet drops', root.offline ? 'Switch it back on' : 'Money actions stop, the rest works', () => { act((x, r) => { r.offline = !r.offline; r.offAt = '10:30'; if (!r.offline) toast('You are back online.'); }); }),
-    line(6, 'Briefcase', 'Payday arrives', '€2,940.00 from Musée du Canal', () => { act(() => { const t = addTx({ name: 'Musée du Canal', amt: s.salary, cat: 'salary', type: 'transfer', ref: 'Salary' }); s.payday = '2027-04-27'; s.paid = true; notify({ kind: 'in', title: 'Your salary arrived', text: '€2,940.00 from Musée du Canal. A week early, for this demo.', go: ['tx', { id: t.id }] }); }); home(); }, !N ? "Alex's employer isn't set up. Try it with Nina." : s.paid && 'The salary already arrived.'),
+    line(6, 'Briefcase', 'Payday arrives', '€2,940.00 from Musée du Canal', () => { act(() => { const { t, put } = salaryIn(); s.payday = '2027-04-27'; s.paid = true; notify({ kind: 'in', title: 'Your salary arrived', text: `€2,940.00 from Musée du Canal. A week early, for this demo.${put ? ` ${eur(put)} went to your pots.` : ''}`, go: ['tx', { id: t.id }] }); }); home(); }, !N ? "Alex's employer isn't set up. Try it with Nina." : s.paid && 'The salary already arrived.'),
     line(7, 'ReceiptText', 'A bill is higher than usual', 'Energy asks for €38.00 more', () => { act(() => higherBill()); home(); }, !N ? 'Alex has no bills yet. Try it with Nina.' : s.situations.bill && 'The energy bill is already higher.'),
     line(8, 'Smartphone', 'The phone is lost', 'Sign in on another phone', () => { act((x, r) => { s.situations.phone = true; s.devices = [{ id: 'this', name: 'New phone', where: 'Brussels', last: 'Now' }, { id: 'lost', name: 'Lost phone', where: 'Brussels', last: 'Today, 09:50', lost: true }, ...s.devices.filter((d) => d.id === 'tablet')]; r.signed = false; r.newPhone = true; r.nav = [{ r: 'home', p: {}, f: {} }]; }); }, s.situations.phone && 'The phone was already lost.'),
   ];
@@ -127,7 +150,7 @@ export const runSituation = (x) => { if (x.why) return ask({ title: 'Not availab
 export const reset = () => ask({ title: 'Start again?', text: 'Every change you made is removed, and Nina\'s account goes back to how it was.', ok: 'Reset the prototype', cancel: 'Keep my changes' }).then((y) => { if (y) { resetAll(true); root.signed = true; toast('The prototype is as good as new.'); } });
 export const Situations = () => <Screen title="Try a situation" sub="Each one plays a scripted event, so you can see how Plainly reacts."><Rows>{situations().map((x) => <Row key={x.id} icon={x.icon} name={x.title} note={x.why || x.text} onClick={() => runSituation(x)} />)}</Rows><Btn kind="second" icon="RotateCcw" onClick={reset}>Reset everything</Btn></Screen>;
 export function ResetPage() { return <Screen title="Reset the prototype" sub="Every change you made is removed, and Nina's account goes back to how it was."><Btn icon="RotateCcw" onClick={reset}>Reset the prototype</Btn><Btn kind="ghost" onClick={back}>Keep my changes</Btn></Screen>; }
-export const AboutText = () => <><p>Plainly is a fictitious bank, designed for people from 20 to 75. It has no real money, no real customers and no real AI.</p><Card><h2>The idea</h2><p>Most banks make people work to understand their own money. Here, every screen says what is happening, what it costs and what comes next.</p></Card><Card><h2>What to look at first</h2><ul class="list"><li>Send money to someone new, and watch the name check</li><li>Pay Riverside Rentals, and meet the scam check</li><li>Freeze the card</li><li>Ask Plainly a question</li></ul></Card><Card><h2>How it was made</h2><p>Designed by Michelle Inaba, written as a full specification first, then built with AI. Every feature has its use cases and its edge cases.</p><p style="overflow-wrap:anywhere">Postcodes come from GeoNames (CC BY 4.0) and address and phone number formats from Google's public data (libphonenumber-js, MIT license).</p><a class="link" href="https://michelleinaba.framer.website/" target="_blank" rel="noopener">See the portfolio</a></Card><Card><h2>Your privacy</h2><p>What you do stays in this browser. Nothing is sent anywhere. Please don't type real bank details.</p></Card></>;
+export const AboutText = () => <><p>Plainly is a fictitious bank, designed for people from 20 to 75. It has no real money, no real customers and no real AI.</p><Card><h2>The idea</h2><p>Most banks make people work to understand their own money. Here, every screen says what is happening, what it costs and what comes next.</p></Card><Card><h2>What to look at first</h2><ul class="list"><li>Send money to someone new, and watch the name check</li><li>Pay Riverside Rentals, and meet the scam check</li><li>Send pounds to Priya in the United Kingdom</li><li>Open the Lisbon trip pot in Grow</li><li>Ask Plainly a question</li></ul></Card><Card><h2>How it was made</h2><p>Designed by Michelle Inaba, written as a full specification first, then built with AI. Every feature has its use cases and its edge cases.</p><p style="overflow-wrap:anywhere">Postcodes come from GeoNames (CC BY 4.0) and address and phone number formats from Google's public data (libphonenumber-js, MIT license).</p><a class="link" href="https://michelleinaba.framer.website/" target="_blank" rel="noopener">See the portfolio</a></Card><Card><h2>Your privacy</h2><p>What you do stays in this browser. Nothing is sent anywhere. Please don't type real bank details.</p></Card></>;
 export function About() {
   const s = S(); return <Screen title="About this prototype"><AboutText /><Rows><Row icon="Play" name="Try a situation" note="Fraud alert, declined card and more" onClick={() => go('situations')} /><Row icon="Plus" name={s.id === 'alex' ? 'Go back to Nina' : 'Open an account'} note={s.id === 'alex' ? 'The ready-made customer' : 'See how a new customer starts'} onClick={() => (s.id === 'alex' ? enterNina() : act((x, r) => { r.open = r.open || { v: 2, step: 0, a: {} }; r.open.on = true; }))} /><Row icon="RotateCcw" name="Reset the prototype" onClick={reset} /></Rows></Screen>;
 }

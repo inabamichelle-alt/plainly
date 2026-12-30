@@ -2,7 +2,7 @@
 
 **Banking for all.** Plainly is a playable prototype of a fictitious European digital bank, designed by Michelle Inaba to be easy at 20 and at 75. It is not a real bank: there is no real money, no real customers and no real AI, and nothing a visitor types leaves their browser.
 
-**Status:** stage 1 of 4, everyday banking, is built. The app is not published yet. It goes online when all four stages are finished.
+**Status:** stages 1 and 2 of 4 are built: everyday banking, then international money and savings. The app is not published yet. It goes online when all four stages are finished.
 
 | Folder | What is in it |
 | --- | --- |

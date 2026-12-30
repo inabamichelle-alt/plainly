@@ -2,7 +2,7 @@ import { render } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import { root, S, session, useStore, load, setRoutes, top, go, act, toast, refresh, closeModal, ask, back } from './store.js';
 import { Icon, Modals, Btn } from './ui.jsx';
-import { Home, HomeEdit, AfterBills, Search, Examples } from './screens/home.jsx';
+import { Home, HomeEdit, AddAccount, AfterBills, Search, Examples } from './screens/home.jsx';
 import * as M from './screens/money.jsx';
 import * as P from './screens/pay.jsx';
 import * as B from './screens/bills.jsx';
@@ -11,6 +11,13 @@ import * as F from './screens/safe.jsx';
 import * as W from './screens/spend.jsx';
 import * as A from './screens/profile.jsx';
 import * as H from './screens/help.jsx';
+import * as X from './screens/fx.jsx';
+import * as I from './screens/abroad.jsx';
+import * as T from './screens/travel.jsx';
+import * as G from './screens/grow.jsx';
+import * as J from './screens/together.jsx';
+import * as Y from './screens/young.jsx';
+import * as L from './screens/link.jsx';
 import { Ask, Questions } from './screens/ask.jsx';
 import { Welcome, SignIn, RecoverIn, Brand } from './screens/sign.jsx';
 import { Ping } from './codes.jsx';
@@ -18,7 +25,7 @@ import { OpenAccount } from './screens/open.jsx';
 import './styles.css';
 
 export const ROUTES = {
-  home: Home, 'home-edit': HomeEdit, 'after-bills': AfterBills, search: Search, examples: Examples,
+  home: Home, 'add-account': AddAccount, 'home-edit': HomeEdit, 'after-bills': AfterBills, search: Search, examples: Examples,
   account: M.Account, transactions: M.Transactions, tx: M.Tx, 'report-tx': M.ReportTx, 'unknown-tx': M.UnknownTx, 'not-arrived': M.NotArrived, confirmation: M.Confirmation, recall: M.Recall, divide: M.Divide, 'add-money': M.AddMoney, 'account-details': M.AccountDetails, documents: M.Documents, doc: M.Doc, statement: M.Statement, proof: M.Proof,
   payments: P.Payments, send: P.Send, 'scam-check': P.ScamCheck, held: P.Held, move: P.Move, people: P.People, 'person-new': P.PersonNew, person: P.Person, 'planned-list': P.PlannedList, planned: P.Planned, request: P.Request, requests: P.Requests, 'request-in': P.RequestIn, 'request-out': P.RequestOut, 'scam-check-req': P.RequestPay, 'pay-link': P.PayLink, split: P.SplitTx, group: P.Group,
   bills: B.Bills, mandates: B.Mandates, mandate: B.Mandate, subscriptions: B.Subscriptions, 'dd-back': B.DdBack, 'pay-bill': B.PayBill, 'debt-help': B.DebtHelp,
@@ -26,13 +33,20 @@ export const ROUTES = {
   check: F.CheckPurchase, 'fraud-tx': F.FraudTx, emergency: F.Emergency, 'scam-help': F.ScamHelp, 'report-scam': F.ReportScam, street: F.Street, trusted: F.Trusted, 'security-check': F.SecurityCheck,
   spending: W.Spending, category: W.Category, budget: W.Budget, 'category-new': W.CategoryNew, trends: W.Trends,
   'my-account': A.MyAccount, 'account-docs': A.AccountDocs, 'personal-details': A.Personal, 'new-doc': A.NewDoc, 'life-changes': A.Life, bereavement: A.Bereavement, power: A.Power, limits: A.Limits, prices: A.Prices, security: A.Security, 'was-this-you': A.WasThisYou, devices: A.Devices, passcode: A.Passcode, recover: RecoverIn, alerts: A.Alerts, display: A.Display, privacy: A.Privacy, 'close-account': A.CloseAccount, messages: A.Messages,
+  currencies: X.Currencies, 'currency-open': X.CurrencyOpen, currency: X.Currency, 'currency-details': X.CurrencyDetails, convert: X.Convert, 'auto-convert': X.AutoConvert, 'rate-alerts': X.RateAlerts, rate: X.RatePage,
+  abroad: I.Abroad, 'abroad-blocked': I.AbroadBlocked, transfers: I.Transfers, transfer: I.Transfer, 'abroad-plan': I.AbroadPlan, 'abroad-ask': I.AbroadAsk,
+  travel: T.Travel, 'trip-new': T.TripNew, trip: T.Trip, 'trip-cost': T.TripCost, 'region-trip': T.RegionTrip, 'cash-abroad': T.CashAbroad, 'mobile-data': T.MobileData, sim: T.Sim, 'lost-abroad': T.LostAbroad,
+  grow: G.Grow, 'pot-new': G.PotNew, pot: G.Pot, 'pot-move': G.PotMove, 'pot-lock': G.PotLock, 'pot-bill': G.PotBill, savings: G.Savings, 'save-move': G.SaveMove, 'save-compare': G.SaveCompare, 'fixed-new': G.FixedNew, fixed: G.Fixed, protection: G.Protection,
+  shared: J.Shared, 'shared-who': J.SharedWho, 'shared-split': J.SharedSplit, 'shared-card': J.SharedCard, 'shared-alerts': J.SharedAlerts, 'shared-both': J.SharedBoth, approval: J.Approval, 'shared-leave': J.SharedLeave, 'shared-death': J.SharedDeath, 'shared-private': J.SharedPrivate, 'shared-open': J.SharedOpen,
+  young: Y.Young, 'young-new': Y.YoungNew, 'young-rules': Y.YoungRules, 'young-pocket': Y.YoungPocket, 'young-task': Y.YoungTask, 'young-declined': Y.YoungDeclined,
+  banks: L.Banks, 'bank-add': L.BankAdd, 'bank-hand': L.BankHand, bank: L.Bank,
   help: H.Help, write: H.Write, phones: H.Phones, phishing: H.Phishing, complaint: H.Complaint, 'complaint-status': H.ComplaintStatus, glossary: H.Glossary, accessibility: H.Accessible, tours: H.Tours, tour: H.Tour, situations: H.Situations, reset: H.ResetPage, about: H.About, ask: Ask, questions: Questions,
 };
-const TABS = [['home', 'House', 'Home'], ['payments', 'ArrowLeftRight', 'Payments'], ['cards', 'CreditCard', 'Cards'], ['ask', 'MessageCircle', 'Ask']];
+const TABS = [['home', 'House', 'Home'], ['payments', 'ArrowLeftRight', 'Payments'], ['cards', 'CreditCard', 'Cards'], ['grow', 'Sprout', 'Grow'], ['ask', 'MessageCircle', 'Ask']];
 function App() {
   useStore();
   const p = root.prefs, inside = root.entered && root.signed && !root.open?.on, t = top(), R = ROUTES[t.r] || Home, tab = root.nav.length > 1 ? root.nav[1].r : 'home';
-  const fs = p.size * (p.simple ? 1.12 : 1), body = root.open?.on ? <OpenAccount /> : !root.entered ? <Welcome /> : !root.signed ? <SignIn key={root.newPhone ? 'n' : 'o'} /> : <R {...t.p} key={t.r + root.nav.length + (t.p.id || t.p.cat || '')} />;
+  const fs = p.size * (p.simple ? 1.12 : 1), body = root.open?.on ? <OpenAccount /> : !root.entered ? <Welcome /> : !root.signed ? <SignIn key={root.newPhone ? 'n' : 'o'} /> : <R {...t.p} key={t.r + root.nav.length + (t.p.id || t.p.cat || t.p.c || t.p.bill || '')} />;
   useEffect(() => {
     // Locks after 5 minutes without activity, with a 60-second warning. Forms are kept (page 2)
     let last = Date.now(), warned = false; const hit = () => { last = Date.now(); if (warned) { warned = false; closeModal(false); } };

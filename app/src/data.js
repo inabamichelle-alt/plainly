@@ -1,12 +1,12 @@
 // The only source for names, numbers and dates in the app. Mirrors SDD page 3.
 import { TODAY, addDays, nextWorking, prevWorking, rng, lastDay } from './lib.js';
 
-export const VERSION = 5;
+export const VERSION = 6;
 export const CATS = {
   groceries: ['Groceries', 'ShoppingBasket'], shopping: ['Shopping', 'ShoppingBag'], eating: ['Eating out', 'Utensils'], transport: ['Transport', 'TramFront'],
   leisure: ['Leisure', 'Ticket'], health: ['Health', 'HeartPulse'], bills: ['Bills and subscriptions', 'ReceiptText'], travel: ['Travel', 'Plane'], cash: ['Cash', 'Banknote'],
 };
-export const OTHER_CATS = { salary: ['Salary', 'Briefcase'], transfer: ['Transfers', 'ArrowLeftRight'], home: ['Home costs', 'House'], loan: ['Loan', 'Landmark'], invest: ['Investments', 'Sprout'], savings: ['Savings', 'PiggyBank'], topup: ['Money added', 'Plus'] };
+export const OTHER_CATS = { salary: ['Salary', 'Briefcase'], transfer: ['Transfers', 'ArrowLeftRight'], home: ['Home costs', 'House'], loan: ['Loan', 'Landmark'], invest: ['Investments', 'Sprout'], savings: ['Savings', 'PiggyBank'], topup: ['Money added', 'Plus'], fx: ['Currencies', 'Coins'] };
 export const SHOPS = {
   'Marché Vert': ['groceries', 'Rue du Midi, Brussels', 'MARCHE VERT BXL'], 'Café Merle': ['eating', 'Place Sainte-Catherine, Brussels', 'CAFE MERLE'], 'Osteria Nove': ['eating', 'Rue de Flandre, Brussels', 'OSTERIA NOVE SRL'],
   'Maison Fil': ['shopping', 'Rue Neuve, Brussels', 'MAISON FIL'], Novella: ['shopping', 'Galerie du Roi, Brussels', 'NVL RETAIL 0042'], 'Volta Electronics': ['shopping', 'Online', 'VOLTA ELECTRONICS'],
@@ -20,6 +20,7 @@ export const PEOPLE = [
   { id: 'marta', name: 'Marta Silva', iban: 'PT50000201231234567890154' },
   { id: 'lucas', name: 'Lucas Peeters', phone: '+32 ••• •• 71 33', noPhonePay: true },
   { id: 'dirk', name: 'Dirk Maes', iban: 'NL91ABNA0417164300' },
+  { id: 'priya', name: 'Priya Nair', abroad: { c: 'GB', cur: 'GBP', v: { sort: '60-16-13', acc: '31926819' } } },
 ];
 // Who really owns each sample account, for the name check
 export const REGISTRY = {
@@ -32,8 +33,12 @@ export const EXAMPLES = [
   ['Marta Silva', 'PT50 0002 0123 1234 5678 9015 4', "Bank can't check the name"], ['Jonas Weber', 'DE89 3704 0044 0523 0130 00', 'Typing mistake in the IBAN'], ['Nina Keller', 'BE71 0961 2345 6769', 'Your own IBAN'],
   ['Ines Gruber', 'AT61 1904 3002 3457 3201', 'Bank without instant transfers'], ['Sean Byrne', 'IE29 AIBK 9311 5212 3456 78', 'Transfer refused'], ['Dirk Maes', 'NL91 ABNA 0417 1643 00', 'Account closed, money comes back'],
 ];
-export const PRICES = [['Account, no monthly fee', 'No fee'], ['Debit card', 'No fee'], ['Transfers in euros', 'No fee'], ['Instant transfers in euros', 'No fee'], ['Cash withdrawals, first 5 each month', 'No fee'], ['Cash withdrawals after that', '€1.00 each'], ['Paying by card in another currency', 'No fee'], ['Replacement card by post', 'No fee'], ['Replacement card, express', '€8.00']];
-export const RATES = { GBP: ['£', 0.85, 'British pound'], USD: ['$', 1.1, 'US dollar'], CHF: ['CHF ', 0.95, 'Swiss franc'], JPY: ['¥', 160, 'Japanese yen'] };
+export const PRICES = [['Account, no monthly fee', 'No fee'], ['Debit card', 'No fee'], ['Transfers in euros', 'No fee'], ['Instant transfers in euros', 'No fee'], ['Cash withdrawals, first 5 each month', 'No fee'], ['Cash withdrawals after that', '€1.00 each'], ['Paying by card in another currency', 'No fee'], ['Converting money, or sending it in another currency', '0.5%, at least €0.50'], ['Mobile data for a trip, 1 GB for 30 days', '€4.00'], ['Mobile data for a trip, 5 GB for 30 days', '€12.00'], ['Pots, savings and shared account', 'No fee'], ['Replacement card by post', 'No fee'], ['Replacement card, express', '€8.00']];
+// symbol, rate for one euro, name, more than one, lowest and highest of the year, decimals
+export const RATES = {
+  GBP: ['£', 0.85, 'British pound', 'British pounds', 0.83, 0.87, 2], USD: ['$', 1.1, 'US dollar', 'US dollars', 1.04, 1.14, 2], CHF: ['CHF ', 0.95, 'Swiss franc', 'Swiss francs', 0.93, 0.98, 2], PLN: ['PLN ', 4.25, 'Polish zloty', 'Polish zlotys', 4.17, 4.36, 2],
+  SEK: ['SEK ', 11, 'Swedish krona', 'Swedish kronor', 10.8, 11.45, 2], JPY: ['¥', 160, 'Japanese yen', 'Japanese yen', 153, 167, 0], BRL: ['R$ ', 5.8, 'Brazilian real', 'Brazilian reais', 5.55, 6.15, 2],
+};
 export const LIMITS = {
   transfer: ['Transfers per day', 500000, 5000000], card: ['Card payments per day', 250000, 1000000], cash: ['Cash withdrawals per day', 50000, 100000], contactless: ['Contactless without PIN, per payment', 5000, 5000], fresh: ['To a new person in the first 24 hours', 100000, 100000],
 };
@@ -78,7 +83,7 @@ export function makeHistory() {
       for (let i = 0; i < 3; i++) shop(on(Math.min(last, 6 + i * 7 + pick(0, 3))), 'Kino Palace', near(24, 9) * k | 0);
       for (let i = 0; i < 2; i++) shop(on(9 + i * 12), 'Pharmacie Lys', near(19, 8));
       add(on(11), '17:20', 'Cash withdrawal', -(feb ? 4000 : 6000), { cat: 'cash', type: 'cash', card: '4821', place: 'Cash machine, Gare Centrale, Brussels' });
-      if (ym === '2026-10') { add(on(16), '09:14', 'Nordrail', -8600, { cat: 'travel', type: 'card', card: '7730', place: 'Online', raw: 'NORDRAIL TICKETS' }); add(on(17), '20:10', 'Priory Books, Bath', -2400, { cat: 'leisure', type: 'card', card: '4821', place: 'Bath, United Kingdom', raw: 'PRIORY BOOKS', fx: ['GBP', 20.4] }); }
+      if (ym === '2026-10') { add(on(16), '09:14', 'Nordrail', -8600, { cat: 'travel', type: 'card', card: '7730', place: 'Online', raw: 'NORDRAIL TICKETS' }); add(on(17), '20:10', 'Priory Books, Bath', -2400, { cat: 'leisure', type: 'card', card: '4821', place: 'Bath, United Kingdom', raw: 'PRIORY BOOKS', fx: ['GBP', 20.4], c: 'GB', tz: ['Bath', -1] }); }
       if (ym === '2026-12') add(on(12), '11:02', 'Hotel Alba', -12800, { cat: 'travel', type: 'card', card: '4821', place: 'Ghent', raw: 'HOTEL ALBA GENT', firstAmt: -14000 });
       if (ym === '2026-11') { add(on(14), '12:30', 'Amélie Laurent', 2250, { cat: 'transfer', type: 'transfer', person: 'amelie', ref: 'Museum tickets' }); add(on(21), '18:04', 'Jonas Weber', -2250, { cat: 'transfer', type: 'transfer', person: 'jonas', ref: 'Birthday gift' }); }
       if (ym === '2027-01') add(on(14), '16:45', 'Fuel station Est', -5000, { cat: 'transport', type: 'card', card: '4821', place: 'Leuven', raw: 'FUEL EST 118', status: 'released' });
@@ -103,7 +108,7 @@ export function makeHistory() {
       x(9, '13:12', 'Volta Electronics', 13000, { card: '7730' }); add(on(9), '09:00', 'Maison Fil', 3995, { refundOf: fil.id, cat: 'shopping' });
       x(10, '17:48', 'Maison Fil', 6400, { status: 'declined', reason: 'contactless' });
       x(10, '18:30', 'Marché Vert', 4710); x(11, '12:40', 'Café Merle', 1240);
-      x(12, '15:22', 'Harbour Gallery', 2500, { cat: 'leisure', type: 'card', card: '4821', place: 'London, United Kingdom', raw: 'HARBOUR GALLERY SHOP', fx: ['GBP', 21.25] });
+      x(12, '15:22', 'Harbour Gallery', 2500, { cat: 'leisure', type: 'card', card: '4821', place: 'London, United Kingdom', raw: 'HARBOUR GALLERY SHOP', fx: ['GBP', 21.25], c: 'GB', tz: ['London', -1] });
       x(12, '09:05', 'CityMove', 820); x(13, '20:10', 'Osteria Nove', 2660); x(14, '10:30', 'Marché Vert', 4180);
       add(on(14), '22:02', 'Tomas Riva', 2450, { cat: 'transfer', type: 'transfer', person: 'tomas', ref: 'Dinner' });
       x(15, '17:15', 'Novella', 2000); x(16, '18:05', 'Marché Vert', 3440); x(16, '08:55', 'CityMove', 520);
@@ -117,8 +122,15 @@ export function makeHistory() {
 
 const card = (id, name, last4, exp, o = {}) => ({ id, name, last4, exp, frozen: false, status: 'active', pin: '5038', cvc: '417', num: `4000 1234 5678 ${last4}`, sw: { online: true, contactless: true, cash: true, strip: false }, regions: { Europe: true, 'North America': false, 'South America': false, Asia: false, Africa: false, Oceania: false }, gambling: false, ...o });
 
+// The savings account: €200.00 on the 28th and interest on the last day of the month, worked out backwards from today's balance
+const savingsLog = () => {
+  const L = [], add = (ts, name, amt) => L.push({ id: 'sv' + L.length, ts, name, amt }); let bal = 1240000;
+  for (const ym of ['2027-02', '2027-01', '2026-12', '2026-11', '2026-10', '2026-09']) { const n = lastDay(+ym.slice(0, 4), +ym.slice(5)), before = bal - 20000, i = Math.round((before / (1 + (0.02 * n) / 365)) * ((0.02 * n) / 365)); add(`${ym}-${n}T23:00`, 'Interest, before tax', i); add(`${ym}-28T06:00`, 'From main account', 20000); bal = before - i; }
+  return L;
+};
 const base = () => ({
   people: [], scheduled: [], held: [], requests: [], links: [], group: null, mandates: [], cards: [], disputes: [], notifs: [], budgets: {}, customCats: {}, shopRules: {}, monthStart: 'first', limitChanges: [], limits: { transfer: 500000, card: 250000, cash: 50000, contactless: 5000, fresh: 100000 },
+  cur: {}, fx: {}, pots: [], save: { bal: 0, rate: 2, log: [], open: false }, fixed: [], trips: [], sims: [], wires: [], autos: [], rateAlerts: [], roundFloor: 5000, joint: { split: 'half', mine: 50, dual: false, alerts: { in: true, out: false, big: true } }, invite: null, approvals: [], young: null, banks: [], fxSent: 0,
   hidden: false, homeOrder: ['attention', 'bills', 'latest', 'spending'], homeHide: [], alerts: { in: 'app', out: 'app', bills: 'app', tips: 'off', min: 0, preview: false }, consent: { marketing: false, stats: false }, trustedPerson: null, street: false, biometrics: true, passcodeSet: true,
   devices: [{ id: 'this', name: 'This phone', where: 'Brussels', last: 'Now' }], docs: [], complaints: [], reports: [], quick: { sum: 0, n: 0 }, situations: {}, chat: [], frozenAll: null, life: [], recovered: false,
 });
@@ -129,6 +141,12 @@ export function makeNina() {
     id: 'nina', first: 'Nina', initials: 'NK', photo: false, since: 'September 2025', number: 'PL-204-618',
     details: { name: 'Nina Keller', birth: '9 June 1988', email: 'nina.keller@example.com', phone: '+32 ••• •• 62 35', address: 'Example Street 12, 1000 Brussels, Belgium', tax: 'Belgium', cc: 'BE', doc: 'Identity card, valid until 14 February 2031', preferred: 'Nina' }, waiting: {},
     accounts: { main: { id: 'main', name: 'Main account', holder: 'Nina Keller', iban: 'BE71096123456769', bal: 328416 }, shared: { id: 'shared', name: 'Shared account', holder: 'Nina Keller and Tomas Riva', iban: 'BE68539007547034', bal: 114650, with: 'Tomas' } },
+    cur: { GBP: { bal: 41225, log: [{ id: 'c1', ts: '2027-03-16T11:42', name: 'Priya Nair', amt: 41225, ref: 'Your part of the cottage, returned' }] }, USD: { bal: 15400, log: [{ id: 'c2', ts: '2027-02-09T16:05', name: 'Hudson Craft Museum', amt: 15400, ref: 'Online talk in January' }] } },
+    pots: [
+      { id: 'safety', name: 'Safety money', pic: 'safe', bal: 620000, goal: 900000, by: '' }, { id: 'lisbon', name: 'Lisbon trip', pic: 'trip', bal: 84000, goal: 150000, by: '2027-07-01' }, { id: 'laptop', name: 'New laptop', pic: 'tech', bal: 31000, goal: 120000, by: '' },
+    ].map((p) => ({ ...p, log: [] })),
+    save: { bal: 1240000, rate: 2, open: true, log: savingsLog() }, fixed: [{ id: 'fixed1', amt: 500000, m: 12, rate: 2.6, start: '2026-09-15', end: '2027-09-15', after: 'back' }],
+    trips: [{ id: 'london', c: 'GB', from: '2027-03-12', to: '2027-03-12' }, { id: 'bath', c: 'GB', from: '2026-10-16', to: '2026-10-18' }],
     txs: makeHistory(), people: PEOPLE.map((p) => ({ ...p })), payday: '2027-03-25', salary: 294000,
     cards: [card('debit', 'Debit card', '4821', '09/29', { main: true }), card('online', 'Online debit card', '7730', '02/28', { virtual: true, cvc: '902', sw: { online: true, contactless: false, cash: false, strip: false } })],
     budgets: { groceries: 35000, shopping: 20000, eating: 18000, transport: 9000, leisure: 12000 },
@@ -153,7 +171,7 @@ export function makeNina() {
       { id: 'n5', kind: 'in', title: 'You received €24.50', text: 'From Tomas Riva: Dinner', ts: '2027-03-14T22:02', go: ['tx-name', { name: 'Tomas Riva' }], read: true }, { id: 'n6', kind: 'in', title: 'Refund of €39.95', text: 'From Maison Fil, for your purchase on Tuesday 2 March.', ts: '2027-03-09T09:00', go: ['tx-refund'], read: true },
       { id: 'n7', kind: 'card', title: '3 card payments, €35.30', text: 'Novella, CityMove and Pharmacie Lys.', ts: '2027-03-17T12:21', go: ['transactions', { acc: 'main' }], read: true, group: true }, { id: 'n8', kind: 'doc', title: 'Your February statement is ready', text: 'You can read it or download it.', ts: '2027-03-01T08:00', go: ['documents'], read: true },
     ],
-    docs: [{ id: 'd1', type: 'Contract', name: 'Account contract', date: '2025-09-08' }, { id: 'd2', type: 'Contract', name: 'Card conditions', date: '2025-09-08' }, { id: 'd3', type: 'Price change', name: 'Price list 2027, nothing changes for you', date: '2026-12-01' }, { id: 'd4', type: 'Yearly summary', name: 'Summary of fees 2026: €0.00', date: '2027-01-08' }],
+    docs: [{ id: 'd1', type: 'Contract', name: 'Account contract', date: '2025-09-08' }, { id: 'd2', type: 'Contract', name: 'Card conditions', date: '2025-09-08' }, { id: 'd3', type: 'Price change', name: 'Price list 2027, nothing changes for you', date: '2026-12-01' }, { id: 'd4', type: 'Yearly summary', name: 'Summary of fees 2026: €0.00', date: '2027-01-08' }, { id: 'd5', type: 'Interest', name: 'Interest and tax 2026', date: '2027-01-08' }],
   });
 }
 

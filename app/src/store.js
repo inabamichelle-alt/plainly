@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState } from 'preact/hooks';
-import { makeNina, makeAlex, CATS, OTHER_CATS, VERSION, LIMITS } from './data.js';
+import { makeNina, makeAlex, CATS, OTHER_CATS, VERSION, LIMITS, RATES } from './data.js';
 import { TODAY, NOW, eur, uid, addDays, addMonths, nextWorking, day, longDay, diffDays, plain } from './lib.js';
 
 const KEY = 'plainly';
@@ -35,7 +35,7 @@ export const resetAll = (keepEntered) => { const prefs = root.prefs; root = fres
 let depth = 0, ignore = 0, routes = {};
 export const setRoutes = (r) => { routes = r; };
 const push = () => { try { history.pushState({ d: ++depth }, ''); } catch { /* sandboxed */ } };
-const TABS = ['home', 'payments', 'cards', 'ask'];
+const TABS = ['home', 'payments', 'cards', 'grow', 'ask'];
 // Reads out the new screen's title, unless the person has already pressed something on it: then the focus stays with them
 let presses = 0;
 for (const e of ['keydown', 'pointerdown']) addEventListener(e, () => { presses++; }, true);
@@ -82,11 +82,16 @@ export const copy = async (text, what) => { try { await navigator.clipboard.writ
 
 // ---------- What the numbers mean ----------
 export const m = (c, sign) => (S().hidden ? '€••••' : eur(c, sign));
-export const hid = (t) => (S().hidden ? String(t).replace(/€\d[\d,]*(\.\d+)?/g, '€••••') : t); // hides amounts inside sentences too
+export const unit = (c) => 10 ** (RATES[c]?.[6] ?? 2);
+export const rateOf = (c) => (c === 'EUR' ? 1 : S().fx?.[c] ?? RATES[c][1]);
+export const cash = (c, n, sign) => { const d = RATES[c]?.[6] ?? 2, a = (c === 'EUR' ? '€' : RATES[c][0]) + (Math.abs(n) / 10 ** d).toLocaleString('en-IE', { minimumFractionDigits: d, maximumFractionDigits: d }); return n < 0 ? '−' + a : sign && n > 0 ? '+' + a : a; };
+export const mc = (c, n, sign) => (S().hidden ? (c === 'EUR' ? '€' : RATES[c][0]) + '••••' : cash(c, n, sign));
+export const inEur = (c, n) => Math.round((n / unit(c) / rateOf(c)) * 100);
+export const hid = (t) => (S().hidden ? String(t).replace(/(€|£|\$|¥|CHF |PLN |SEK )\d[\d,]*(\.\d+)?/g, '$1••••') : t); // hides amounts inside sentences too
 export const catInfo = (c) => { const s = S(); return s.customCats[c] || CATS[c] || OTHER_CATS[c] || ['Other', 'Circle']; };
 export const isSpendCat = (c) => !!(CATS[c] || S().customCats[c]);
 export const allSpendCats = () => ({ ...CATS, ...S().customCats });
-export const counts = (t) => t.acc === 'main' && isSpendCat(t.cat) && (t.status === 'done' || t.status === 'pending') && !t.excluded;
+export const counts = (t) => t.acc !== 'shared' && isSpendCat(t.cat) && (t.status === 'done' || t.status === 'pending') && !t.excluded;
 // Only Nina's part counts when a purchase was split (BUDG-E7)
 export const ownPart = (t) => -t.amt - (t.split ? t.split.parts.filter((p) => !p.me && p.status !== 'declined').reduce((a, p) => a + p.amt, 0) : 0);
 export const spendParts = (t) => (t.parts ? t.parts.map((p) => [p.cat, p.amt]) : [[t.cat, ownPart(t)]]);
@@ -97,17 +102,25 @@ export const spending = (from, to = TODAY) => {
 };
 export const period = () => { const s = S(); return s.monthStart === 'payday' && s.payday ? { from: s.paid ? TODAY : '2027-02-26', to: addDays(s.payday, -1), label: 'since payday' } : { from: '2027-03-01', to: '2027-03-31', label: 'in March' }; };
 export const prevPeriod = () => (S().monthStart === 'payday' ? { from: '2027-01-27', to: addDays('2027-01-27', diffDays(period().from, TODAY)) } : { from: '2027-02-01', to: '2027-02-18' });
-export const total = () => Object.values(S().accounts).filter((a) => !a.broken).reduce((x, a) => x + a.bal, 0);
-export const upcoming = (days = 30, until) => {
+// Everything at Plainly, then everything at other banks (SDD page 3, LINK-2). A child's money is never part of it
+const add = (l, f) => l.reduce((x, y) => x + f(y), 0);
+export const fxTotal = () => add(Object.entries(S().cur), ([c, x]) => inEur(c, x.bal));
+export const potsTotal = () => add(S().pots, (p) => p.bal - (p.theirs || 0)); // what an invited person added is theirs (POTS-E6)
+export const savedTotal = () => S().save.bal + add(S().fixed, (f) => f.amt);
+export const here = () => add(Object.values(S().accounts).filter((a) => !a.broken), (a) => a.bal) + fxTotal() + potsTotal() + savedTotal();
+export const elsewhere = () => add(S().banks.filter((b) => !b.ended), (b) => add(b.accs, (a) => a.bal));
+export const total = () => here() + elsewhere();
+export const accName = (id) => { const s = S(); return s.accounts[id]?.name || (id === 'cur' ? 'Other currencies' : s.pots.find((p) => p.id === id)?.name || (id === 'save' ? 'Savings account' : id === 'shared' ? 'Shared account, closed' : 'Closed pot')); };
+export const upcoming = (days = 30, until) => { // bills paid from a pot carry the pot's id, so they don't count against the main account
   const s = S(), end = until ? addDays(until, -1) : addDays(TODAY, days), out = [];
-  for (const b of s.mandates) { if (b.gone) continue; let due = `2027-03-${String(b.day).padStart(2, '0')}`; for (let i = 0; i < 3; i++, due = addMonths(due, 1, b.day)) { const date = nextWorking(due); if (date > TODAY && date <= end && !(b.paidEarly === due)) out.push({ id: b.id + due, kind: 'dd', ref: b.id, name: b.name, amt: i < 2 && b.nextAmt && due === (b.nextDue || due) ? b.nextAmt : b.amt, date, due, acc: b.acc, blocked: b.blocked || (b.max && b.amt > b.max) }); } }
+  for (const b of s.mandates) { if (b.gone) continue; let due = `2027-03-${String(b.day).padStart(2, '0')}`; for (let i = 0; i < 3; i++, due = addMonths(due, 1, b.day)) { const date = nextWorking(due); if (date > TODAY && date <= end && !(b.paidEarly === due)) out.push({ id: b.id + due, kind: 'dd', ref: b.id, name: b.name, amt: i < 2 && b.nextAmt && due === (b.nextDue || due) ? b.nextAmt : b.amt, date, due, acc: b.pot && s.pots.some((p) => p.id === b.pot) ? b.pot : b.acc, blocked: b.blocked || (b.max && b.amt > b.max) }); } }
   for (const p of s.scheduled) { let d = p.next, n = 0; while (d <= end && n < 40 && (!p.end || d <= p.end)) { if (d > TODAY) out.push({ id: p.id + d, kind: 'planned', ref: p.id, name: p.to, amt: p.amt, date: d, due: d, acc: p.from }); if (p.freq === 'once') break; d = nextRepeat(d, p); n++; } }
   return out.sort((a, b) => (a.date + a.kind < b.date + b.kind ? -1 : 1));
 };
 export const nextRepeat = (d, p) => (p.freq === 'week' ? addDays(d, 7) : addMonths(d, p.freq === 'year' ? 12 : 1, p.day || +d.slice(8, 10)));
 export const afterBills = () => { const s = S(), bills = upcoming(30, s.payday || addDays(TODAY, 31)).filter((b) => b.acc === 'main' && !b.blocked), sum = bills.reduce((a, b) => a + b.amt, 0); return { bills, sum, left: s.accounts.main.bal - sum, payday: s.payday }; };
 const real = (t) => t.status !== 'declined' && t.status !== 'released' && t.status !== 'refused';
-export const sentToday = () => S().txs.filter((t) => t.out && t.ts.startsWith(TODAY) && real(t)).reduce((a, t) => a - t.amt, 0);
+export const sentToday = () => S().txs.filter((t) => t.out && t.ts.startsWith(TODAY) && real(t)).reduce((a, t) => a - t.amt, 0) + (S().fxSent || 0);
 export const cardToday = () => S().txs.filter((t) => t.type === 'card' && t.ts.startsWith(TODAY) && real(t) && t.amt < 0 && !t.paidOn).reduce((a, t) => a - t.amt, 0);
 export const transferLimit = () => { const s = S(); return s.street ? Math.min(20000, s.limits.transfer) : s.limits.transfer; };
 export const applyLimits = () => act((s) => { for (const c of s.limitChanges) s.limits[c.k] = c.val; s.limitChanges = []; });
@@ -121,7 +134,17 @@ export const matchTx = (t, q) => { const s = plain(q.trim()); if (!s) return tru
 
 // ---------- Actions that move money ----------
 export const notify = (n) => { const s = S(); s.notifs = [{ id: uid('n'), ts: `${TODAY}T${NOW}`, ...n }, ...s.notifs]; if (!n.silent) toast(hid(n.title)); };
-export const addTx = (t) => { const s = S(), x = { id: uid('t'), acc: 'main', ts: `${TODAY}T${NOW}`, status: 'done', at: Date.now(), ...t }; s.txs = [x, ...s.txs]; if (real(x)) s.accounts[x.acc].bal += x.amt; return x; };
+export const addTx = (t) => { const s = S(), x = { id: uid('t'), acc: 'main', ts: `${TODAY}T${NOW}`, status: 'done', at: Date.now(), ...t }; s.txs = [x, ...s.txs]; if (real(x) && s.accounts[x.acc]) s.accounts[x.acc].bal += x.amt; if (x.type === 'card' && x.amt < 0 && x.acc === 'main' && real(x)) roundUp(x); return x; };
+// Rounding up card payments into a pot (POTS-3). It pauses when little money is left (POTS-E2)
+const roundUp = (t) => {
+  const s = S(), p = s.pots.find((y) => y.round), up = (100 - (-t.amt % 100)) % 100; if (!p || !up) return;
+  if (s.accounts.main.bal - up < s.roundFloor) { if (!p.paused) { p.paused = true; notify({ kind: 'save', silent: true, title: 'Rounding up is paused', text: `Your main account is under ${eur(s.roundFloor)}. It starts again when there is more money.`, go: ['pot', { id: p.id }] }); } return; }
+  p.paused = false; potMove(p, up, `Rounded up, ${t.name}`);
+};
+// Money between the main account and a pot. Plus puts money in, minus takes it out
+export const potMove = (p, amt, name, by) => { const s = S(); p.bal += amt; if (by) p.theirs = (p.theirs || 0) + amt; p.log = [{ id: uid('l'), ts: `${TODAY}T${NOW}`, name: name || (amt > 0 ? 'From main account' : 'To main account'), amt, by }, ...p.log]; if (!by) addTx({ name: amt > 0 ? `To ${p.name}` : `From ${p.name}`, amt: -amt, cat: 'savings', type: 'internal', ref: name }); if (p.goal && p.bal >= p.goal && !p.reached) { p.reached = true; notify({ kind: 'save', title: `You reached your goal for ${p.name}`, text: `${eur(p.bal)} is ready. Spend it, keep it, or start another pot.`, go: ['pot', { id: p.id }], attention: true, ref: p.id, action: 'See your pot' }); } return p; };
+// The salary arrives, and the pots that take a share of it get their part (POTS-3)
+export const salaryIn = () => { const s = S(), t = addTx({ name: 'Musée du Canal', amt: s.salary, cat: 'salary', type: 'transfer', ref: 'Salary' }), put = s.pots.filter((p) => p.share); put.forEach((p) => potMove(p, Math.round((s.salary * p.share) / 100), `${p.share}% of your salary`)); return { t, put: put.reduce((a, p) => a + Math.round((s.salary * p.share) / 100), 0) }; };
 export const isFresh = (p) => !!p && !p.plainly && p.addedToday;
 export const sendMoney = ({ person, amt, from, msg, when, name }) => act((s) => {
   const t = addTx({ acc: from, name: person.name || name, amt: -amt, cat: 'transfer', type: 'transfer', person: person.id, ref: msg || '', out: true, status: when?.standard ? 'pending' : 'done', arrives: when?.standard });

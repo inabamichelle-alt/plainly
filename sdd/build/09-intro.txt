@@ -7,7 +7,7 @@ These are all the answers the assistant can give: **295 questions**, in one data
 - **[category] and [shop]** in a question stand for any category or shop. The row shows an example.
 - **Source** links to where a general banking or investing fact was checked. Rows without a link follow the rules of this spec or explain widely known ideas, and were not checked one by one against a source.
 - Hello, Goodbye and similar replies are followed by suggested questions.
-- **Two answers have a shorter wording at first,** because the database wording mentions later features. Until Stage 3, QA-3 says: "I can explain the app, find things, and answer questions about your money." In Stage 1, QA-31 says: "The account, card and euro transfers have no fee. You pay for some extras, such as express delivery of a new card (€8.00)."
+- **One answer has a shorter wording at first,** because the database wording mentions later features. Until Stage 3, QA-3 says: "I can explain the app, find things, and answer questions about your money."
 
 ## What is covered
 

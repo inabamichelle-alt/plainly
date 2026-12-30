@@ -3,7 +3,7 @@
 This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
 
 **Tagline:** Banking for all  
-**Status:** official, version 1.11, 30 December 2026  
+**Status:** official, version 1.12, 30 December 2026  
 **Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
 
 ## How to read it
@@ -75,6 +75,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | 2026-12-30 | Version 1.9: every form for a legal name, an address or a phone number follows the account opening rules, in all stages (page 2). This carries the approved rules over to the later stages |
 | 2026-12-30 | Version 1.10: the code is kept on GitHub, and nothing goes on Vercel until the app is finished, which means all four stages. Before, each stage was going to be published on its own (pages 1 and 10) |
 | 2026-12-30 | Version 1.11: working notes reworded so that anyone can read the spec, and a copy added to GitHub (pages 1, 2 and 10). No feature or figure changed |
+| 2026-12-30 | Version 1.12, details added after building Stage 2: extra invented data for currencies, trips and savings (page 3), rules on large transfers, returned transfers, mobile data, the guarantee, and the shared and young accounts (page 5), the wording of QA-31 (page 9), and one more checked source (page 10). No earlier figure changed |
 
 ## The pages
 
@@ -525,7 +526,7 @@ Each contact leads to a different path, so visitors can meet the edge cases natu
 | Marta Silva | PT50 0002 0123 1234 5678 9015 4 | Her bank can't check the name right now |
 | Riverside Rentals | ES91 2100 0418 4502 0005 1332 | Name does not match. Triggers the scam check |
 | Lucas Peeters | Phone number only | Not registered for phone payments. Offers a link instead |
-| Priya Nair | United Kingdom, GB29 NWBK 6016 1331 9268 19 | Payment in pounds (Stage 2) |
+| Priya Nair | United Kingdom, sort code 60-16-13, account number 31926819 | Payment in pounds (Stage 2) |
 | Dirk Maes | NL91 ABNA 0417 1643 00 | The transfer is returned after sending: account closed |
 | Ines Gruber | AT61 1904 3002 3457 3201 | Not saved, offered as an example. Her bank can't receive instant payments |
 | Sean Byrne | IE29 AIBK 9311 5212 3456 78 | Not saved, offered as an example. His bank refuses the transfer |
@@ -564,6 +565,33 @@ All invented and all fixed. The app calls them "example rates".
 | Swedish krona | 11.00 |
 | Japanese yen | 160 |
 | Brazilian real | 5.80 |
+
+## Extra details for Stage 2
+
+These were needed to build currencies, travel and savings. No earlier figure changed.
+
+| Detail | Value |
+| --- | --- |
+| Where the pounds come from | £412.25 from Priya Nair on 16 March 2027, "Your part of the cottage, returned" |
+| Where the dollars come from | $154.00 from Hudson Craft Museum on 9 February 2027, "Online talk in January" |
+| Past trips to the United Kingdom | London on 12 March 2027 (€25.00), and Bath from 16 to 18 October 2026 (€110.00: Nordrail €86.00 and Priory Books €24.00) |
+| Interest earned in 2026 | €187.40 on the savings account, and €0.00 on fixed savings, which are paid at the end |
+| Tomas's salary, for splitting by income | €2,460.00 a month. Nina's part is 54% and his is 46% |
+| Example child for the Young account | Mila Keller, 12, born 4 May 2014 |
+| Accounts at Banque Horizon | Current account ending in 8810 (€1,830.40) and savings book ending in 4027 (€2,400.00) |
+| Company that no payment can reach | Meridian Export House, an invented name, for INTL-E6 |
+
+**Lowest and highest rate of the year,** for the charts in CURR-7. Each chart ends at today's rate.
+
+| €1.00 equals | Lowest | Highest |
+| --- | --- | --- |
+| British pound | 0.83 | 0.87 |
+| US dollar | 1.04 | 1.14 |
+| Swiss franc | 0.93 | 0.98 |
+| Polish zloty | 4.17 | 4.36 |
+| Swedish krona | 10.80 | 11.45 |
+| Japanese yen | 153 | 167 |
+| Brazilian real | 5.55 | 6.15 |
 
 ## Investments (Stage 3)
 
@@ -1042,6 +1070,14 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | INTL-6 | Let the other person add their details | A secure link asks them for the account details |
 | INTL-7 | Repeat or schedule | As for transfers in euros. The rate is the one on the day, and the app says so |
 
+**Rules**
+
+- Money can be sent to the United Kingdom, the United States, Switzerland, Poland, Sweden, Japan and Brazil, each in its own currency. Euro area countries use the normal euro transfer.
+- From €10,000.00, the customer adds a document that shows where the money comes from. The check takes 1 working day.
+- At most €50,000.00 can leave in a day. A larger amount is sent in parts, on several working days.
+- A transfer is converted about 30 minutes after it is sent. Until then, cancelling returns everything, including the fee.
+- When a transfer comes back, the fee is given back, and the customer carries the difference in the exchange rate.
+
 | Code | Situation | What the app does |
 | --- | --- | --- |
 | INTL-E1 | A detail is missing or wrong for that country | It explains where to find it, for example "6-digit sort code, on a bank card or statement" |
@@ -1067,6 +1103,8 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | TRAV-4 | Buy mobile data for the trip | Choose the country and the amount of data, then simulated installation steps. Example prices for 30 days: 1 GB €4.00, 5 GB €12.00 |
 | TRAV-5 | See what a trip cost | Spending by trip, in euros and in the local currency |
 
+**Rule:** mobile data must be installed within 180 days. If it isn't, the full price comes back by itself. Once installed, it lasts 30 days and can't be refunded.
+
 | Code | Situation | What the app does |
 | --- | --- | --- |
 | TRAV-E1 | The card is blocked for that region | The declined payment alert offers to allow the region for the trip only |
@@ -1091,7 +1129,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | POTS-7 | Save with someone | An invited person sees and adds to that pot only |
 | POTS-8 | Reach the goal | A quiet celebration, then: spend, keep, or start another |
 
-**Rule:** pots don't earn interest. The app says so when a pot is created, and points to savings for money that isn't needed soon.
+**Rule:** pots don't earn interest. The app says so when a pot is created, and points to savings for money that isn't needed soon. Only one pot at a time can receive the rounding up.
 
 | Code | Situation | What the app does |
 | --- | --- | --- |
@@ -1118,6 +1156,11 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | SAVE-6 | Know the money is protected | A page explains the European guarantee of €100,000 per person and per bank, and reminds visitors that Plainly is fictitious |
 | SAVE-7 | Get the yearly interest document | A sample PDF with the total interest and tax withheld |
 
+**Rules**
+
+- The guarantee counts the main account, half of the shared account, pots, savings and other currencies. For Nina that is €29,232.41.
+- **Worked example for SAVE-E5:** €1,000.00 saved today for 12 months ends on Saturday 18 March 2028. It is paid on Monday 20 March 2028, with €26.14 of interest: €26.00, plus €0.14 for the two extra days.
+
 | Code | Situation | What the app does |
 | --- | --- | --- |
 | SAVE-E1 | They need the fixed savings early | It shows the cost before confirming. Closing Nina's today costs 90 days of interest: €65.53 earned, minus €32.05, so she keeps €33.48 plus her €5,000.00 |
@@ -1141,7 +1184,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | SHAR-5 | Choose who gets which alerts | Each person decides for themselves |
 | SHAR-6 | Leave or close it | The process depends on both. See the edge cases |
 
-**Rules:** both people can see and use all of the shared account, and both are responsible for it. Neither can see the other's personal accounts, and the app repeats this at the start.
+**Rules:** both people can see and use all of the shared account, and both are responsible for it. Neither can see the other's personal accounts, and the app repeats this at the start. While both must approve each payment, cards for the shared account are paused, and bills that both already agreed to continue.
 
 | Code | Situation | What the app does |
 | --- | --- | --- |
@@ -1165,6 +1208,12 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | YOUN-4 | Set small paid tasks | The child marks it done, the parent approves, the money moves |
 | YOUN-5 | Give more independence with age | At 13 and 16 the app suggests which rules to review |
 
+**Rules**
+
+- The account starts with €50.00 a week for spending, online shopping off and cash allowed up to €20.00 a day. The parent can set at most €500.00 a week.
+- Shops that sell alcohol, tobacco or gambling are always blocked before 18.
+- The child sees the same rules in their own app. The money belongs to the child, so it isn't in the parent's total.
+
 | Code | Situation | What the app does |
 | --- | --- | --- |
 | YOUN-E1 | The child turns 18 | From 60 days before, they are invited to confirm their identity. The parent's access ends on the birthday |
@@ -1182,6 +1231,8 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | LINK-1 | Add another bank | Choose the bank, read what is shared and for how long, then approve on a simulated page of that bank |
 | LINK-2 | See everything together | The total shows "At Plainly" and "At other banks" separately |
 | LINK-3 | Stop sharing | One tap. The data is deleted from Plainly |
+
+**Rule:** Plainly can only look at accounts at other banks. It can't pay or move money from them, and it never asks for the password of the other bank.
 
 | Code | Situation | What the app does |
 | --- | --- | --- |
@@ -1771,7 +1822,7 @@ These are all the answers the assistant can give: **295 questions**, in one data
 - **[category] and [shop]** in a question stand for any category or shop. The row shows an example.
 - **Source** links to where a general banking or investing fact was checked. Rows without a link follow the rules of this spec or explain widely known ideas, and were not checked one by one against a source.
 - Hello, Goodbye and similar replies are followed by suggested questions.
-- **Two answers have a shorter wording at first,** because the database wording mentions later features. Until Stage 3, QA-3 says: "I can explain the app, find things, and answer questions about your money." In Stage 1, QA-31 says: "The account, card and euro transfers have no fee. You pay for some extras, such as express delivery of a new card (€8.00)."
+- **One answer has a shorter wording at first,** because the database wording mentions later features. Until Stage 3, QA-3 says: "I can explain the app, find things, and answer questions about your money."
 
 ## What is covered
 
@@ -2280,10 +2331,11 @@ Plainly is fictitious, so it isn't legally bound by these rules. They make the p
 | Complaints about payments are answered within 15 working days, or 35 in exceptional cases. Euro payments cost the same across the European Union as at home | HELP-4, HELP-E3, QA-194, QA-241 | [Your Europe](https://europa.eu/youreurope/citizens/consumers/financial-products-and-services/payments-transfers-cheques/index_fr.htm) |
 | Deposits are guaranteed up to €100,000 per person and per bank | SAVE-6, SAVE-E4, QA-55 | [French deposit guarantee fund](https://www.garantiedesdepots.fr/en/node/22) |
 | If an investment firm can't return a client's investments, schemes cover at least €20,000 per investor, but never market losses | QA-150 | [European Commission](https://finance.ec.europa.eu/capital-markets-union-and-financial-markets/financial-markets/securities-markets/investor-compensation-schemes_en) |
+| Permission to see accounts at another bank lasts at most 180 days, then the customer renews it (checked on 30 December 2026) | LINK-1 and LINK-E1 | [Regulation (EU) 2022/2360](https://eur-lex.europa.eu/eli/reg/2022/2360) |
 | Everyone living legally in the European Union has a right to a basic payment account | QA-227 | [European Commission](https://finance.ec.europa.eu/consumer-finance-and-payments/retail-financial-services/access-bank-accounts_en?prefLang=el) |
 | Protection for crypto is limited, and some people who promote investments online are paid to do it | QA-137, QA-185 | [European Banking Authority](https://www.eba.europa.eu/node/18875), [ESMA](https://www.esma.europa.eu/sites/default/files/2026-01/IE_Ireland_en_-_Finfluencers_factsheet.pdf) |
 
-**From general knowledge, not checked against a source:** the 14-day period to cancel, the 180-day permission for other banks, and the 1 to 7 risk scale. They are widely used, but should be confirmed if the project page quotes them as facts. Some limits, waiting times and thresholds are design choices, not legal requirements.
+**From general knowledge, not checked against a source:** the 14-day period to cancel, the 7 working days in which a guarantee fund pays, what the European health card covers, and the 1 to 7 risk scale. They are widely used, but should be confirmed if the project page quotes them as facts. Some limits, waiting times and thresholds are design choices, not legal requirements.
 
 ## Research on people and products
 

@@ -27,6 +27,9 @@ export const shortDate = (s) => `${+s.slice(8, 10)} ${MONTHS[+s.slice(5, 7) - 1]
 export const day = (s) => { s = s.slice(0, 10); return s === TODAY ? 'Today' : s === addDays(TODAY, -1) ? 'Yesterday' : s === addDays(TODAY, 1) ? 'Tomorrow' : longDay(s); };
 export const monthName = (ym) => `${MONTHS[+ym.slice(5, 7) - 1]} ${ym.slice(0, 4)}`;
 
+// Local time of a payment made in another time zone: tz is [place, hours from Brussels] (TRAV-E6)
+export const localTime = (t) => (t.tz ? `${String((+t.ts.slice(11, 13) + t.tz[1] + 24) % 24).padStart(2, '0')}:${t.ts.slice(14, 16)}` : t.ts.slice(11, 16));
+
 const nf = new Intl.NumberFormat('en-IE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 export const eur = (c, sign) => { const a = '€' + nf.format(Math.abs(c) / 100); return c < 0 ? '−' + a : sign && c > 0 ? '+' + a : a; };
 export const money = (n, sym) => sym + nf.format(n);
@@ -56,6 +59,7 @@ export const parseAmount = (raw) => {
 };
 
 export const IBAN_LEN = { AT: [20, 'Austria'], BE: [16, 'Belgium'], BG: [22, 'Bulgaria'], CY: [28, 'Cyprus'], DE: [22, 'Germany'], EE: [20, 'Estonia'], ES: [24, 'Spain'], FI: [18, 'Finland'], FR: [27, 'France'], GR: [27, 'Greece'], HR: [21, 'Croatia'], IE: [22, 'Ireland'], IT: [27, 'Italy'], LT: [20, 'Lithuania'], LU: [20, 'Luxembourg'], LV: [21, 'Latvia'], MT: [31, 'Malta'], NL: [18, 'the Netherlands'], PT: [25, 'Portugal'], SI: [19, 'Slovenia'], SK: [24, 'Slovakia'] };
+// Countries whose IBAN leads to "Send abroad"
 export const LATER = { GB: 'the United Kingdom', CH: 'Switzerland', PL: 'Poland', SE: 'Sweden', US: 'the United States', BR: 'Brazil', DK: 'Denmark', NO: 'Norway', CZ: 'Czechia', HU: 'Hungary', RO: 'Romania' };
 export const cleanIban = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
 export const groups = (s) => cleanIban(s).match(/.{1,4}/g) || [];
@@ -66,7 +70,7 @@ export const checkIban = (raw, known = []) => {
   const s = cleanIban(raw), cc = s.slice(0, 2);
   if (!s) return { error: 'Type or paste the IBAN.' };
   if (!/^[A-Z]{2}/.test(s)) return { error: 'An IBAN starts with two letters for the country, for example BE or FR.', bad: 0 };
-  if (LATER[cc]) return { error: `This account is in ${LATER[cc]}. This version of the prototype sends euros inside the euro area only.`, bad: 0 };
+  if (LATER[cc]) return { error: `This account is in ${LATER[cc]}. It doesn't use the euro, so use "Send abroad" for it.`, bad: 0, abroad: cc };
   const L = IBAN_LEN[cc];
   if (!L) return { error: `We don't know the country code ${cc}. Check the first two letters.`, bad: 0 };
   const near = () => { for (const k of known) { const a = groups(k), b = groups(s); if (a.length === b.length && a[0].slice(0, 2) === cc) { const diff = a.map((g, i) => (g !== b[i] ? i : -1)).filter((i) => i >= 0); if (diff.length === 1) return diff[0]; } } return -1; };

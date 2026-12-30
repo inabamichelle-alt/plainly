@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import * as Ic from './icons.js';
 import { S, root, session, go, back, helpGo, m, catInfo, openModal, closeModal, copy, refresh, act, top } from './store.js';
-import { eur, day, groups, showIban, plain } from './lib.js';
+import { eur, day, groups, showIban, plain, localTime } from './lib.js';
 
 export const Icon = ({ n, s = 24, w = 2.1 }) => <svg aria-hidden="true" class="ic" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={w} stroke-linecap="round" stroke-linejoin="round">{(Ic[n] || Ic.Circle).map(([T, a], i) => <T key={i} {...a} />)}</svg>;
 export const cx = (...a) => a.filter(Boolean).join(' ');
@@ -72,7 +72,7 @@ export const Choices = ({ label, value, onPick, items, show }) => <div class="ch
 export const Chips = ({ items, value, onPick, label }) => <div class="chips" role="group" aria-label={label}>{items.map(([k, t]) => <button key={k} type="button" class={cx('chip', value === k && 'on')} aria-pressed={value === k} onClick={() => onPick(k)}>{t}</button>)}</div>;
 export const Bar = ({ part, label }) => <div class="bar" role="img" aria-label={label}><i style={{ width: Math.max(0, Math.min(100, part * 100)) + '%' }} /></div>;
 // Everything a visitor can only meet by simulating it sits in this clearly marked box
-export const Proto = ({ title = 'Prototype: try what could go wrong', items, open }) => { const [o, set] = useState(!!open); return <div class="proto"><button type="button" aria-expanded={o} onClick={() => set(!o)}><Icon n="Play" s={20} /><span>{title}</span><Icon n={o ? 'ChevronUp' : 'ChevronDown'} s={20} /></button>{o && <div class="chips">{items.filter(Boolean).map(([t, fn, on]) => <button key={t} type="button" class={cx('chip', on && 'on')} aria-pressed={on === undefined ? undefined : !!on} onClick={fn}>{t}</button>)}</div>}</div>; };
+export const Proto = ({ title = 'Prototype: try what could go wrong', items, open }) => { const [x, set] = useState(null), o = x ?? !!open; return <div class="proto"><button type="button" aria-expanded={o} onClick={() => set(!o)}><Icon n="Play" s={20} /><span>{title}</span><Icon n={o ? 'ChevronUp' : 'ChevronDown'} s={20} /></button>{o && <div class="chips">{items.filter(Boolean).map(([t, fn, on]) => <button key={t} type="button" class={cx('chip', on && 'on')} aria-pressed={on === undefined ? undefined : !!on} onClick={fn}>{t}</button>)}</div>}</div>; };
 export const NoReal = () => <p class="noreal"><Icon n="Info" s={20} /><span>This is a prototype. Please don't type real personal or bank details.</span></p>;
 export const Empty = ({ text, children }) => <Card tone="soft" class="empty"><span class="dot" aria-hidden="true" /><p>{text}</p>{children}</Card>;
 export const Done = ({ title, children, actions, tone }) => <div class="done"><span class={cx('tick', tone)} aria-hidden="true"><Icon n={tone === 'stop' ? 'ShieldAlert' : tone === 'wait' ? 'Hourglass' : 'Check'} s={52} w={2.6} /></span><h1 tabIndex={-1}>{title}</h1>{children}<div class="stack">{actions}</div></div>;
@@ -81,7 +81,7 @@ export const Iban = ({ iban, bad = -1, extra }) => <span class="iban">{groups(ib
 export const statusWord = (t) => ({ pending: 'On its way', declined: 'Declined', returned: 'Sent back', refused: 'Refused', released: 'Not taken' }[t.status]);
 export function TxRow({ t, showDay, onClick }) {
   const cat = catInfo(t.cat), st = statusWord(t), money = m(t.amt, true), off = t.status === 'declined' || t.status === 'released' || t.status === 'refused';
-  const note = [showDay ? day(t.ts) : t.ts.slice(11, 16), st || cat[0]].join(', ');
+  const note = [showDay ? day(t.ts) : localTime(t) + (t.tz ? ` in ${t.tz[0]}` : ''), st || cat[0]].join(', ');
   return <button type="button" class="row tx" onClick={onClick || (() => go('tx', { id: t.id }))}><span class="disc" aria-hidden="true"><Icon n={cat[1]} /></span><span class="txt"><strong>{t.name}</strong><span class="note">{note}</span></span><span class={cx('amt', off && 'off')}><strong>{money}</strong></span></button>;
 }
 export const shareText = (title, text) => openModal({ kind: 'ask', title, text: 'Copy this text and paste it in a message. In the prototype nothing is sent.', select: text, ok: 'Copy the text', cancel: 'Close' }).then((y) => y && copy(text, title));

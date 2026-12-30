@@ -47,6 +47,14 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | INTL-6 | Let the other person add their details | A secure link asks them for the account details |
 | INTL-7 | Repeat or schedule | As for transfers in euros. The rate is the one on the day, and the app says so |
 
+**Rules**
+
+- Money can be sent to the United Kingdom, the United States, Switzerland, Poland, Sweden, Japan and Brazil, each in its own currency. Euro area countries use the normal euro transfer.
+- From €10,000.00, the customer adds a document that shows where the money comes from. The check takes 1 working day.
+- At most €50,000.00 can leave in a day. A larger amount is sent in parts, on several working days.
+- A transfer is converted about 30 minutes after it is sent. Until then, cancelling returns everything, including the fee.
+- When a transfer comes back, the fee is given back, and the customer carries the difference in the exchange rate.
+
 | Code | Situation | What the app does |
 | --- | --- | --- |
 | INTL-E1 | A detail is missing or wrong for that country | It explains where to find it, for example "6-digit sort code, on a bank card or statement" |
@@ -72,6 +80,8 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | TRAV-4 | Buy mobile data for the trip | Choose the country and the amount of data, then simulated installation steps. Example prices for 30 days: 1 GB €4.00, 5 GB €12.00 |
 | TRAV-5 | See what a trip cost | Spending by trip, in euros and in the local currency |
 
+**Rule:** mobile data must be installed within 180 days. If it isn't, the full price comes back by itself. Once installed, it lasts 30 days and can't be refunded.
+
 | Code | Situation | What the app does |
 | --- | --- | --- |
 | TRAV-E1 | The card is blocked for that region | The declined payment alert offers to allow the region for the trip only |
@@ -96,7 +106,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | POTS-7 | Save with someone | An invited person sees and adds to that pot only |
 | POTS-8 | Reach the goal | A quiet celebration, then: spend, keep, or start another |
 
-**Rule:** pots don't earn interest. The app says so when a pot is created, and points to savings for money that isn't needed soon.
+**Rule:** pots don't earn interest. The app says so when a pot is created, and points to savings for money that isn't needed soon. Only one pot at a time can receive the rounding up.
 
 | Code | Situation | What the app does |
 | --- | --- | --- |
@@ -123,6 +133,11 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | SAVE-6 | Know the money is protected | A page explains the European guarantee of €100,000 per person and per bank, and reminds visitors that Plainly is fictitious |
 | SAVE-7 | Get the yearly interest document | A sample PDF with the total interest and tax withheld |
 
+**Rules**
+
+- The guarantee counts the main account, half of the shared account, pots, savings and other currencies. For Nina that is €29,232.41.
+- **Worked example for SAVE-E5:** €1,000.00 saved today for 12 months ends on Saturday 18 March 2028. It is paid on Monday 20 March 2028, with €26.14 of interest: €26.00, plus €0.14 for the two extra days.
+
 | Code | Situation | What the app does |
 | --- | --- | --- |
 | SAVE-E1 | They need the fixed savings early | It shows the cost before confirming. Closing Nina's today costs 90 days of interest: €65.53 earned, minus €32.05, so she keeps €33.48 plus her €5,000.00 |
@@ -146,7 +161,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | SHAR-5 | Choose who gets which alerts | Each person decides for themselves |
 | SHAR-6 | Leave or close it | The process depends on both. See the edge cases |
 
-**Rules:** both people can see and use all of the shared account, and both are responsible for it. Neither can see the other's personal accounts, and the app repeats this at the start.
+**Rules:** both people can see and use all of the shared account, and both are responsible for it. Neither can see the other's personal accounts, and the app repeats this at the start. While both must approve each payment, cards for the shared account are paused, and bills that both already agreed to continue.
 
 | Code | Situation | What the app does |
 | --- | --- | --- |
@@ -170,6 +185,12 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | YOUN-4 | Set small paid tasks | The child marks it done, the parent approves, the money moves |
 | YOUN-5 | Give more independence with age | At 13 and 16 the app suggests which rules to review |
 
+**Rules**
+
+- The account starts with €50.00 a week for spending, online shopping off and cash allowed up to €20.00 a day. The parent can set at most €500.00 a week.
+- Shops that sell alcohol, tobacco or gambling are always blocked before 18.
+- The child sees the same rules in their own app. The money belongs to the child, so it isn't in the parent's total.
+
 | Code | Situation | What the app does |
 | --- | --- | --- |
 | YOUN-E1 | The child turns 18 | From 60 days before, they are invited to confirm their identity. The parent's access ends on the birthday |
@@ -187,6 +208,8 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | LINK-1 | Add another bank | Choose the bank, read what is shared and for how long, then approve on a simulated page of that bank |
 | LINK-2 | See everything together | The total shows "At Plainly" and "At other banks" separately |
 | LINK-3 | Stop sharing | One tap. The data is deleted from Plainly |
+
+**Rule:** Plainly can only look at accounts at other banks. It can't pay or move money from them, and it never asks for the password of the other bank.
 
 | Code | Situation | What the app does |
 | --- | --- | --- |

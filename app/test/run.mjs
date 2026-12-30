@@ -1,9 +1,9 @@
-// Behaviour tests. Each one starts with a clean browser: node test/run.mjs [code ...]
+// Behaviour tests. Each one starts with a clean browser: node test/run.mjs [code ...], or a part of all of them: node test/run.mjs 1/3
 import { chromium } from 'playwright-core';
 import { readdirSync } from 'node:fs';
 const t0 = Date.now(), tests = []; globalThis.T = (code, what, fn, o = {}) => tests.push({ code, what, fn, o });
 for (const f of readdirSync('test/cases').sort()) await import('./cases/' + f);
-const want = process.argv.slice(2), list = want.length ? tests.filter((t) => want.some((w) => t.code.split(' ').includes(w) || t.code.startsWith(w + '-') )) : tests;
+const want = process.argv.slice(2), part = want[0]?.match(/^(\d)\/(\d)$/), list = part ? tests.filter((t, i) => i % +part[2] === +part[1] - 1) : want.length ? tests.filter((t) => want.some((w) => t.code.split(' ').includes(w) || t.code.startsWith(w + '-') )) : tests;
 const br = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const url = 'file://' + process.cwd() + '/dist/index.html', bad = [];
 const one = async (t) => {
@@ -25,9 +25,9 @@ const one = async (t) => {
     face: () => a.tap('Use fingerprint or face'), bal: (k = 'main') => p.evaluate((k) => __plainly.S().accounts[k].bal, k), reload: async () => { await p.waitForTimeout(160); await p.reload(); await p.waitForTimeout(80); },
   };
   try {
-    await p.goto(url); if (!o.raw) { await a.tap('Explore as Nina'); await a.fill('Your 6-digit passcode', '246810'); await a.w(60); }
+    await p.goto(url, { timeout: 15000 }); if (!o.raw) { await a.tap('Explore as Nina'); await a.fill('Your 6-digit passcode', '246810'); await a.w(60); }
     await t.fn(a); if (errs.length && !o.errs) throw new Error('console: ' + errs[0]);
-  } catch (e) { bad.push(t.code); console.log(`FAIL ${t.code} ${t.what}\n     ${e.message.slice(0, 700)}`); }
+  } catch (e) { bad.push(t.code); console.log(`FAIL ${t.code} ${t.what}\n     ${e.message.slice(0, 700)}${errs.length ? "\n     console: " + errs[0].slice(0, 300) : ""}`); }
   await ctx.close();
 };
 const q = [...list]; await Promise.all(Array.from({ length: 8 }, async () => { while (q.length) await one(q.shift()); }));

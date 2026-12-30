@@ -77,10 +77,11 @@ Plainly is fictitious, so it isn't legally bound by these rules. They make the p
 | Complaints about payments are answered within 15 working days, or 35 in exceptional cases. Euro payments cost the same across the European Union as at home | HELP-4, HELP-E3, QA-194, QA-241 | [Your Europe](https://europa.eu/youreurope/citizens/consumers/financial-products-and-services/payments-transfers-cheques/index_fr.htm) |
 | Deposits are guaranteed up to €100,000 per person and per bank | SAVE-6, SAVE-E4, QA-55 | [French deposit guarantee fund](https://www.garantiedesdepots.fr/en/node/22) |
 | If an investment firm can't return a client's investments, schemes cover at least €20,000 per investor, but never market losses | QA-150 | [European Commission](https://finance.ec.europa.eu/capital-markets-union-and-financial-markets/financial-markets/securities-markets/investor-compensation-schemes_en) |
+| Permission to see accounts at another bank lasts at most 180 days, then the customer renews it (checked on 30 December 2026) | LINK-1 and LINK-E1 | [Regulation (EU) 2022/2360](https://eur-lex.europa.eu/eli/reg/2022/2360) |
 | Everyone living legally in the European Union has a right to a basic payment account | QA-227 | [European Commission](https://finance.ec.europa.eu/consumer-finance-and-payments/retail-financial-services/access-bank-accounts_en?prefLang=el) |
 | Protection for crypto is limited, and some people who promote investments online are paid to do it | QA-137, QA-185 | [European Banking Authority](https://www.eba.europa.eu/node/18875), [ESMA](https://www.esma.europa.eu/sites/default/files/2026-01/IE_Ireland_en_-_Finfluencers_factsheet.pdf) |
 
-**From general knowledge, not checked against a source:** the 14-day period to cancel, the 180-day permission for other banks, and the 1 to 7 risk scale. They are widely used, but should be confirmed if the project page quotes them as facts. Some limits, waiting times and thresholds are design choices, not legal requirements.
+**From general knowledge, not checked against a source:** the 14-day period to cancel, the 7 working days in which a guarantee fund pays, what the European health card covers, and the 1 to 7 risk scale. They are widely used, but should be confirmed if the project page quotes them as facts. Some limits, waiting times and thresholds are design choices, not legal requirements.
 
 ## Research on people and products
 
