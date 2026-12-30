@@ -1,0 +1,145 @@
+import { useLayoutEffect, useState } from 'preact/hooks';
+import { makeNina, makeAlex, CATS, OTHER_CATS, VERSION, LIMITS } from './data.js';
+import { TODAY, NOW, eur, uid, addDays, addMonths, nextWorking, day, longDay, diffDays, plain } from './lib.js';
+
+const KEY = 'plainly';
+export const freshPrefs = () => ({ size: 1, simple: false, contrast: false, calm: false, dyslexia: false });
+const fresh = () => ({ v: VERSION, entered: false, active: 'nina', signed: false, nina: makeNina(), alex: null, open: null, nav: [{ r: 'home', p: {}, f: {} }], prefs: freshPrefs(), offline: false, sign: { tries: 0, rounds: 0, until: 0 } });
+export let root = fresh();
+export const session = { modal: [], toast: null, other: false, idle: 0, blocked: false, note: null };
+let subs = new Set(), timer, tabId = uid('tab');
+
+export const S = () => root[root.active] || root.nina;
+export const refresh = () => subs.forEach((f) => f({}));
+export const useStore = () => { const [, set] = useState({}); useLayoutEffect(() => { subs.add(set); return () => subs.delete(set); }, []); };
+const saveNow = () => { if (session.other) return; try { localStorage.setItem(KEY, JSON.stringify(root)); } catch { session.blocked = true; } };
+const save = () => { clearTimeout(timer); timer = setTimeout(saveNow, 120); };
+export const act = (fn) => { const r = fn(S(), root); save(); refresh(); return r; };
+
+export const load = () => {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) { const d = JSON.parse(raw); if (d && d.v === VERSION && d.nina) { root = d; const o = d.open; /* the phone used to be a step of its own */ if (o && o.v !== 2) { delete o.a.phone; o.step = [0, 1, 2, 2, 3][o.step] ?? 4; o.sub = ''; o.edit = false; } o && (o.v = 2); } else session.note = 'The prototype was updated, so it started fresh.'; }
+  } catch { session.blocked = true; }
+  addEventListener('pagehide', saveNow);
+  try {
+    // The newest tab wins; the older one offers to refresh (PRO-E3)
+    const ch = new BroadcastChannel('plainly');
+    ch.onmessage = (e) => { if (e.data !== tabId) { saveNow(); session.other = true; refresh(); } };
+    ch.postMessage(tabId);
+  } catch { /* not supported */ }
+};
+export const resetAll = (keepEntered) => { const prefs = root.prefs; root = fresh(); root.prefs = keepEntered ? prefs : freshPrefs(); root.entered = !!keepEntered; root.signed = !!keepEntered; session.modal = []; session.note = null; saveNow(); refresh(); };
+
+// ---------- Moving around ----------
+let depth = 0, ignore = 0, routes = {};
+export const setRoutes = (r) => { routes = r; };
+const push = () => { try { history.pushState({ d: ++depth }, ''); } catch { /* sandboxed */ } };
+const TABS = ['home', 'payments', 'cards', 'ask'];
+// Reads out the new screen's title, unless the person has already pressed something on it: then the focus stays with them
+let presses = 0;
+for (const e of ['keydown', 'pointerdown']) addEventListener(e, () => { presses++; }, true);
+export const scrollTop = () => { const at = presses; setTimeout(() => { const m = document.getElementById('main'); if (!m) return; m.scrollTop = 0; if (presses === at) m.querySelector('h1')?.focus({ preventScroll: true }); else if (m.contains(document.activeElement)) document.activeElement.scrollIntoView({ block: 'nearest' }); }, 0); };
+export const top = () => root.nav[root.nav.length - 1];
+export const go = (r, p = {}) => {
+  session.modal = [];
+  if (!routes[r]) { root.nav = [{ r: 'home', p: {}, f: {} }]; toast("We couldn't find that page."); save(); refresh(); return; }
+  if (r === 'ask' && top().r !== 'ask') p = { from: top().r, ...p };
+  if (TABS.includes(r)) root.nav = r === 'home' ? [{ r, p, f: {} }] : [{ r: 'home', p: {}, f: {} }, { r, p, f: {} }];
+  else root.nav = [...root.nav, { r, p, f: {} }];
+  push(); save(); refresh(); scrollTop();
+};
+export const helpGo = (p = {}) => { const from = top().r; root.nav = [...root.nav, { r: 'ask', p: { from, pushed: true, ...p }, f: {} }]; push(); save(); refresh(); scrollTop(); };
+export const swap = (r, p = {}) => { root.nav = [...root.nav.slice(0, -1), { r, p, f: {} }]; save(); refresh(); scrollTop(); };
+// Back goes one step back inside a task; a task opened halfway (for example with a person already chosen) is left instead
+const inTask = (t) => t.f.step > 0 && t.f.prev?.length > 0 && !t.f.done && !t.f.noBack;
+const popNow = () => { if (session.modal.length) { closeModal(); return; } const t = top(); if (inTask(t)) { t.f = { ...t.f, step: t.f.prev[t.f.prev.length - 1], prev: t.f.prev.slice(0, -1) }; } else if (root.nav.length > 1) root.nav = root.nav.slice(0, -1); save(); refresh(); scrollTop(); };
+export const back = () => {
+  const t = top(), leaving = !inTask(t);
+  const run = () => { popNow(); if (depth > 0) { ignore++; depth--; try { history.back(); } catch { ignore--; } setTimeout(() => { ignore = 0; }, 400); } };
+  if (leaving && t.f.dirty && !t.f.done) ask({ title: 'Leave without finishing?', text: 'What you typed here will be lost.', ok: 'Leave', cancel: 'Stay here', danger: true }).then((y) => y && run());
+  else run();
+};
+export const leave = (n = 1) => { root.nav = root.nav.length > n ? root.nav.slice(0, -n) : [{ r: 'home', p: {}, f: {} }]; save(); refresh(); scrollTop(); };
+addEventListener('popstate', () => { if (ignore > 0) { ignore--; return; } if (depth > 0) depth--; if (root.signed || root.open?.on) popNow(); });
+// A form that survives a reload: its values live in the navigation entry (PRO-E2)
+export const useF = (init) => {
+  const t = top();
+  for (const k in init) if (!(k in t.f)) t.f[k] = init[k];
+  return new Proxy(t.f, { get: (o, k) => (k === 'set' ? (x, scroll) => { const n = { ...t.f, ...x }; if ('step' in x && x.step !== t.f.step) { n.prev = [...(t.f.prev || []), t.f.step]; if (x.replace) n.prev = t.f.prev; scroll = true; } t.f = n; save(); refresh(); if (scroll) scrollTop(); } : t.f[k]) });
+};
+
+// ---------- Dialogs and short notes ----------
+let toastTimer;
+export const toast = (msg) => { session.toast = msg; clearTimeout(toastTimer); toastTimer = setTimeout(() => { session.toast = null; refresh(); }, 5000); refresh(); };
+let lastFocus;
+export const openModal = (m) => new Promise((res) => { if (!session.modal.length) lastFocus = document.activeElement; session.modal = [...session.modal, { ...m, res }]; refresh(); });
+export const closeModal = (v = false) => { const m = session.modal[session.modal.length - 1]; if (!m) return; session.modal = session.modal.slice(0, -1); refresh(); m.res(v); if (!session.modal.length) { const at = presses; setTimeout(() => presses === at && lastFocus?.isConnected && lastFocus.focus?.({ preventScroll: true }), 0); } };
+export const ask = (o) => openModal({ kind: 'ask', ...o });
+export const confirmYou = (what) => openModal({ kind: 'level2', what });
+export const offlineStop = () => { if (!root.offline) return false; ask({ title: 'You are offline', text: 'Money can only move with an internet connection. Nothing was sent. Your details are kept.', ok: 'Turn the internet back on', cancel: 'Close' }).then((y) => y && act((s, r) => { r.offline = false; toast('You are back online.'); })); return true; };
+export const copy = async (text, what) => { try { await navigator.clipboard.writeText(text); toast(`${what} copied.`); } catch { ask({ title: what, text: 'Your browser didn\'t allow copying. Select the text below instead.', select: text, ok: 'Close' }); } };
+
+// ---------- What the numbers mean ----------
+export const m = (c, sign) => (S().hidden ? '€••••' : eur(c, sign));
+export const hid = (t) => (S().hidden ? String(t).replace(/€\d[\d,]*(\.\d+)?/g, '€••••') : t); // hides amounts inside sentences too
+export const catInfo = (c) => { const s = S(); return s.customCats[c] || CATS[c] || OTHER_CATS[c] || ['Other', 'Circle']; };
+export const isSpendCat = (c) => !!(CATS[c] || S().customCats[c]);
+export const allSpendCats = () => ({ ...CATS, ...S().customCats });
+export const counts = (t) => t.acc === 'main' && isSpendCat(t.cat) && (t.status === 'done' || t.status === 'pending') && !t.excluded;
+// Only Nina's part counts when a purchase was split (BUDG-E7)
+export const ownPart = (t) => -t.amt - (t.split ? t.split.parts.filter((p) => !p.me && p.status !== 'declined').reduce((a, p) => a + p.amt, 0) : 0);
+export const spendParts = (t) => (t.parts ? t.parts.map((p) => [p.cat, p.amt]) : [[t.cat, ownPart(t)]]);
+export const spending = (from, to = TODAY) => {
+  const by = {}; let total = 0; const items = [];
+  for (const t of S().txs) { const d = t.ts.slice(0, 10); if (d < from || d > to || !counts(t)) continue; items.push(t); for (const [c, a] of spendParts(t)) { by[c] = (by[c] || 0) + a; total += a; } }
+  return { total, by, items };
+};
+export const period = () => { const s = S(); return s.monthStart === 'payday' && s.payday ? { from: s.paid ? TODAY : '2027-02-26', to: addDays(s.payday, -1), label: 'since payday' } : { from: '2027-03-01', to: '2027-03-31', label: 'in March' }; };
+export const prevPeriod = () => (S().monthStart === 'payday' ? { from: '2027-01-27', to: addDays('2027-01-27', diffDays(period().from, TODAY)) } : { from: '2027-02-01', to: '2027-02-18' });
+export const total = () => Object.values(S().accounts).filter((a) => !a.broken).reduce((x, a) => x + a.bal, 0);
+export const upcoming = (days = 30, until) => {
+  const s = S(), end = until ? addDays(until, -1) : addDays(TODAY, days), out = [];
+  for (const b of s.mandates) { if (b.gone) continue; let due = `2027-03-${String(b.day).padStart(2, '0')}`; for (let i = 0; i < 3; i++, due = addMonths(due, 1, b.day)) { const date = nextWorking(due); if (date > TODAY && date <= end && !(b.paidEarly === due)) out.push({ id: b.id + due, kind: 'dd', ref: b.id, name: b.name, amt: i < 2 && b.nextAmt && due === (b.nextDue || due) ? b.nextAmt : b.amt, date, due, acc: b.acc, blocked: b.blocked || (b.max && b.amt > b.max) }); } }
+  for (const p of s.scheduled) { let d = p.next, n = 0; while (d <= end && n < 40 && (!p.end || d <= p.end)) { if (d > TODAY) out.push({ id: p.id + d, kind: 'planned', ref: p.id, name: p.to, amt: p.amt, date: d, due: d, acc: p.from }); if (p.freq === 'once') break; d = nextRepeat(d, p); n++; } }
+  return out.sort((a, b) => (a.date + a.kind < b.date + b.kind ? -1 : 1));
+};
+export const nextRepeat = (d, p) => (p.freq === 'week' ? addDays(d, 7) : addMonths(d, p.freq === 'year' ? 12 : 1, p.day || +d.slice(8, 10)));
+export const afterBills = () => { const s = S(), bills = upcoming(30, s.payday || addDays(TODAY, 31)).filter((b) => b.acc === 'main' && !b.blocked), sum = bills.reduce((a, b) => a + b.amt, 0); return { bills, sum, left: s.accounts.main.bal - sum, payday: s.payday }; };
+const real = (t) => t.status !== 'declined' && t.status !== 'released' && t.status !== 'refused';
+export const sentToday = () => S().txs.filter((t) => t.out && t.ts.startsWith(TODAY) && real(t)).reduce((a, t) => a - t.amt, 0);
+export const cardToday = () => S().txs.filter((t) => t.type === 'card' && t.ts.startsWith(TODAY) && real(t) && t.amt < 0 && !t.paidOn).reduce((a, t) => a - t.amt, 0);
+export const transferLimit = () => { const s = S(); return s.street ? Math.min(20000, s.limits.transfer) : s.limits.transfer; };
+export const applyLimits = () => act((s) => { for (const c of s.limitChanges) s.limits[c.k] = c.val; s.limitChanges = []; });
+export const statement = (acc, from, to) => {
+  let close = S().accounts[acc].bal; const items = [];
+  for (const t of S().txs) { if (t.acc !== acc || !real(t)) continue; const d = t.ts.slice(0, 10); if (d > to) close -= t.amt; else if (d >= from) items.push(t); }
+  const inn = items.filter((t) => t.amt > 0).reduce((a, t) => a + t.amt, 0), out = items.filter((t) => t.amt < 0).reduce((a, t) => a + t.amt, 0);
+  return { items: items.reverse(), inn, out, close, open: close - inn - out };
+};
+export const matchTx = (t, q) => { const s = plain(q.trim()); if (!s) return true; const num = s.replace(/[€\s]/g, '').replace(',', '.'); return plain([t.name, t.raw, t.note, t.ref, (t.tags || []).join(' '), catInfo(t.cat)[0], t.place].filter(Boolean).join(' ')).includes(s) || (/^\d+(\.\d*)?$/.test(num) && (Math.abs(t.amt) / 100).toFixed(2).startsWith(num)); };
+
+// ---------- Actions that move money ----------
+export const notify = (n) => { const s = S(); s.notifs = [{ id: uid('n'), ts: `${TODAY}T${NOW}`, ...n }, ...s.notifs]; if (!n.silent) toast(hid(n.title)); };
+export const addTx = (t) => { const s = S(), x = { id: uid('t'), acc: 'main', ts: `${TODAY}T${NOW}`, status: 'done', at: Date.now(), ...t }; s.txs = [x, ...s.txs]; if (real(x)) s.accounts[x.acc].bal += x.amt; return x; };
+export const isFresh = (p) => !!p && !p.plainly && p.addedToday;
+export const sendMoney = ({ person, amt, from, msg, when, name }) => act((s) => {
+  const t = addTx({ acc: from, name: person.name || name, amt: -amt, cat: 'transfer', type: 'transfer', person: person.id, ref: msg || '', out: true, status: when?.standard ? 'pending' : 'done', arrives: when?.standard });
+  person.last = t.at; return t;
+});
+export const moveOwn = (from, to, amt) => act((s) => { const A = s.accounts; addTx({ acc: to, name: A[from].name, amt, cat: 'transfer', type: 'internal' }); return addTx({ acc: from, name: `To ${A[to].name.toLowerCase()}`, amt: -amt, cat: to === 'shared' ? 'home' : 'transfer', type: 'internal' }); });
+export const replaceCard = (old, why) => {
+  const s = S(); old.status = 'blocked'; old.frozen = true; old.why = why;
+  const n = String(2000 + Math.floor(Math.random() * 7000));
+  const v = { ...JSON.parse(JSON.stringify(s.cards[0])), id: uid('c'), name: 'Virtual card', last4: n, num: `4000 1234 5678 ${n}`, virtual: true, main: false, status: 'active', frozen: false, why: undefined, exp: '03/28', cvc: String(110 + Math.floor(Math.random() * 800)), sw: { online: true, contactless: true, cash: false, strip: false } };
+  s.cards.push(v);
+  if (!old.virtual) { const k = String(2000 + Math.floor(Math.random() * 7000)); s.cards.unshift({ ...JSON.parse(JSON.stringify(v)), id: uid('c'), name: 'Debit card', last4: k, num: `4000 1234 5678 ${k}`, virtual: false, main: true, status: 'ordered', exp: '03/31', delivery: 1, sw: { online: true, contactless: true, cash: true, strip: false } }); old.main = false; }
+  return v;
+};
+export const emergencyOn = () => act((s) => { s.frozenAll = { cards: s.cards.map((c) => [c.id, c.frozen]), devices: s.devices, held: s.held }; s.cards.forEach((c) => { c.frozen = true; }); s.devices = s.devices.filter((d) => d.id === 'this'); notify({ kind: 'sec', title: 'Everything is stopped', text: 'Cards are frozen, outgoing payments are stopped and other devices are signed out.', go: ['emergency'], attention: true, tag: 'emergency' }); });
+export const emergencyOff = () => act((s) => { const p = s.frozenAll; if (!p) return; s.cards.forEach((c) => { const o = p.cards.find((x) => x[0] === c.id); if (o) c.frozen = o[1]; }); s.devices = p.devices; s.held = p.held; s.frozenAll = null; s.notifs.forEach((n) => { if (n.tag === 'emergency') { n.done = true; n.attention = false; } }); });
+export const done = (tag) => S().notifs.forEach((n) => { if (n.tag === tag || n.ref === tag) { n.done = true; n.attention = false; n.read = true; } });
+export const later = (ms, fn) => { const who = root.active, st = S(); setTimeout(() => { if (root.active === who && S() === st) act(fn); }, ms); };
+export const startAlex = (a) => { root.alex = makeAlex(a); root.active = 'alex'; root.signed = true; root.entered = true; root.nav = [{ r: 'home', p: {}, f: {} }]; save(); refresh(); };
+export const enterNina = () => act((s, r) => { r.entered = true; r.active = 'nina'; r.signed = false; r.nav = [{ r: 'home', p: {}, f: {} }]; });
+export { LIMITS, day, longDay };
