@@ -84,7 +84,7 @@ export function TxRow({ t, showDay, onClick }) {
   const note = [showDay ? day(t.ts) : localTime(t) + (t.tz ? ` in ${t.tz[0]}` : ''), st || cat[0]].join(', ');
   return <button type="button" class="row tx" onClick={onClick || (() => go('tx', { id: t.id }))}><span class="disc" aria-hidden="true"><Icon n={cat[1]} /></span><span class="txt"><strong>{t.name}</strong><span class="note">{note}</span></span><span class={cx('amt', off && 'off')}><strong>{money}</strong></span></button>;
 }
-export const shareText = (title, text) => openModal({ kind: 'ask', title, text: 'Copy this text and paste it in a message. In the prototype nothing is sent.', select: text, ok: 'Copy the text', cancel: 'Close' }).then((y) => y && copy(text, title));
+export { shareText } from './share.jsx';
 
 // ---------- Dialogs ----------
 function Level2({ what }) {
@@ -102,7 +102,7 @@ export function Modals() {
   const q = session.modal[session.modal.length - 1], ref = useRef();
   useLayoutEffect(() => {
     if (!q) return; const el = ref.current; el.querySelector('h2')?.focus();
-    const key = (e) => { if (e.key === 'Escape') closeModal(false); if (e.key === 'Tab') { const f = [...el.querySelectorAll('button,input,textarea,a[href]')]; if (!f.length) return; const a = document.activeElement; if (e.shiftKey && (a === f[0] || !f.includes(a))) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } } };
+    const key = (e) => { if (e.key === 'Escape') closeModal(false); if (e.key === 'Tab') { const f = [...el.querySelectorAll('button,input,textarea,select,a[href]')]; if (!f.length) return; const a = document.activeElement; if (e.shiftKey && (a === f[0] || !f.includes(a))) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } } };
     addEventListener('keydown', key); return () => removeEventListener('keydown', key);
   }, [q]);
   if (!q) return null;

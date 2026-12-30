@@ -10,6 +10,7 @@ The specification is `/mnt/project-files/sdd/` (page 4 is Stage 1, page 5 is Sta
 - `src/addresses.js`: address formats of 250 countries, made by `tools/addresses.py` from Google's public address data (google-i18n-address, BSD licence). `src/address.jsx` is the one address form, used in account opening and My account.
 - `src/postcodes.json`: postcode, town and region for 12 countries, made by `tools/postcodes.py` from GeoNames (CC BY 4.0, credit is on the Licenses screen in My account). It sits last on the page, so the app starts before it arrives. `src/lookup.js` reads it; nothing is sent anywhere.
 - `src/codes.jsx`: secret codes. They are never shown inside Plainly. The visitor chooses SMS or WhatsApp, and the code arrives in a simulated messages app (real messages would cost money). Used in account opening and in My account.
+- `src/share.jsx`: every Share button. Email, SMS and WhatsApp are simulated, and Copy the text really copies. Nothing is sent.
 - `src/phone.jsx`: the phone form. The formats of 243 countries and territories come from the free package `libphonenumber-js` (MIT, made from Google's public phone data, credit is on the Licenses screen). It is built into the page; nothing is sent anywhere.
 - `src/plainly-sans.woff2`: the typeface. It is Atkinson Hyperlegible Next with a plain zero instead of the crossed one, made by `tools/plain-zero.py` (SIL Open Font License, in `src/plainly-sans-LICENSE.txt`).
 - Build: copy this folder to a local disk, `npm install`, `node build.mjs`.
