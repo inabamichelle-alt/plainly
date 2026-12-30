@@ -1,6 +1,6 @@
 # 9. Prepared answers
 
-These are all the answers the assistant can give: **295 questions**, in one database. Each row holds the question, other ways to ask it, the answer, its button and the stage in which it first appears. To change what the assistant says, change the row.
+These are all the answers the assistant can give: **297 questions**, in one database. Each row holds the question, other ways to ask it, the answer, its button and the stage in which it first appears. To change what the assistant says, change the row.
 
 - **The number in the QA column is the code.** 14 means QA-14.
 - **Figures are Nina's on the demo day.** Where "Nina's figures" is ticked, the app works them out from the current data, so they change when the visitor uses the prototype.
@@ -14,11 +14,11 @@ These are all the answers the assistant can give: **295 questions**, in one data
 | Subject | Topics | Answers |
 | --- | --- | --- |
 | Investing | Investing basics, Investment products, Risk and returns, Costs and tax, How to invest, My investments, Investment scams | 116 |
-| Everyday banking | Payments, Cards, Account and security, My money, Life changes, Banking words | 98 |
+| Everyday banking | Payments, Cards, Account and security, My money, Life changes, Banking words | 100 |
 | Saving, travel and currencies | Saving, Travel and currencies | 27 |
 | Credit and insurance | Credit, Insurance | 24 |
 | Help and the prototype | Urgent help, Using the app, About the prototype, Small talk | 30 |
-| **Total** |  | **295** |
+| **Total** |  | **297** |
 
 ## What it leaves out on purpose
 
@@ -80,6 +80,7 @@ Anything else gets the honest message on page 8.
 | 207 | Someone I don't know is asking me for money | You don't have to pay. Decline the request, then block and report the person if it looks suspicious. | payment request from a stranger; unknown request; suspicious request; decline a request; block someone | See requests | 1 |  |  |
 | 208 | Why is my payment being held for checks? | Something looked like a common scam, such as a new person or an unusual amount. The pause gives you time to check. Nothing has left your account. | payment paused; why do I have to wait; security check on transfer; 30 minute wait; transfer blocked | What to check | 1 |  |  |
 | 295 | How do I split costs with a group? | Create a group in Request. Add each expense, and I show the fewest payments needed to settle. | group expenses; holiday costs with friends; share expenses; who owes what; settle up | Create a group | 1 |  |  |
+| 296 | How do I set up a bill? | In Payments, choose Set up a bill. The company can take the money each time, or you send the same amount regularly. You can also pay a single bill. | add a bill; set up a direct debit; let a company take money; pay a company automatically; where do I set up my bills | Set up a bill | 1 |  |  |
 
 ### Cards
 
@@ -121,9 +122,10 @@ Anything else gets the honest message on page 8.
 | 42 | What subscriptions do I have? | Your monthly payments include Atelier Gym, Lumo Mobile and Tonal Music. Tonal Music went up by €1.00 a month in January. | monthly subscriptions; list my subscriptions; what am I subscribed to; recurring charges; did a price go up | See subscriptions | 1 | Yes |  |
 | 43 | How can I spend less? | You've used 95% of your Shopping budget. Your subscriptions are another place to look. I won't judge: you decide what matters. | save money; cut costs; reduce my spending; I spend too much; tips to save | See my budget | 1 | Yes |  |
 | 44 | What is NVL RETAIL 0042? | It's Novella, a bookshop. Some shops use their company name for payments. If you haven't bought anything there, report it. | strange name; unknown shop; what is nvl; who is nvl retail; weird payment name | See payment | 1 | Yes |  |
-| 256 | How do I set a budget? | Open Spending and choose a category. I suggest an amount based on your last three months, and you decide. | budget; spending limit by category; plan my spending; monthly budget; control my expenses | Set a budget | 1 |  |  |
+| 256 | How do I set a budget? | In My account, open Budgets and categories and choose a category. I suggest an amount based on your last three months, and you decide. | budget; spending limit by category; plan my spending; monthly budget; control my expenses | Set a budget | 1 |  |  |
 | 257 | How do I change a payment's category? | Open the payment and tap its category. You can change this one only, or every payment from that shop. | wrong category; recategorise; move to another category; this is not groceries; edit category | Choose a payment | 1 |  |  |
 | 258 | What does "available balance" mean? | The money you can use now. Payments that are on their way are already taken off. | available or total balance; why is my balance different; real balance; available amount; two balances | See accounts | 1 |  |  |
+| 297 | How do I create a category? | In My account, open Budgets and categories, then Create a category. You can give it a budget. You can rename or remove it later. | add a category; my own category; rename a category; remove a category; where do I set up categories | See my categories | 1 |  |  |
 
 ### Account and security
 

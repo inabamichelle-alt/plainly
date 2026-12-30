@@ -48,7 +48,7 @@ Each answer needs at least five other phrasings, including short ones ("iban?"),
 
 | Test questions | Right answer at once | At once or among the choices |
 | --- | --- | --- |
-| 98 everyday questions, written after the matching was finished | 94% | 97% |
+| 98 everyday questions, written after the matching was first finished | 93% | 95% |
 | 2,240 customer service questions from a public collection, kept apart from the learning | 87% | 92% |
 
 The honest message appeared for 29 of 30 newly written unrelated questions, and for 92% of 3,550 from a public collection.
@@ -85,7 +85,7 @@ The honest message appeared for 29 of 30 newly written unrelated questions, and 
 | --- | --- | --- |
 | ASK-E1 | Nothing matches | The honest message and three suggestions |
 | ASK-E2 | Nothing matches twice in a row | The honest message, the topic list, and other ways to get help |
-| ASK-E3 | Several answers are close | "Did you mean one of these?" with up to three choices and "None of these" |
+| ASK-E3 | Several answers are close, or the question is vague, such as "problem with card" | "Did you mean one of these?" with up to three choices and "None of these" |
 | ASK-E4 | Two questions in one message | It answers the first and offers the second as a button |
 | ASK-E5 | Another language | "In this prototype I only understand English", in English, French, Spanish, Portuguese or German when it recognises the language |
 | ASK-E6 | Only an emoji, a number, a greeting or "thanks" | A short, friendly reply and suggestions |

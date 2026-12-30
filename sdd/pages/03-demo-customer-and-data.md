@@ -82,6 +82,8 @@ The total always notes "Includes €1,146.50 you share with Tomas". What Nina ow
 
 That leaves **€3,212.37** in the main account after bills.
 
+Sample of a new company that can take money, for BILL-E9: Water, €32.00, first on Thursday 15 April. It appears only when the visitor sets it up.
+
 **Personal spending from 1 to 18 March**
 
 | Category | Amount | Monthly budget |

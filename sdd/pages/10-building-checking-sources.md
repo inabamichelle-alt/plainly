@@ -30,14 +30,14 @@ This page explains how the spec turns into the app, how each stage is checked, a
 | Page | Features | Use cases | Edge cases |
 | --- | --- | --- | --- |
 | 2. The prototype itself | 1 |  | 10 |
-| 4. Stage 1 | 13 | 101 | 118 |
+| 4. Stage 1 | 13 | 103 | 119 |
 | 5. Stage 2 | 8 | 48 | 55 |
 | 6. Stage 3 | 5 | 33 | 43 |
 | 7. Stage 4 | 8 | 42 | 52 |
 | 8. Assistant | 1 | 11 | 21 |
-| **Total** | **36** | **235** | **299** |
+| **Total** | **36** | **237** | **300** |
 
-Page 9 adds 295 prepared answers, plus the glossary.
+Page 9 adds 297 prepared answers, plus the glossary.
 
 **If time is short,** these features carry the portfolio story best and should be polished first: opening an account, Home, sending money with the name check, the pause and check for scams, card controls, the investor profile in the chat, and the recommendation with its reasoning.
 

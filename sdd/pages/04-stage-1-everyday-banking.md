@@ -80,16 +80,17 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 
 **What it is for:** answering "How am I doing?" in five seconds.
 
-**What it shows, in order:** the My account button (top left), search, messages and help, the total, the accounts, four main actions (Send, Request, Add money, Card), what needs attention, "After your bills", latest transactions, spending this month.
+**What it shows, in order:** the My account button (top left), search, messages and help, the total, four main actions (Send, Request, Add money, Card), "Your budgets", the accounts, what needs attention, "After your bills", latest transactions, spending this month.
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
 | HOME-1 | See what they have | The total and each account, matching page 3 exactly |
-| HOME-2 | Know what is really available | "After your bills: €3,212.37 until payday, Thursday 25 March". Tapping it shows the four bills |
+| HOME-2 | Know what is really available | "After your bills: €3,212.37 until payday, Thursday 25 March". Tapping it shows the four bills. A second link opens "Set up a bill" |
 | HOME-3 | See what needs attention | Up to three cards, most urgent first, each with one action. Others are one tap away |
 | HOME-4 | Hide the balances | One tap hides every amount in the app. It stays that way |
-| HOME-5 | Rearrange Home | They can move sections up and down with buttons, or hide them. "Back to standard" undoes it |
+| HOME-5 | Rearrange Home | They can move sections up and down with buttons, or hide them. "Your budgets" can be hidden but not moved. "Back to standard" undoes it |
 | HOME-6 | Search everything | One search covers transactions, people, features and help. "Freeze" finds the card action |
+| HOME-7 | Follow their budgets | The "Your budgets" card shows what is left of the planned total, how many categories are over, and a button to see or change them. With no budgets, it offers "Create a budget" |
 
 | Code | Situation | What the app does |
 | --- | --- | --- |
@@ -214,6 +215,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | BILL-5 | Get a direct debit back | Within 8 weeks, no reason needed. The money returns at once |
 | BILL-6 | Set a maximum for a company | Anything above is refused and an alert is sent |
 | BILL-7 | See subscriptions | Grouped, with yearly cost, price changes and unused trials |
+| BILL-8 | Set up a bill | They choose how the company wants to be paid. If the company takes the money (a direct debit), three steps explain it: give the company the IBAN, agree with the company, then check it in Plainly. The other two choices are a repeating payment and one single bill. It opens from Payments, Upcoming bills and Home |
 
 | Code | Situation | What the app does |
 | --- | --- | --- |
@@ -225,6 +227,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | BILL-E6 | The due date is a weekend or bank holiday | It shows the real date, the next working day |
 | BILL-E7 | The QR code can't be read or isn't a payment code | It offers typing instead. Web links are never opened |
 | BILL-E8 | The bill's IBAN differs from the usual one for this company | It stops with a warning, because fake bills do this. It suggests calling a known number |
+| BILL-E9 | A new company can take money | An alert gives the first amount and date, with "See it or block it" |
 
 ## Cards (CARD)
 
@@ -300,9 +303,9 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
 | BUDG-1 | See this month's spending | Total €677.00 and categories, compared with the same day last month |
-| BUDG-2 | Set a budget | By category, with a suggestion from the last three months |
+| BUDG-2 | Set a budget | One page, "Budgets and categories", lists the budgets, the categories without one, and their own categories. Each budget is for one category, with a suggestion from the last three months |
 | BUDG-3 | Correct a category | For one transaction or all from this shop |
-| BUDG-4 | Create their own category | Name and icon |
+| BUDG-4 | Create their own category | Name and icon. They can rename or remove it later. Removing one that is in use asks where its payments go. Its budget is deleted too |
 | BUDG-5 | See longer trends | Six months of money in, out and left over, as a chart with a text summary |
 | BUDG-6 | Choose when the month starts | On the 1st or on payday |
 | BUDG-7 | Leave something out | "Don't count this" on a transaction, reversible |
@@ -345,6 +348,8 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 
 | Group | Line | What is inside |
 | --- | --- | --- |
+| Budgets and bills | Budgets and categories | How much they plan to spend, and on what |
+| Budgets and bills | Bills | Set up, change or stop a bill |
 | You | Personal details | Name, birth date, phone, email, address, tax country, identity document |
 | You | Changes in my life | New job, move, separation, birth or death in the family |
 | Your account | Account details and documents | IBAN of each account, statements, contracts, proof of account |

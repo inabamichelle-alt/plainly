@@ -3,7 +3,7 @@
 This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
 
 **Tagline:** Banking for all  
-**Status:** official, version 1.15, 30 December 2026  
+**Status:** official, version 1.16, 30 December 2026  
 **Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
 
 ## How to read it
@@ -24,7 +24,7 @@ This is the master specification for **Plainly**, a fictitious European digital 
 | Who must find it easy | Anyone from 20 to 75, on their own phone, without help |
 | Depth | Full product: everyday banking, international, savings, investments, credit and insurance |
 | My account | Personal details, account information and settings in one place, as easy to find as in Wise or Nubank |
-| Assistant | Prepared questions and answers, not a real AI. 295 answers on investing, common bank questions and Nina's own money. Unknown questions get an honest message |
+| Assistant | Prepared questions and answers, not a real AI. 297 answers on investing, common bank questions and Nina's own money. Unknown questions get an honest message |
 | First view | A ready-made customer with months of transactions, plus an optional account opening |
 | Build order | Four stages. The assistant grows with each one |
 | Cost | Zero. No paid services, plans or data |
@@ -79,6 +79,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | 2026-12-30 | Version 1.13: the app no longer describes the project itself. Welcome has two choices, "About this prototype" became "Prototype options", and a new Licenses screen credits the free materials. Changes to PRO-E8 (page 2), My account (page 4), ASK-E15 (page 8), QA-1 and QA-4 (page 9) and the sources (page 10) |
 | 2026-12-30 | Version 1.14: the assistant weighs every word in a question instead of counting shared keywords, and the measured results are stated (page 8). Two more free sources are credited (pages 4 and 10). No answer changed |
 | 2026-12-30 | Version 1.15: every Share button offers email, SMS, WhatsApp or copying the text, and the prototype simulates the message (new section "Sharing" on page 2). WhatsApp is now also named as a way to share (this page and page 10) |
+| 2026-12-30 | Version 1.16: bills, budgets and categories are easier to find and set up, from Home, Payments and My account. New HOME-7, BILL-8 and BILL-E9, and changes to HOME-2, HOME-5, BUDG-2, BUDG-4 and My account (page 4), Back (page 2), a sample bill (page 3), ASK-E3 and the measured results (page 8). Two new answers, QA-296 and QA-297, and a new wording for QA-256 bring the total to 297 (page 9) |
 
 ## The pages
 
@@ -212,7 +213,7 @@ These rules apply everywhere, so the feature pages don't repeat them. If a featu
 - Ask opens the assistant. It is also available from the help button at the top right of every screen, always in the same place.
 - **My account** is at the top left of every main tab, as initials or a photo with the words "My account". It opens personal details, account information and settings in one tap (see PROF on page 4).
 - Messages and search sit at the top of Home.
-- Every screen opened from a main tab has a title and a visible Back button at the top left. Closing a half-finished task asks "Leave without finishing?" only if something would be lost.
+- Every screen opened from a main tab has a title and a visible Back button at the top left. Closing a half-finished task asks "Leave without finishing?" only if something would be lost. One press of Back goes back one screen, also on a slow phone.
 - Any task takes no more than one decision per screen. Long tasks show the step, for example "Step 2 of 4".
 - Nothing depends on a hidden gesture. If swiping, long-pressing or dragging does something, a visible button does it too.
 
@@ -505,6 +506,8 @@ The total always notes "Includes €1,146.50 you share with Tomas". What Nina ow
 
 That leaves **€3,212.37** in the main account after bills.
 
+Sample of a new company that can take money, for BILL-E9: Water, €32.00, first on Thursday 15 April. It appears only when the visitor sets it up.
+
 **Personal spending from 1 to 18 March**
 
 | Category | Amount | Monthly budget |
@@ -705,16 +708,17 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 
 **What it is for:** answering "How am I doing?" in five seconds.
 
-**What it shows, in order:** the My account button (top left), search, messages and help, the total, the accounts, four main actions (Send, Request, Add money, Card), what needs attention, "After your bills", latest transactions, spending this month.
+**What it shows, in order:** the My account button (top left), search, messages and help, the total, four main actions (Send, Request, Add money, Card), "Your budgets", the accounts, what needs attention, "After your bills", latest transactions, spending this month.
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
 | HOME-1 | See what they have | The total and each account, matching page 3 exactly |
-| HOME-2 | Know what is really available | "After your bills: €3,212.37 until payday, Thursday 25 March". Tapping it shows the four bills |
+| HOME-2 | Know what is really available | "After your bills: €3,212.37 until payday, Thursday 25 March". Tapping it shows the four bills. A second link opens "Set up a bill" |
 | HOME-3 | See what needs attention | Up to three cards, most urgent first, each with one action. Others are one tap away |
 | HOME-4 | Hide the balances | One tap hides every amount in the app. It stays that way |
-| HOME-5 | Rearrange Home | They can move sections up and down with buttons, or hide them. "Back to standard" undoes it |
+| HOME-5 | Rearrange Home | They can move sections up and down with buttons, or hide them. "Your budgets" can be hidden but not moved. "Back to standard" undoes it |
 | HOME-6 | Search everything | One search covers transactions, people, features and help. "Freeze" finds the card action |
+| HOME-7 | Follow their budgets | The "Your budgets" card shows what is left of the planned total, how many categories are over, and a button to see or change them. With no budgets, it offers "Create a budget" |
 
 | Code | Situation | What the app does |
 | --- | --- | --- |
@@ -839,6 +843,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | BILL-5 | Get a direct debit back | Within 8 weeks, no reason needed. The money returns at once |
 | BILL-6 | Set a maximum for a company | Anything above is refused and an alert is sent |
 | BILL-7 | See subscriptions | Grouped, with yearly cost, price changes and unused trials |
+| BILL-8 | Set up a bill | They choose how the company wants to be paid. If the company takes the money (a direct debit), three steps explain it: give the company the IBAN, agree with the company, then check it in Plainly. The other two choices are a repeating payment and one single bill. It opens from Payments, Upcoming bills and Home |
 
 | Code | Situation | What the app does |
 | --- | --- | --- |
@@ -850,6 +855,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | BILL-E6 | The due date is a weekend or bank holiday | It shows the real date, the next working day |
 | BILL-E7 | The QR code can't be read or isn't a payment code | It offers typing instead. Web links are never opened |
 | BILL-E8 | The bill's IBAN differs from the usual one for this company | It stops with a warning, because fake bills do this. It suggests calling a known number |
+| BILL-E9 | A new company can take money | An alert gives the first amount and date, with "See it or block it" |
 
 ## Cards (CARD)
 
@@ -925,9 +931,9 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
 | BUDG-1 | See this month's spending | Total €677.00 and categories, compared with the same day last month |
-| BUDG-2 | Set a budget | By category, with a suggestion from the last three months |
+| BUDG-2 | Set a budget | One page, "Budgets and categories", lists the budgets, the categories without one, and their own categories. Each budget is for one category, with a suggestion from the last three months |
 | BUDG-3 | Correct a category | For one transaction or all from this shop |
-| BUDG-4 | Create their own category | Name and icon |
+| BUDG-4 | Create their own category | Name and icon. They can rename or remove it later. Removing one that is in use asks where its payments go. Its budget is deleted too |
 | BUDG-5 | See longer trends | Six months of money in, out and left over, as a chart with a text summary |
 | BUDG-6 | Choose when the month starts | On the 1st or on payday |
 | BUDG-7 | Leave something out | "Don't count this" on a transaction, reversible |
@@ -970,6 +976,8 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 
 | Group | Line | What is inside |
 | --- | --- | --- |
+| Budgets and bills | Budgets and categories | How much they plan to spend, and on what |
+| Budgets and bills | Bills | Set up, change or stop a bill |
 | You | Personal details | Name, birth date, phone, email, address, tax country, identity document |
 | You | Changes in my life | New job, move, separation, birth or death in the family |
 | Your account | Account details and documents | IBAN of each account, statements, contracts, proof of account |
@@ -1767,7 +1775,7 @@ Each answer needs at least five other phrasings, including short ones ("iban?"),
 
 | Test questions | Right answer at once | At once or among the choices |
 | --- | --- | --- |
-| 98 everyday questions, written after the matching was finished | 94% | 97% |
+| 98 everyday questions, written after the matching was first finished | 93% | 95% |
 | 2,240 customer service questions from a public collection, kept apart from the learning | 87% | 92% |
 
 The honest message appeared for 29 of 30 newly written unrelated questions, and for 92% of 3,550 from a public collection.
@@ -1804,7 +1812,7 @@ The honest message appeared for 29 of 30 newly written unrelated questions, and 
 | --- | --- | --- |
 | ASK-E1 | Nothing matches | The honest message and three suggestions |
 | ASK-E2 | Nothing matches twice in a row | The honest message, the topic list, and other ways to get help |
-| ASK-E3 | Several answers are close | "Did you mean one of these?" with up to three choices and "None of these" |
+| ASK-E3 | Several answers are close, or the question is vague, such as "problem with card" | "Did you mean one of these?" with up to three choices and "None of these" |
 | ASK-E4 | Two questions in one message | It answers the first and offers the second as a button |
 | ASK-E5 | Another language | "In this prototype I only understand English", in English, French, Spanish, Portuguese or German when it recognises the language |
 | ASK-E6 | Only an emoji, a number, a greeting or "thanks" | A short, friendly reply and suggestions |
@@ -1839,7 +1847,7 @@ The honest message appeared for 29 of 30 newly written unrelated questions, and 
 
 # 9. Prepared answers
 
-These are all the answers the assistant can give: **295 questions**, in one database. Each row holds the question, other ways to ask it, the answer, its button and the stage in which it first appears. To change what the assistant says, change the row.
+These are all the answers the assistant can give: **297 questions**, in one database. Each row holds the question, other ways to ask it, the answer, its button and the stage in which it first appears. To change what the assistant says, change the row.
 
 - **The number in the QA column is the code.** 14 means QA-14.
 - **Figures are Nina's on the demo day.** Where "Nina's figures" is ticked, the app works them out from the current data, so they change when the visitor uses the prototype.
@@ -1853,11 +1861,11 @@ These are all the answers the assistant can give: **295 questions**, in one data
 | Subject | Topics | Answers |
 | --- | --- | --- |
 | Investing | Investing basics, Investment products, Risk and returns, Costs and tax, How to invest, My investments, Investment scams | 116 |
-| Everyday banking | Payments, Cards, Account and security, My money, Life changes, Banking words | 98 |
+| Everyday banking | Payments, Cards, Account and security, My money, Life changes, Banking words | 100 |
 | Saving, travel and currencies | Saving, Travel and currencies | 27 |
 | Credit and insurance | Credit, Insurance | 24 |
 | Help and the prototype | Urgent help, Using the app, About the prototype, Small talk | 30 |
-| **Total** |  | **295** |
+| **Total** |  | **297** |
 
 ## What it leaves out on purpose
 
@@ -1919,6 +1927,7 @@ Anything else gets the honest message on page 8.
 | 207 | Someone I don't know is asking me for money | You don't have to pay. Decline the request, then block and report the person if it looks suspicious. | payment request from a stranger; unknown request; suspicious request; decline a request; block someone | See requests | 1 |  |  |
 | 208 | Why is my payment being held for checks? | Something looked like a common scam, such as a new person or an unusual amount. The pause gives you time to check. Nothing has left your account. | payment paused; why do I have to wait; security check on transfer; 30 minute wait; transfer blocked | What to check | 1 |  |  |
 | 295 | How do I split costs with a group? | Create a group in Request. Add each expense, and I show the fewest payments needed to settle. | group expenses; holiday costs with friends; share expenses; who owes what; settle up | Create a group | 1 |  |  |
+| 296 | How do I set up a bill? | In Payments, choose Set up a bill. The company can take the money each time, or you send the same amount regularly. You can also pay a single bill. | add a bill; set up a direct debit; let a company take money; pay a company automatically; where do I set up my bills | Set up a bill | 1 |  |  |
 
 ### Cards
 
@@ -1960,9 +1969,10 @@ Anything else gets the honest message on page 8.
 | 42 | What subscriptions do I have? | Your monthly payments include Atelier Gym, Lumo Mobile and Tonal Music. Tonal Music went up by €1.00 a month in January. | monthly subscriptions; list my subscriptions; what am I subscribed to; recurring charges; did a price go up | See subscriptions | 1 | Yes |  |
 | 43 | How can I spend less? | You've used 95% of your Shopping budget. Your subscriptions are another place to look. I won't judge: you decide what matters. | save money; cut costs; reduce my spending; I spend too much; tips to save | See my budget | 1 | Yes |  |
 | 44 | What is NVL RETAIL 0042? | It's Novella, a bookshop. Some shops use their company name for payments. If you haven't bought anything there, report it. | strange name; unknown shop; what is nvl; who is nvl retail; weird payment name | See payment | 1 | Yes |  |
-| 256 | How do I set a budget? | Open Spending and choose a category. I suggest an amount based on your last three months, and you decide. | budget; spending limit by category; plan my spending; monthly budget; control my expenses | Set a budget | 1 |  |  |
+| 256 | How do I set a budget? | In My account, open Budgets and categories and choose a category. I suggest an amount based on your last three months, and you decide. | budget; spending limit by category; plan my spending; monthly budget; control my expenses | Set a budget | 1 |  |  |
 | 257 | How do I change a payment's category? | Open the payment and tap its category. You can change this one only, or every payment from that shop. | wrong category; recategorise; move to another category; this is not groceries; edit category | Choose a payment | 1 |  |  |
 | 258 | What does "available balance" mean? | The money you can use now. Payments that are on their way are already taken off. | available or total balance; why is my balance different; real balance; available amount; two balances | See accounts | 1 |  |  |
+| 297 | How do I create a category? | In My account, open Budgets and categories, then Create a category. You can give it a budget. You can rename or remove it later. | add a category; my own category; rename a category; remove a category; where do I set up categories | See my categories | 1 |  |  |
 
 ### Account and security
 
@@ -2308,14 +2318,14 @@ This page explains how the spec turns into the app, how each stage is checked, a
 | Page | Features | Use cases | Edge cases |
 | --- | --- | --- | --- |
 | 2. The prototype itself | 1 |  | 10 |
-| 4. Stage 1 | 13 | 101 | 118 |
+| 4. Stage 1 | 13 | 103 | 119 |
 | 5. Stage 2 | 8 | 48 | 55 |
 | 6. Stage 3 | 5 | 33 | 43 |
 | 7. Stage 4 | 8 | 42 | 52 |
 | 8. Assistant | 1 | 11 | 21 |
-| **Total** | **36** | **235** | **299** |
+| **Total** | **36** | **237** | **300** |
 
-Page 9 adds 295 prepared answers, plus the glossary.
+Page 9 adds 297 prepared answers, plus the glossary.
 
 **If time is short,** these features carry the portfolio story best and should be polished first: opening an account, Home, sending money with the name check, the pause and check for scams, card controls, the investor profile in the chat, and the recommendation with its reasoning.
 

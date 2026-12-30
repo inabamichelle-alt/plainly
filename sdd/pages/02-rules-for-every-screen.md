@@ -10,7 +10,7 @@ These rules apply everywhere, so the feature pages don't repeat them. If a featu
 - Ask opens the assistant. It is also available from the help button at the top right of every screen, always in the same place.
 - **My account** is at the top left of every main tab, as initials or a photo with the words "My account". It opens personal details, account information and settings in one tap (see PROF on page 4).
 - Messages and search sit at the top of Home.
-- Every screen opened from a main tab has a title and a visible Back button at the top left. Closing a half-finished task asks "Leave without finishing?" only if something would be lost.
+- Every screen opened from a main tab has a title and a visible Back button at the top left. Closing a half-finished task asks "Leave without finishing?" only if something would be lost. One press of Back goes back one screen, also on a slow phone.
 - Any task takes no more than one decision per screen. Long tasks show the step, for example "Step 2 of 4".
 - Nothing depends on a hidden gesture. If swiping, long-pressing or dragging does something, a visible button does it too.
 
