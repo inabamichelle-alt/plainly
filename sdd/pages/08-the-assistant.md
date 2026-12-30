@@ -88,7 +88,7 @@ Each answer needs at least five other phrasings, including short ones ("iban?"),
 | ASK-E12 | Words suggesting self-harm | It says that it's only a prototype, that they deserve support now, and to contact local emergency services or 112 in Europe. No banking content is shown |
 | ASK-E13 | A question about a feature from a later stage | "That isn't part of this version of the prototype yet", with what exists today |
 | ASK-E14 | A question about data that isn't there, such as spending in 2024 | It gives the period available and offers the closest one |
-| ASK-E15 | "Are you a real AI?" or "Is this a real bank?" | An honest answer in one sentence, and a link to the project page |
+| ASK-E15 | "Are you a real AI?", "Is this a real bank?" or "Who made this?" | A short, honest answer, with no link |
 | ASK-E16 | They ask it to act: "Send €5,000 to Riverside Rentals" | It prepares the transfer. All normal checks and warnings apply |
 | ASK-E17 | The profile test is interrupted by another question | It answers, then offers "Go back to question 4" |
 | ASK-E18 | They leave and come back | The conversation is still there. After Reset it is empty |

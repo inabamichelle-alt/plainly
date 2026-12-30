@@ -3,7 +3,7 @@
 This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
 
 **Tagline:** Banking for all  
-**Status:** official, version 1.12, 30 December 2026  
+**Status:** official, version 1.13, 30 December 2026  
 **Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
 
 ## How to read it
@@ -76,6 +76,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | 2026-12-30 | Version 1.10: the code is kept on GitHub, and nothing goes on Vercel until the app is finished, which means all four stages. Before, each stage was going to be published on its own (pages 1 and 10) |
 | 2026-12-30 | Version 1.11: working notes reworded so that anyone can read the spec, and a copy added to GitHub (pages 1, 2 and 10). No feature or figure changed |
 | 2026-12-30 | Version 1.12, details added after building Stage 2: extra invented data for currencies, trips and savings (page 3), rules on large transfers, returned transfers, mobile data, the guarantee, and the shared and young accounts (page 5), the wording of QA-31 (page 9), and one more checked source (page 10). No earlier figure changed |
+| 2026-12-30 | Version 1.13: the app no longer describes the project itself. Welcome has two choices, "About this prototype" became "Prototype options", and a new Licenses screen credits the free materials. Changes to PRO-E8 (page 2), My account (page 4), ASK-E15 (page 8), QA-1 and QA-4 (page 9) and the sources (page 10) |
 
 ## The pages
 

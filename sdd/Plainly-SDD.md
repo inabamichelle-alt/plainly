@@ -3,7 +3,7 @@
 This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
 
 **Tagline:** Banking for all  
-**Status:** official, version 1.12, 30 December 2026  
+**Status:** official, version 1.13, 30 December 2026  
 **Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
 
 ## How to read it
@@ -76,6 +76,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | 2026-12-30 | Version 1.10: the code is kept on GitHub, and nothing goes on Vercel until the app is finished, which means all four stages. Before, each stage was going to be published on its own (pages 1 and 10) |
 | 2026-12-30 | Version 1.11: working notes reworded so that anyone can read the spec, and a copy added to GitHub (pages 1, 2 and 10). No feature or figure changed |
 | 2026-12-30 | Version 1.12, details added after building Stage 2: extra invented data for currencies, trips and savings (page 3), rules on large transfers, returned transfers, mobile data, the guarantee, and the shared and young accounts (page 5), the wording of QA-31 (page 9), and one more checked source (page 10). No earlier figure changed |
+| 2026-12-30 | Version 1.13: the app no longer describes the project itself. Welcome has two choices, "About this prototype" became "Prototype options", and a new Licenses screen credits the free materials. Changes to PRO-E8 (page 2), My account (page 4), ASK-E15 (page 8), QA-1 and QA-4 (page 9) and the sources (page 10) |
 
 ## The pages
 
@@ -369,14 +370,15 @@ Lowering a limit works at once. Raising one needs level 2 and starts after 4 hou
 | Where it runs | Any recent phone or computer browser. On a computer the app sits inside a phone frame, at 390 by 844 px |
 | Smallest screen | 320 px wide, with nothing cut off |
 | Label | A small "Prototype, not a real bank" note is always visible |
-| Welcome | Three choices: explore as Nina (main button), open an account, or read about the project |
+| Welcome | Two choices: explore as Nina (main button) or open an account |
+| About the project | The app never describes the project itself: the idea, how it was made, who designed it or the portfolio. That belongs outside the app. It keeps only what a visitor needs: the "Prototype, not a real bank" note, notes on invented data, and the prototype tools. If someone asks the assistant, it gives a short, honest answer (ASK-E15) |
 | Passcode | Any 6 digits work for Nina, with a hint on screen. 000000 always shows the "wrong passcode" path |
 | Saving | Changes stay in the visitor's browser until they press Reset. A new visitor starts fresh |
 | Time | Always Thursday 18 March 2027, 10:30 in Brussels. "Later today" events are triggered from the panel below |
 | Sending actions | Phone calls, messages, emails and downloads of real files don't happen, except sample PDF statements |
 | Codes by message | Real messages cost money, so Messages, WhatsApp and Email are simulated on the phone, with a look that differs from Plainly's. A notification says a message came, without showing the code. The code can be read or copied there, then typed or pasted in Plainly |
 
-**The "Try a situation" panel** sits beside the phone on a computer, and in My account on a phone. Each option plays a scripted event:
+**The "Try a situation" panel** sits beside the phone on a computer, and in My account, under Prototype options, on a phone. Each option plays a scripted event:
 
 1. Money arrives from Amélie
 2. A card payment is declined
@@ -401,7 +403,7 @@ Lowering a limit works at once. Raising one needs level 2 and starts after 4 hou
 | PRO-E5 | The visitor spends all of Nina's money | Normal "not enough money" messages appear, with a Reset option |
 | PRO-E6 | The visitor types real-looking personal details | A reminder not to use real details appears beside every free-text form |
 | PRO-E7 | The phone is turned sideways | The app stays usable, with scrolling. It never asks the visitor to turn it back |
-| PRO-E8 | The browser has JavaScript switched off | A plain page describes the project and links to the portfolio |
+| PRO-E8 | The browser has JavaScript switched off | A plain page says that Plainly is a prototype of a fictitious bank, not a real one, and that the app needs JavaScript. It has no links |
 | PRO-E9 | A link leads to a screen that no longer exists | Home opens with "We couldn't find that page" |
 | PRO-E10 | Someone opens a situation that conflicts with the current state, such as losing a phone twice | The option explains why it isn't available and offers Reset |
 
@@ -965,7 +967,8 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | Settings | Display | Simple view, text size, contrast, less movement |
 | Settings | Privacy and data | Stored data, download, consent |
 | Help | Help and complaints | Everything in HELP |
-| Prototype | About this prototype | The project, "Try a situation", Reset |
+| Help | Licenses | Credits for the free materials: postcodes, address and phone formats, typeface, icons |
+| Prototype | Prototype options | "Try a situation", Open an account, Reset the prototype |
 | Last | Sign out, Close my account | Two separate lines at the very end |
 
 | Code | The customer wants to | What happens |
@@ -1792,7 +1795,7 @@ Each answer needs at least five other phrasings, including short ones ("iban?"),
 | ASK-E12 | Words suggesting self-harm | It says that it's only a prototype, that they deserve support now, and to contact local emergency services or 112 in Europe. No banking content is shown |
 | ASK-E13 | A question about a feature from a later stage | "That isn't part of this version of the prototype yet", with what exists today |
 | ASK-E14 | A question about data that isn't there, such as spending in 2024 | It gives the period available and offers the closest one |
-| ASK-E15 | "Are you a real AI?" or "Is this a real bank?" | An honest answer in one sentence, and a link to the project page |
+| ASK-E15 | "Are you a real AI?", "Is this a real bank?" or "Who made this?" | A short, honest answer, with no link |
 | ASK-E16 | They ask it to act: "Send €5,000 to Riverside Rentals" | It prepares the transfer. All normal checks and warnings apply |
 | ASK-E17 | The profile test is interrupted by another question | It answers, then offers "Go back to question 4" |
 | ASK-E18 | They leave and come back | The conversation is still there. After Reset it is empty |
@@ -2234,10 +2237,10 @@ Anything else gets the honest message on page 8.
 
 | QA | Question | Answer | Also asked as | Button | Stage | Nina's figures | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Is this a real bank? | No. Plainly is a fictitious bank, made as a design project. No real money is involved. | is plainly real; can I open an account for real; fake bank; is this legit; does plainly exist | About the project | 1 |  |  |
+| 1 | Is this a real bank? | No. Plainly is a prototype of a fictitious bank. No real money is involved. | is plainly real; can I open an account for real; fake bank; is this legit; does plainly exist |  | 1 |  |  |
 | 2 | Are you a real AI? | No. My answers are prepared in advance for this prototype. I can still look up figures in the demo account. | are you chatgpt; who are you; are you human; am I talking to a robot; is this ai |  | 1 |  |  |
 | 3 | What can you do? | I can explain the app, find things, answer questions about Nina's money and explain investing. | help; what can I ask; how do you work; show me examples; what do you know | See all questions | 1 |  |  |
-| 4 | Who made this? | Plainly was designed by Michelle Inaba as part of an AI Playground. | who designed plainly; designer; whose portfolio is this; who is behind this; creator | See the portfolio | 1 |  |  |
+| 4 | Who made this? | Plainly was designed by Michelle Inaba. | who designed plainly; designer; whose portfolio is this; who is behind this; creator |  | 1 |  |  |
 | 5 | Is my information safe here? | What you do stays in your browser. Nothing is sent anywhere. Please don't enter real bank details. | do you save my data; privacy; are you tracking me; is this secure; who sees this |  | 1 |  |  |
 | 6 | How do I start again? | Reset puts Nina's account back to how it was. | reset; delete everything; go back to the beginning; restart; undo all my changes | Reset the prototype | 1 |  |  |
 
@@ -2346,5 +2349,5 @@ Plainly is fictitious, so it isn't legally bound by these rules. They make the p
 - Where people find their account information: [Wise help](https://wise.com/help/articles/2932128/how-do-i-edit-my-personal-details) and [Canaltech on Nubank](https://canaltech.com.br/apps/como-consultar-o-numero-da-agencia-e-conta-no-nubank/). Both open the profile from the top left. Nubank shows the account number just below the name. The Nubank article is from 2021, so the current screen may differ.
 - Questions people ask most: the [Nubank help page](https://nubank.com.br/ajuda-e-seguranca/perguntas), Wise help, and beginner guides from justETF, Female Invest and SoFi. They shaped the list of questions on page 9. The answers were written for Plainly.
 - Address formats for each country: Google's public address data, through the free google-i18n-address package.
-- Towns for each postcode: [GeoNames](https://www.geonames.org/) postal codes, under the CC BY 4.0 licence, in a copy from April 2024. The credit is on the "About this prototype" screen.
+- Towns for each postcode: [GeoNames](https://www.geonames.org/) postal codes, under the CC BY 4.0 licence, in a copy from April 2024. The credit is on the Licenses screen, in My account.
 - Phone number formats of 243 countries and territories: libphonenumber-js, free under the MIT licence and made from Google's public phone data. It is built into the app and credited on the same screen.

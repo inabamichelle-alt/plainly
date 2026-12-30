@@ -419,10 +419,10 @@ Anything else gets the honest message on page 8.
 
 | QA | Question | Answer | Also asked as | Button | Stage | Nina's figures | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Is this a real bank? | No. Plainly is a fictitious bank, made as a design project. No real money is involved. | is plainly real; can I open an account for real; fake bank; is this legit; does plainly exist | About the project | 1 |  |  |
+| 1 | Is this a real bank? | No. Plainly is a prototype of a fictitious bank. No real money is involved. | is plainly real; can I open an account for real; fake bank; is this legit; does plainly exist |  | 1 |  |  |
 | 2 | Are you a real AI? | No. My answers are prepared in advance for this prototype. I can still look up figures in the demo account. | are you chatgpt; who are you; are you human; am I talking to a robot; is this ai |  | 1 |  |  |
 | 3 | What can you do? | I can explain the app, find things, answer questions about Nina's money and explain investing. | help; what can I ask; how do you work; show me examples; what do you know | See all questions | 1 |  |  |
-| 4 | Who made this? | Plainly was designed by Michelle Inaba as part of an AI Playground. | who designed plainly; designer; whose portfolio is this; who is behind this; creator | See the portfolio | 1 |  |  |
+| 4 | Who made this? | Plainly was designed by Michelle Inaba. | who designed plainly; designer; whose portfolio is this; who is behind this; creator |  | 1 |  |  |
 | 5 | Is my information safe here? | What you do stays in your browser. Nothing is sent anywhere. Please don't enter real bank details. | do you save my data; privacy; are you tracking me; is this secure; who sees this |  | 1 |  |  |
 | 6 | How do I start again? | Reset puts Nina's account back to how it was. | reset; delete everything; go back to the beginning; restart; undo all my changes | Reset the prototype | 1 |  |  |
 

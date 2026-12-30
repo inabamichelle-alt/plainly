@@ -170,14 +170,15 @@ Lowering a limit works at once. Raising one needs level 2 and starts after 4 hou
 | Where it runs | Any recent phone or computer browser. On a computer the app sits inside a phone frame, at 390 by 844 px |
 | Smallest screen | 320 px wide, with nothing cut off |
 | Label | A small "Prototype, not a real bank" note is always visible |
-| Welcome | Three choices: explore as Nina (main button), open an account, or read about the project |
+| Welcome | Two choices: explore as Nina (main button) or open an account |
+| About the project | The app never describes the project itself: the idea, how it was made, who designed it or the portfolio. That belongs outside the app. It keeps only what a visitor needs: the "Prototype, not a real bank" note, notes on invented data, and the prototype tools. If someone asks the assistant, it gives a short, honest answer (ASK-E15) |
 | Passcode | Any 6 digits work for Nina, with a hint on screen. 000000 always shows the "wrong passcode" path |
 | Saving | Changes stay in the visitor's browser until they press Reset. A new visitor starts fresh |
 | Time | Always Thursday 18 March 2027, 10:30 in Brussels. "Later today" events are triggered from the panel below |
 | Sending actions | Phone calls, messages, emails and downloads of real files don't happen, except sample PDF statements |
 | Codes by message | Real messages cost money, so Messages, WhatsApp and Email are simulated on the phone, with a look that differs from Plainly's. A notification says a message came, without showing the code. The code can be read or copied there, then typed or pasted in Plainly |
 
-**The "Try a situation" panel** sits beside the phone on a computer, and in My account on a phone. Each option plays a scripted event:
+**The "Try a situation" panel** sits beside the phone on a computer, and in My account, under Prototype options, on a phone. Each option plays a scripted event:
 
 1. Money arrives from Amélie
 2. A card payment is declined
@@ -202,6 +203,6 @@ Lowering a limit works at once. Raising one needs level 2 and starts after 4 hou
 | PRO-E5 | The visitor spends all of Nina's money | Normal "not enough money" messages appear, with a Reset option |
 | PRO-E6 | The visitor types real-looking personal details | A reminder not to use real details appears beside every free-text form |
 | PRO-E7 | The phone is turned sideways | The app stays usable, with scrolling. It never asks the visitor to turn it back |
-| PRO-E8 | The browser has JavaScript switched off | A plain page describes the project and links to the portfolio |
+| PRO-E8 | The browser has JavaScript switched off | A plain page says that Plainly is a prototype of a fictitious bank, not a real one, and that the app needs JavaScript. It has no links |
 | PRO-E9 | A link leads to a screen that no longer exists | Home opens with "We couldn't find that page" |
 | PRO-E10 | Someone opens a situation that conflicts with the current state, such as losing a phone twice | The option explains why it isn't available and offers Reset |
