@@ -28,10 +28,11 @@ T('BUDG-2 FIND', 'budgets and categories are easy to find and change', async (a)
   for (const from of ['my-account', 'spending']) { await a.go(from); await a.tap('Budgets and categories'); await a.see('Categories without a budget'); }
   await a.go('category', { cat: 'shopping' }); await a.tap('Change the budget'); a.is(await a.p.getByLabel('Amount a month').inputValue(), '200.00'); await a.fill('Amount a month', '250'); await a.tap('Save the budget'); await a.see('€60.05 left for Shopping');
 });
-T('BUDG-2 HOME', 'budgets near the top of Home, can be hidden', async (a) => {
+T('HOME-7 BUDG-2', 'budgets near the top of Home, can be hidden', async (a) => {
   const at = await a.p.getByRole('button', { name: 'See or change budgets' }).evaluate((e) => e.getBoundingClientRect().bottom); a.is(at < 777, true, 'seen without scrolling');
   await a.tap('Arrange Home'); await a.p.getByRole('button', { name: 'Hide Your budgets' }).click(); await a.go('home'); await a.not('Your budgets'); await a.tap('Arrange Home'); await a.tap('Back to standard'); await a.go('home'); await a.see('Your budgets');
   await a.st(() => __plainly.act((s) => { s.budgets = {}; })); await a.tap('Create a budget'); await a.see('Choose a category below to set your first budget'); await a.tap('Groceries'); await a.fill('Amount a month', '100'); await a.tap('Save the budget'); await a.go('home'); await a.see('€114.35 more than the €100.00 you planned', 'more than planned in 1 category');
+  await a.st(() => __plainly.act((s, r) => { r.prefs.simple = true; })); await a.not('Your budgets'); await a.see('Main account'); await a.tap('My account'); await a.tap('Budgets and categories'); await a.see('Your budgets');
 });
 T('BUDG-4 CHANGE', 'rename or remove an own category', async (a) => {
   await a.go('budget'); await a.tap('Create a category'); await a.fill('Name', 'Cat food'); await a.tap('Pets'); await a.tap('=Create'); await a.see('You can give it a budget', 'Cat food'); await a.tap(/^Cat food\s*Set a budget/); await a.fill('Amount a month', '40'); await a.tap('Save the budget'); await a.see('€40.00 left for Cat food');
