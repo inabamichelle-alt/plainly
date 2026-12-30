@@ -38,11 +38,20 @@ This runs in the visitor's browser and costs nothing.
 
 1. **Tidy the text.** Ignore capitals, accents, punctuation and small words. Correct common typing errors.
 2. **Check for urgent words first:** stolen, lost, scam, someone called, didn't make this payment, can't pay, and similar. These always win.
-3. **Compare** with the question, its other phrasings and its keywords. Words that mean the same count as equal: "block", "freeze", "lock", "stop" a card.
+3. **Weigh every word.** Each word, and each pair of words, speaks for or against each answer. These weights were learned beforehand from about 24,700 example questions, and the app holds only the resulting table. Words that mean the same count as equal: "block", "freeze", "lock", "stop" a card.
 4. **Pick out details** such as a shop, category, month, person or amount: "How much did I spend on groceries in February?"
 5. **Decide:** a clear match is answered. If two or three are close, it asks "Did you mean one of these?". If nothing fits, it shows the honest message.
 
-Each answer needs at least five other phrasings, including short ones ("iban?"), long ones, and ones with a typing error. The database on page 9 already has five or more for every answer. More are added when testing shows a gap.
+Each answer needs at least five other phrasings, including short ones ("iban?"), long ones, and ones with a typing error. The database on page 9 already has five or more for every answer. More are added when testing shows a gap. The example questions come from this database, from questions written for Plainly and from two free public collections (page 10).
+
+**Measured on 30 December 2026, for Stages 1 and 2.** The goal is 9 out of 10 (page 10).
+
+| Test questions | Right answer at once | At once or among the choices |
+| --- | --- | --- |
+| 98 everyday questions, written after the matching was finished | 94% | 97% |
+| 2,240 customer service questions from a public collection, kept apart from the learning | 87% | 92% |
+
+The honest message appeared for 29 of 30 newly written unrelated questions, and for 92% of 3,550 from a public collection.
 
 ## Use cases
 

@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { S, salaryIn, root, act, go, back, toast, useF, notify, resetAll, ask, later, addTx, top, enterNina, startAlex, copy } from '../store.js';
-import { Screen, Card, Row, Rows, H2, Btn, LinkBtn, Note, Icon, Field, KV, Proto, Done, eur, Empty, plain, openModal, Chips } from '../ui.jsx';
+import { Screen, Card, Row, Rows, H2, Btn, LinkBtn, Note, Icon, Field, KV, Proto, Done, eur, Empty, plain, Chips } from '../ui.jsx';
 import { day, longDay, TODAY, addWorking, uid, plural } from '../lib.js';
 import { startCheck } from './safe.jsx';
 import { higherBill } from './bills.jsx';
@@ -155,5 +155,5 @@ export function Prototype() {
   const s = S(); return <Screen title="Prototype options" sub="Plainly is a fictitious bank. Everything here is invented, and what you do stays in this browser."><Rows><Row icon="Play" name="Try a situation" note="Fraud alert, declined card and more" onClick={() => go('situations')} /><Row icon="Plus" name={s.id === 'alex' ? 'Go back to Nina' : 'Open an account'} note={s.id === 'alex' ? 'The ready-made customer' : 'See how a new customer starts'} onClick={() => (s.id === 'alex' ? enterNina() : act((x, r) => { r.open = r.open || { v: 2, step: 0, a: {} }; r.open.on = true; }))} /><Row icon="RotateCcw" name="Reset the prototype" onClick={reset} /></Rows></Screen>;
 }
 // Free licenses ask for these credits (CC BY, MIT, OFL), so they stay in the app
-const CREDITS = [['Postcodes', 'GeoNames, Creative Commons Attribution 4.0 (CC BY 4.0)'], ['Address formats', "Google's public address data, through google-i18n-address, BSD license"], ['Phone number formats', "libphonenumber-js, MIT license, made from Google's public phone data"], ['Typeface', 'Plainly Sans, made from Atkinson Hyperlegible Next, SIL Open Font License 1.1'], ['Icons', 'Lucide, ISC license']];
+const CREDITS = [['Postcodes', 'GeoNames, Creative Commons Attribution 4.0 (CC BY 4.0)'], ['Address formats', "Google's public address data, through google-i18n-address, BSD license"], ['Phone number formats', "libphonenumber-js, MIT license, made from Google's public phone data"], ['Typeface', 'Plainly Sans, made from Atkinson Hyperlegible Next, SIL Open Font License 1.1'], ['Icons', 'Lucide, ISC license'], ['Example questions for the assistant', 'BANKING77 by PolyAI (CC BY 4.0) and CLINC150 by Clinc (CC BY 3.0). Plainly learned from them which words people use. The questions themselves are not in the app.']];
 export const Licenses = () => <Screen title="Licenses" sub="Plainly uses these free materials."><Card>{CREDITS.map(([k, v]) => <KV key={k} k={k} v={v} />)}</Card></Screen>;

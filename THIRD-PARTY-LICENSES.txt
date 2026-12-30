@@ -8,6 +8,8 @@ Plainly uses the free software and data below. Their licences ask that these not
 - libphonenumber-js (MIT), made from Google's libphonenumber (Apache 2.0)
 - google-i18n-address (BSD 3-Clause), made from Google's public address data
 - GeoNames postal codes, https://www.geonames.org/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Changed: reduced to postcode, town and region for 12 countries, and compressed
+- BANKING77 example questions by PolyAI, https://github.com/PolyAI-LDN/task-specific-datasets (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Changed: only the weight of each word was kept, not the questions
+- CLINC150 example questions by Clinc, https://github.com/clinc/oos-eval (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Changed: only the weight of each word was kept, not the questions
 - Atkinson Hyperlegible Next typeface (SIL Open Font License 1.1). Changed: the zero is redrawn without its stroke, and the font is renamed Plainly Sans
 
 Tools used only to build and test, not part of the app: esbuild (MIT) and playwright-core (Apache 2.0).

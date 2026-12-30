@@ -3,7 +3,7 @@
 This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
 
 **Tagline:** Banking for all  
-**Status:** official, version 1.13, 30 December 2026  
+**Status:** official, version 1.14, 30 December 2026  
 **Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
 
 ## How to read it
@@ -77,6 +77,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | 2026-12-30 | Version 1.11: working notes reworded so that anyone can read the spec, and a copy added to GitHub (pages 1, 2 and 10). No feature or figure changed |
 | 2026-12-30 | Version 1.12, details added after building Stage 2: extra invented data for currencies, trips and savings (page 3), rules on large transfers, returned transfers, mobile data, the guarantee, and the shared and young accounts (page 5), the wording of QA-31 (page 9), and one more checked source (page 10). No earlier figure changed |
 | 2026-12-30 | Version 1.13: the app no longer describes the project itself. Welcome has two choices, "About this prototype" became "Prototype options", and a new Licenses screen credits the free materials. Changes to PRO-E8 (page 2), My account (page 4), ASK-E15 (page 8), QA-1 and QA-4 (page 9) and the sources (page 10) |
+| 2026-12-30 | Version 1.14: the assistant weighs every word in a question instead of counting shared keywords, and the measured results are stated (page 8). Two more free sources are credited (pages 4 and 10). No answer changed |
 
 ## The pages
 
@@ -967,7 +968,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | Settings | Display | Simple view, text size, contrast, less movement |
 | Settings | Privacy and data | Stored data, download, consent |
 | Help | Help and complaints | Everything in HELP |
-| Help | Licenses | Credits for the free materials: postcodes, address and phone formats, typeface, icons |
+| Help | Licenses | Credits for the free materials: postcodes, address and phone formats, typeface, icons, and the example questions that taught the assistant |
 | Prototype | Prototype options | "Try a situation", Open an account, Reset the prototype |
 | Last | Sign out, Close my account | Two separate lines at the very end |
 
@@ -1745,11 +1746,20 @@ This runs in the visitor's browser and costs nothing.
 
 1. **Tidy the text.** Ignore capitals, accents, punctuation and small words. Correct common typing errors.
 2. **Check for urgent words first:** stolen, lost, scam, someone called, didn't make this payment, can't pay, and similar. These always win.
-3. **Compare** with the question, its other phrasings and its keywords. Words that mean the same count as equal: "block", "freeze", "lock", "stop" a card.
+3. **Weigh every word.** Each word, and each pair of words, speaks for or against each answer. These weights were learned beforehand from about 24,700 example questions, and the app holds only the resulting table. Words that mean the same count as equal: "block", "freeze", "lock", "stop" a card.
 4. **Pick out details** such as a shop, category, month, person or amount: "How much did I spend on groceries in February?"
 5. **Decide:** a clear match is answered. If two or three are close, it asks "Did you mean one of these?". If nothing fits, it shows the honest message.
 
-Each answer needs at least five other phrasings, including short ones ("iban?"), long ones, and ones with a typing error. The database on page 9 already has five or more for every answer. More are added when testing shows a gap.
+Each answer needs at least five other phrasings, including short ones ("iban?"), long ones, and ones with a typing error. The database on page 9 already has five or more for every answer. More are added when testing shows a gap. The example questions come from this database, from questions written for Plainly and from two free public collections (page 10).
+
+**Measured on 30 December 2026, for Stages 1 and 2.** The goal is 9 out of 10 (page 10).
+
+| Test questions | Right answer at once | At once or among the choices |
+| --- | --- | --- |
+| 98 everyday questions, written after the matching was finished | 94% | 97% |
+| 2,240 customer service questions from a public collection, kept apart from the learning | 87% | 92% |
+
+The honest message appeared for 29 of 30 newly written unrelated questions, and for 92% of 3,550 from a public collection.
 
 ## Use cases
 
@@ -2351,3 +2361,4 @@ Plainly is fictitious, so it isn't legally bound by these rules. They make the p
 - Address formats for each country: Google's public address data, through the free google-i18n-address package.
 - Towns for each postcode: [GeoNames](https://www.geonames.org/) postal codes, under the CC BY 4.0 licence, in a copy from April 2024. The credit is on the Licenses screen, in My account.
 - Phone number formats of 243 countries and territories: libphonenumber-js, free under the MIT licence and made from Google's public phone data. It is built into the app and credited on the same screen.
+- Example questions that taught the assistant which words people use: [BANKING77](https://github.com/PolyAI-LDN/task-specific-datasets) by PolyAI, under the CC BY 4.0 licence, and [CLINC150](https://github.com/clinc/oos-eval) by Clinc, under the CC BY 3.0 licence. The questions themselves are not in the app. Both are credited on the same screen.
