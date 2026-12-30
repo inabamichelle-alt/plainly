@@ -9554,7 +9554,7 @@
     "control",
     "expenses"
    ],
-   "answer": "Open Spending and choose a category. I suggest an amount based on your last three months, and you decide.",
+   "answer": "In My account, open Budgets and categories and choose a category. I suggest an amount based on your last three months, and you decide.",
    "button": {
     "label": "Set a budget",
     "target": "budget"
@@ -11033,6 +11033,84 @@
     "QA-20",
     "QA-191",
     "QA-202"
+   ],
+   "urgent": false,
+   "usesDemoData": false,
+   "source": null
+  },
+  {
+   "code": "QA-296",
+   "topic": "Payments",
+   "stage": 1,
+   "question": "How do I set up a bill?",
+   "alsoAskedAs": [
+    "add a bill",
+    "set up a direct debit",
+    "let a company take money",
+    "pay a company automatically",
+    "where do I set up my bills"
+   ],
+   "keywords": [
+    "set",
+    "up",
+    "bill",
+    "add",
+    "direct",
+    "debit",
+    "company",
+    "take",
+    "money",
+    "pay",
+    "automatically",
+    "where",
+    "bills"
+   ],
+   "answer": "In Payments, choose Set up a bill. The company can take the money each time, or you send the same amount regularly. You can also pay a single bill.",
+   "button": {
+    "label": "Set up a bill",
+    "target": "bills"
+   },
+   "related": [
+    "QA-199",
+    "QA-19",
+    "QA-197"
+   ],
+   "urgent": false,
+   "usesDemoData": false,
+   "source": null
+  },
+  {
+   "code": "QA-297",
+   "topic": "My money",
+   "stage": 1,
+   "question": "How do I create a category?",
+   "alsoAskedAs": [
+    "add a category",
+    "my own category",
+    "rename a category",
+    "remove a category",
+    "where do I set up categories"
+   ],
+   "keywords": [
+    "create",
+    "category",
+    "add",
+    "rename",
+    "remove",
+    "where",
+    "set",
+    "up",
+    "categories"
+   ],
+   "answer": "In My account, open Budgets and categories, then Create a category. You can give it a budget. You can rename or remove it later.",
+   "button": {
+    "label": "See my categories",
+    "target": "budget"
+   },
+   "related": [
+    "QA-256",
+    "QA-257",
+    "QA-38"
    ],
    "urgent": false,
    "usesDemoData": false,

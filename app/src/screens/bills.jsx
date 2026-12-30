@@ -1,4 +1,5 @@
 import { S, accName, act, go, back, m, toast, ask, confirmYou, useF, upcoming, addTx, notify, leave, done, offlineStop } from '../store.js';
+import { shareAccount } from './money.jsx';
 import { Screen, Card, Row, Rows, H2, Btn, LinkBtn, Note, Empty, Field, Chips, KV, Proto, Iban, Done, eur, promptFor, pickOne, NoReal, TxRow, Why } from '../ui.jsx';
 import { day, longDay, shortDate, TODAY, addDays, addMonths, diffDays, dow, plural, parseAmount, checkIban, holiday, nextWorking } from '../lib.js';
 
@@ -8,7 +9,8 @@ export function Bills() {
   let d = addDays(TODAY, -((dow(TODAY) + 6) % 7)); while (d <= end || dow(d) !== 1) { days.push(d); d = addDays(d, 1); }
   const byDay = {}; up.forEach((b) => (byDay[b.date] ||= []).push(b));
   return <Screen title="The next 30 days" sub={up.length ? `${m(sum)} will leave your accounts until ${longDay(end)}.` : undefined}>
-    {!up.length ? <Empty text="Nothing is planned. Bills and repeating payments will appear here."><Btn onClick={() => go('send')}>Plan a payment</Btn></Empty> : <><Chips label="View" value={f.v} onPick={(v) => f.set({ v })} items={[['list', 'List'], ['cal', 'Calendar']]} />
+    <Btn kind="second" icon="Plus" onClick={() => go('bill-new')}>Set up a bill</Btn>
+    {!up.length ? <Empty text="Nothing is planned. Bills and repeating payments will appear here." /> : <><Chips label="View" value={f.v} onPick={(v) => f.set({ v })} items={[['list', 'List'], ['cal', 'Calendar']]} />
       {f.v === 'cal' && <Card><div class="cal" role="group" aria-label="Calendar of the next 30 days">{['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((x) => <span key={x} aria-hidden="true">{x}</span>)}{days.map((x) => { const b = byDay[x]; const C = b ? 'button' : 'div'; return <C key={x} class={`d ${b ? 'has' : ''} ${x === TODAY ? 'today' : ''} ${x < TODAY || x > end ? 'off' : ''}`} aria-label={b ? `${longDay(x)}, ${plural(b.length, 'payment')}` : undefined} onClick={b ? () => f.set({ day: x }) : undefined}>{+x.slice(8)}{b && <small>{plural(b.length, 'bill')}</small>}</C>; })}</div>{f.day && byDay[f.day] ? <><h2>{longDay(f.day)}</h2><div class="rows">{byDay[f.day].map((b) => <Row key={b.id} name={b.name} note={accName(b.acc)} right={m(-b.amt)} onClick={() => open(b)} />)}</div></> : <p class="note">Choose a dark day to see its payments.</p>}</Card>}
       {f.v === 'list' && Object.entries(byDay).map(([x, l]) => <section class="sec" key={x}><h3>{day(x)}</h3><Rows>{l.map((b) => <Row key={b.id} icon={b.kind === 'dd' ? 'ReceiptText' : 'Repeat'} name={b.name} note={b.blocked ? 'Blocked. Nothing will be taken.' : b.due !== b.date ? `Due on ${longDay(b.due).split(' ').slice(0, 2).join(' ')}. Taken on the next working day.` : accName(b.acc)} right={m(-b.amt)} onClick={() => open(b)} />)}</Rows></section>)}</>}
     <Rows><Row icon="Landmark" name="Direct debits" note="Block a company, or set a maximum" onClick={() => go('mandates')} /><Row icon="QrCode" name="Pay a bill" note="With a QR code or by typing" onClick={() => go('pay-bill')} /></Rows>
@@ -19,7 +21,7 @@ export function Bills() {
 export const higherBill = () => { const s = S(), e = s.mandates.find((x) => x.id === 'energy'); e.nextAmt = e.amt + 3800; e.nextDue = '2027-04-08'; s.situations.bill = true; notify({ kind: 'bills', title: 'Energy is €38.00 higher than usual', text: 'They want to take €166.00 on Thursday 8 April. Usually it is €128.00.', go: ['mandate', { id: 'energy' }], attention: true, ref: 'energy', action: 'Block it or say it is fine' }); };
 export function Mandates() {
   const s = S(), l = s.mandates.filter((x) => !x.gone);
-  return <Screen title="Direct debits" sub="Companies you gave permission to take money.">{l.length ? <Rows>{l.map((b) => <Row key={b.id} icon="ReceiptText" name={b.name} note={b.blocked ? 'Blocked' : `Last: ${shortDate(b.last)}${b.max ? `, maximum ${eur(b.max)}` : ''}`} right={m(-b.amt)} onClick={() => go('mandate', { id: b.id })} />)}</Rows> : <Empty text="When you let a company take money, for example for energy, it will appear here." />}</Screen>;
+  return <Screen title="Direct debits" sub="Companies you gave permission to take money.">{l.length ? <Rows>{l.map((b) => <Row key={b.id} icon="ReceiptText" name={b.name} note={b.blocked ? 'Blocked' : `${b.last ? 'Last: ' + shortDate(b.last) : 'New. Nothing taken yet'}${b.max ? `, maximum ${eur(b.max)}` : ''}`} right={m(-b.amt)} onClick={() => go('mandate', { id: b.id })} />)}</Rows> : <Empty text="When you let a company take money, for example for energy, it will appear here." />}<Btn kind="second" icon="Plus" onClick={() => go('bill-dd')}>Let another company take money</Btn></Screen>;
 }
 export function Mandate({ id }) {
   const s = S(), b = s.mandates.find((x) => x.id === id), up = upcoming(60).find((x) => x.ref === id), last = s.txs.filter((t) => t.name === b.name && t.type === 'dd').slice(0, 6);
@@ -33,6 +35,17 @@ export function Mandate({ id }) {
     {last.length > 0 && <><H2>Past payments</H2><Rows>{last.map((t) => <TxRow key={t.id} t={t} showDay />)}</Rows></>}
     {b.acc === 'main' && <Proto items={[['A payment above my maximum', () => act(() => { notify({ kind: 'bills', title: `${b.name} was refused`, text: `They asked for ${eur(b.amt * 2)}. ${b.max ? `Your maximum is ${eur(b.max)}` : 'Set a maximum to refuse amounts like this'}. Nothing was taken.`, go: ['mandate', { id }] }); })]]} />}
   </Screen>;
+}
+// Setting up a bill (BILL-8). With a direct debit, people agree with the company, not with the bank
+export const BillNew = () => <Screen title="Set up a bill" sub="How does the company want to be paid?"><Rows><Row icon="Landmark" name="The company takes the money" note="Common for phone, energy and gym. The amount can change." onClick={() => go('bill-dd')} /><Row icon="Repeat" name="I send the same amount regularly" note="Common for rent. Every week, month or year." onClick={() => go('send', { rep: true })} /><Row icon="QrCode" name="I have one bill to pay" note="Scan it or type the details. Pay now or on a date." onClick={() => go('pay-bill')} /></Rows><p class="note">Not sure? The bill or the contract says how to pay.</p><H2>Already set up</H2><Rows><Row icon="Calendar" name="Upcoming bills" note="The next 30 days" onClick={() => go('bills')} /><Row icon="Landmark" name="Direct debits" note="Companies that can take money" onClick={() => go('mandates')} /><Row icon="Repeat" name="Repeating and future payments" note={`${S().scheduled.length} planned`} onClick={() => go('planned-list')} /></Rows></Screen>;
+export function BillDd() {
+  const s = S(), f = useF({ acc: 'main' }), a = s.accounts[f.acc] || s.accounts.main, l = Object.values(s.accounts);
+  const start = () => { if (!s.mandates.some((x) => x.id === 'water' && !x.gone)) act(() => { s.mandates = [...s.mandates.filter((x) => x.id !== 'water'), { id: 'water', name: 'Water', amt: 3200, day: 15, acc: a.id, since: 'March 2027' }]; notify({ kind: 'bills', title: 'Water can now take money', text: `The first payment is €32.00 on Thursday 15 April, from your ${a.name.toLowerCase()}. If you didn't agree to this, block it.`, go: ['mandate', { id: 'water' }], attention: true, ref: 'water', action: 'See it or block it' }); }); go('mandate', { id: 'water' }); };
+  return <Screen title="Let a company take the money" sub="This is called a direct debit. You set it up with the company.">
+    <Card><h2>1. Give them your IBAN</h2>{l.length > 1 && <Chips label="Pay from" value={a.id} onPick={(v) => f.set({ acc: v })} items={l.map((x) => [x.id, x.name])} />}<KV k="Account holder" v={a.holder} /><KV k="IBAN" v={<Iban iban={a.iban} />} /><Btn icon="Share2" onClick={() => shareAccount(a)}>Share these details</Btn></Card>
+    <Card><h2>2. Say yes to the company</h2><p>They ask for your permission on paper or on their website. Plainly doesn't need a form.</p></Card>
+    <Card><h2>3. Check it here</h2><p>The company appears in Direct debits, and we tell you before the first payment. You can block it or set a maximum at any time.</p><p>You can also get a payment back within 8 weeks, without a reason.</p><Btn small kind="second" onClick={() => go('mandates')}>See direct debits</Btn></Card>
+    <Proto title="Prototype: see what happens next" items={[['A water company uses my IBAN', start]]} /></Screen>;
 }
 export function Subscriptions() {
   const s = S(), l = s.mandates.filter((x) => x.sub && !x.blocked), y = l.reduce((a, b) => a + b.amt * 12, 0);

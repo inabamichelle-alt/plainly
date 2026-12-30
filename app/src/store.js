@@ -32,9 +32,9 @@ export const load = () => {
 export const resetAll = (keepEntered) => { const prefs = root.prefs; root = fresh(); root.prefs = keepEntered ? prefs : freshPrefs(); root.entered = !!keepEntered; root.signed = !!keepEntered; session.modal = []; session.note = null; saveNow(); refresh(); };
 
 // ---------- Moving around ----------
-let depth = 0, ignore = 0, routes = {};
+let depth = 0, waiting = false, routes = {}; try { depth = history.state?.d || 0; } catch { /* sandboxed */ }
 export const setRoutes = (r) => { routes = r; };
-const push = () => { try { history.pushState({ d: ++depth }, ''); } catch { /* sandboxed */ } };
+const push = () => { try { history.pushState({ d: depth + 1 }, ''); depth++; } catch { /* sandboxed */ } };
 const TABS = ['home', 'payments', 'cards', 'grow', 'ask'];
 // Reads out the new screen's title, unless the person has already pressed something on it: then the focus stays with them
 let presses = 0;
@@ -56,12 +56,13 @@ const inTask = (t) => t.f.step > 0 && t.f.prev?.length > 0 && !t.f.done && !t.f.
 const popNow = () => { if (session.modal.length) { closeModal(); return; } const t = top(); if (inTask(t)) { t.f = { ...t.f, step: t.f.prev[t.f.prev.length - 1], prev: t.f.prev.slice(0, -1) }; } else if (root.nav.length > 1) root.nav = root.nav.slice(0, -1); save(); refresh(); scrollTop(); };
 export const back = () => {
   const t = top(), leaving = !inTask(t);
-  const run = () => { popNow(); if (depth > 0) { ignore++; depth--; try { history.back(); } catch { ignore--; } setTimeout(() => { ignore = 0; }, 400); } };
+  const run = () => { popNow(); if (depth > 0) { depth--; waiting = true; try { history.back(); } catch { waiting = false; } } };
   if (leaving && t.f.dirty && !t.f.done) ask({ title: 'Leave without finishing?', text: 'What you typed here will be lost.', ok: 'Leave', cancel: 'Stay here', danger: true }).then((y) => y && run());
   else run();
 };
 export const leave = (n = 1) => { root.nav = root.nav.length > n ? root.nav.slice(0, -n) : [{ r: 'home', p: {}, f: {} }]; save(); refresh(); scrollTop(); };
-addEventListener('popstate', () => { if (ignore > 0) { ignore--; return; } if (depth > 0) depth--; if (root.signed || root.open?.on) popNow(); });
+// Every history entry knows its depth. The answer to our own history.back() can come late on a slow phone, and must not go back twice
+addEventListener('popstate', (e) => { const d = e.state?.d || 0; if (d >= depth) { if (d === depth) waiting = false; else if (!waiting) depth = d; return; } depth = d; waiting = false; if (root.signed || root.open?.on) popNow(); });
 // A form that survives a reload: its values live in the navigation entry (PRO-E2)
 export const useF = (init) => {
   const t = top();

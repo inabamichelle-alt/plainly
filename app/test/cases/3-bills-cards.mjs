@@ -32,3 +32,14 @@ T('CARD-E6', 'euros abroad', async (a) => { await a.go('card-abroad'); await a.s
 T('CARD-E8', 'cash machine', async (a) => { await tx(a, "(t)=>t.type==='cash'"); await a.tap('Report a problem'); await a.tap('Something else'); await a.fill('What happened?', 'It gave me 40 less'); await a.tap('Send the report'); await a.see("check the machine's records", 'Thursday 25 March'); });
 T('CARD-E10', 'offline payment', async (a) => { await a.tap('Rail Buffet'); await a.see('Paid on Sunday, arrived today'); });
 T('CARD-E11', 'delete virtual card', async (a) => { await a.go('cards', { id: 'online' }); await a.tap('Delete this virtual card'); await a.see('it will reach your account anyway'); await a.tap('Delete the card'); await a.see('Card deleted'); });
+T('BILL-8', 'set up a bill', async (a) => {
+  await a.tap('Set up a bill'); await a.see('How does the company want to be paid?', 'The company takes the money', 'I send the same amount regularly', 'I have one bill to pay');
+  await a.tap('I send the same amount'); await a.tap('Jonas Weber'); await a.fill('Amount', '20'); await a.tap('=Continue'); a.is(await a.p.getByRole('radio', { name: /Repeating/ }).getAttribute('aria-checked'), 'true'); await a.see('The next dates');
+  for (const r of ['payments', 'bills']) { await a.go(r); await a.tap('Set up a bill'); await a.see('How does the company want to be paid?'); }
+  await a.tap('I have one bill'); await a.see('Point your phone at the QR code'); await a.go('my-account'); await a.tap('Set up, change or stop a bill'); await a.see('The next 30 days');
+});
+T('BILL-8 BILL-E9', 'a new company takes money', async (a) => {
+  await a.go('bill-dd'); await a.see('Give them your IBAN', 'BE71 0961', 'Say yes to the company', 'Check it here', 'within 8 weeks'); await a.tap('Share these details'); await a.see('How do you want to share this?'); await a.tap('=Close');
+  await a.tap('Shared account'); await a.see('BE68 5390'); await a.tap('see what happens next'); await a.tap('A water company uses my IBAN'); await a.see('Water', 'Next: €32.00 on Thursday 15 April', 'Shared account'); await a.go('mandates'); await a.see('New. Nothing taken yet'); await a.go('home'); await a.see('Water can now take money'); await a.tap('See it or block it'); await a.tap('Stop this company'); await a.tap('Block it'); await a.see('Blocked');
+  await a.go('bill-dd'); await a.tap('see what happens next'); await a.tap('A water company uses my IBAN'); a.is(await a.st(() => __plainly.S().mandates.filter((x) => x.id === 'water').length), 1);
+});

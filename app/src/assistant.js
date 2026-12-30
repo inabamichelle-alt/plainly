@@ -196,6 +196,7 @@ export function answer(q, state = {}) {
   if (sure && c1 === 'LATE') return { later: true, text: "That isn't part of this version of the prototype yet. Today I can help with your account, payments, cards, spending, savings, other currencies and travel.", related: near(q) };
   const o = own.filter((x) => x[0] >= Math.max(0.05, own[0][0] * 0.3)).slice(0, 3).map((x) => x[1]);
   if (o.length === 1 && off < 0.35 && own[0][0] >= 0.25) return fromEntry(byCode[o[0]], q);
-  if (off < 0.35 && own[0][0] >= 0.15) return { options: o, text: o.length > 1 ? 'Did you mean one of these?' : 'Did you mean this?', soft: true };
+  // A vague question such as "problem with card" is about the bank, even if no single answer stands out
+  if (off < 0.35 && (own[0][0] >= 0.15 || (off < 0.05 && own.slice(0, 3).reduce((x, y) => x + y[0], 0) >= 0.3))) return { options: o, text: o.length > 1 ? 'Did you mean one of these?' : 'Did you mean this?', soft: true };
   return { miss: true, text: FALLBACK, related: near(q) };
 }
