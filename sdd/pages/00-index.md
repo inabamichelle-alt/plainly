@@ -3,7 +3,7 @@
 This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
 
 **Tagline:** Banking for all  
-**Status:** official, version 1.14, 30 December 2026  
+**Status:** official, version 1.15, 30 December 2026  
 **Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
 
 ## How to read it
@@ -40,7 +40,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | The tagline is "Banking for all" | It says who the bank is for | Everywhere |
 | The demo customer is Nina Keller, 38, living in Brussels | A mid-life customer has a reason to use every product | Page 3 |
 | The app always opens on the same day, Thursday 18 March 2027 | Every balance, chart and assistant answer stays correct | Page 3 |
-| Shops, companies and funds are invented. WhatsApp is named only as a way to get a code | Avoids using real brands without permission | Page 3 |
+| Shops, companies and funds are invented. WhatsApp is named only as a way to get a code or to share | Avoids using real brands without permission | Page 3 |
 | One app for all ages, with an optional Simple view that is never switched on by age | Nobody should be labelled as old | Page 2 |
 | A "Try a situation" panel lets visitors trigger problems, such as a fraud alert | Recruiters can see the edge cases without waiting for one | Page 2 |
 | People answer only emergencies, complaints and credit reviews. They never act as advisers | A bank can be digital only and still need a safety net | Pages 4 and 7 |
@@ -78,6 +78,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | 2026-12-30 | Version 1.12, details added after building Stage 2: extra invented data for currencies, trips and savings (page 3), rules on large transfers, returned transfers, mobile data, the guarantee, and the shared and young accounts (page 5), the wording of QA-31 (page 9), and one more checked source (page 10). No earlier figure changed |
 | 2026-12-30 | Version 1.13: the app no longer describes the project itself. Welcome has two choices, "About this prototype" became "Prototype options", and a new Licenses screen credits the free materials. Changes to PRO-E8 (page 2), My account (page 4), ASK-E15 (page 8), QA-1 and QA-4 (page 9) and the sources (page 10) |
 | 2026-12-30 | Version 1.14: the assistant weighs every word in a question instead of counting shared keywords, and the measured results are stated (page 8). Two more free sources are credited (pages 4 and 10). No answer changed |
+| 2026-12-30 | Version 1.15: every Share button offers email, SMS, WhatsApp or copying the text, and the prototype simulates the message (new section "Sharing" on page 2). WhatsApp is now also named as a way to share (this page and page 10) |
 
 ## The pages
 

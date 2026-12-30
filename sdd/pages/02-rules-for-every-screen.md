@@ -35,6 +35,7 @@ These rules apply everywhere, so the feature pages don't repeat them. If a featu
 - Any form that asks for a person's legal name, an address or a phone number uses the same fields and checks as account opening, on any page and in any stage. The rules are in OPEN on page 4. Examples are the child's name in YOUN-1 and the address for a new card in TRAV-E3.
 - The name of someone being paid is different. It is one field, written as on their bank account, because the bank compares it with the account. SEND and INTL have the rules.
 - A preferred name (PROF-11) is also one field.
+- When sharing, "To" is one field for a name, an email or a phone number. See "Sharing" below.
 
 ## Money, dates and numbers
 
@@ -162,6 +163,15 @@ Lowering a limit works at once. Raising one needs level 2 and starts after 4 hou
 - **Off by default:** tips, offers and product news.
 - Quiet hours are from 22:00 to 08:00. Only security alerts come through.
 - On a locked phone, alerts hide amounts unless the customer chooses otherwise.
+
+## Sharing
+
+- Every Share button opens the same choice: email, SMS, WhatsApp or copying the text. The text to share is shown first.
+- Email, SMS and WhatsApp open a simulated app, like the one for codes, with the message already written. The customer picks someone they know, or types a name, an email or a phone number. They can edit the message, then press Send.
+- If the item is for one person, such as an invitation, their name is already filled in.
+- After Send, a note says who it was shared with and that nothing was really sent. "Back to Plainly" returns to the choice without sending.
+- An empty recipient, an email in the wrong format, a phone number that is too short or an empty message shows a message under the field. Focus goes to the first mistake.
+- This includes account details (ACCT-6, PROF-9 and CURR-6), proof of payment (SEND-9), payment links (REQ-2 and SEND-E6), the link for account details (INTL-6), and the shared account's invitation and monthly message (SHAR-1 and SHAR-3).
 
 ## How the prototype behaves
 

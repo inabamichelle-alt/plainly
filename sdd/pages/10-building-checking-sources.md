@@ -21,7 +21,7 @@ This page explains how the spec turns into the app, how each stage is checked, a
 - [ ] It works at 320 px wide, on a recent iPhone, a recent Android phone, and in the portfolio page
 - [ ] Contrast has been measured with the final colors
 - [ ] The assistant answers at least 9 out of 10 test questions correctly for the stage's topics, and shows the honest message for 20 questions it shouldn't know
-- [ ] No real brand, real person's data or paid service is used. The one exception is the name WhatsApp, as a way to get a code, without its logo
+- [ ] No real brand, real person's data or paid service is used. The one exception is the name WhatsApp, as a way to get a code or to share, without its logo
 - [ ] Someone in their 20s and someone aged 70 or over completed the main tasks without help
 - [ ] "Prototype, not a real bank" is visible
 

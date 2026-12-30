@@ -3,7 +3,7 @@
 This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
 
 **Tagline:** Banking for all  
-**Status:** official, version 1.14, 30 December 2026  
+**Status:** official, version 1.15, 30 December 2026  
 **Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
 
 ## How to read it
@@ -40,7 +40,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | The tagline is "Banking for all" | It says who the bank is for | Everywhere |
 | The demo customer is Nina Keller, 38, living in Brussels | A mid-life customer has a reason to use every product | Page 3 |
 | The app always opens on the same day, Thursday 18 March 2027 | Every balance, chart and assistant answer stays correct | Page 3 |
-| Shops, companies and funds are invented. WhatsApp is named only as a way to get a code | Avoids using real brands without permission | Page 3 |
+| Shops, companies and funds are invented. WhatsApp is named only as a way to get a code or to share | Avoids using real brands without permission | Page 3 |
 | One app for all ages, with an optional Simple view that is never switched on by age | Nobody should be labelled as old | Page 2 |
 | A "Try a situation" panel lets visitors trigger problems, such as a fraud alert | Recruiters can see the edge cases without waiting for one | Page 2 |
 | People answer only emergencies, complaints and credit reviews. They never act as advisers | A bank can be digital only and still need a safety net | Pages 4 and 7 |
@@ -78,6 +78,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | 2026-12-30 | Version 1.12, details added after building Stage 2: extra invented data for currencies, trips and savings (page 3), rules on large transfers, returned transfers, mobile data, the guarantee, and the shared and young accounts (page 5), the wording of QA-31 (page 9), and one more checked source (page 10). No earlier figure changed |
 | 2026-12-30 | Version 1.13: the app no longer describes the project itself. Welcome has two choices, "About this prototype" became "Prototype options", and a new Licenses screen credits the free materials. Changes to PRO-E8 (page 2), My account (page 4), ASK-E15 (page 8), QA-1 and QA-4 (page 9) and the sources (page 10) |
 | 2026-12-30 | Version 1.14: the assistant weighs every word in a question instead of counting shared keywords, and the measured results are stated (page 8). Two more free sources are credited (pages 4 and 10). No answer changed |
+| 2026-12-30 | Version 1.15: every Share button offers email, SMS, WhatsApp or copying the text, and the prototype simulates the message (new section "Sharing" on page 2). WhatsApp is now also named as a way to share (this page and page 10) |
 
 ## The pages
 
@@ -236,6 +237,7 @@ These rules apply everywhere, so the feature pages don't repeat them. If a featu
 - Any form that asks for a person's legal name, an address or a phone number uses the same fields and checks as account opening, on any page and in any stage. The rules are in OPEN on page 4. Examples are the child's name in YOUN-1 and the address for a new card in TRAV-E3.
 - The name of someone being paid is different. It is one field, written as on their bank account, because the bank compares it with the account. SEND and INTL have the rules.
 - A preferred name (PROF-11) is also one field.
+- When sharing, "To" is one field for a name, an email or a phone number. See "Sharing" below.
 
 ## Money, dates and numbers
 
@@ -363,6 +365,15 @@ Lowering a limit works at once. Raising one needs level 2 and starts after 4 hou
 - **Off by default:** tips, offers and product news.
 - Quiet hours are from 22:00 to 08:00. Only security alerts come through.
 - On a locked phone, alerts hide amounts unless the customer chooses otherwise.
+
+## Sharing
+
+- Every Share button opens the same choice: email, SMS, WhatsApp or copying the text. The text to share is shown first.
+- Email, SMS and WhatsApp open a simulated app, like the one for codes, with the message already written. The customer picks someone they know, or types a name, an email or a phone number. They can edit the message, then press Send.
+- If the item is for one person, such as an invitation, their name is already filled in.
+- After Send, a note says who it was shared with and that nothing was really sent. "Back to Plainly" returns to the choice without sending.
+- An empty recipient, an email in the wrong format, a phone number that is too short or an empty message shows a message under the field. Focus goes to the first mistake.
+- This includes account details (ACCT-6, PROF-9 and CURR-6), proof of payment (SEND-9), payment links (REQ-2 and SEND-E6), the link for account details (INTL-6), and the shared account's invitation and monthly message (SHAR-1 and SHAR-3).
 
 ## How the prototype behaves
 
@@ -2288,7 +2299,7 @@ This page explains how the spec turns into the app, how each stage is checked, a
 - [ ] It works at 320 px wide, on a recent iPhone, a recent Android phone, and in the portfolio page
 - [ ] Contrast has been measured with the final colors
 - [ ] The assistant answers at least 9 out of 10 test questions correctly for the stage's topics, and shows the honest message for 20 questions it shouldn't know
-- [ ] No real brand, real person's data or paid service is used. The one exception is the name WhatsApp, as a way to get a code, without its logo
+- [ ] No real brand, real person's data or paid service is used. The one exception is the name WhatsApp, as a way to get a code or to share, without its logo
 - [ ] Someone in their 20s and someone aged 70 or over completed the main tasks without help
 - [ ] "Prototype, not a real bank" is visible
 
