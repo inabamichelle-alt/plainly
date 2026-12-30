@@ -11,9 +11,9 @@ import { notifIcon, openNotif, attention } from './home.jsx';
 import { reset } from './help.jsx';
 
 const MENU = [
+  ['Budgets and bills', 'ChartColumn', 'Budgets and categories', 'How much you plan to spend, and on what', 'budget', 'spending limit category month plan'], ['Budgets and bills', 'ReceiptText', 'Bills', 'Set up, change or stop a bill', 'bills', 'direct debit standing order company subscriptions payments'],
   ['You', 'UserRound', 'Personal details', 'Name, address, phone, email', 'personal-details', 'birth date tax identity document preferred name photo moved'], ['You', 'Heart', 'Changes in my life', 'New job, move, separation, birth, death', 'life-changes', 'baby married family'],
   ['Your account', 'FileText', 'Account details and documents', 'IBAN, statements, contracts', 'account-docs', 'bic proof download pdf'], ['Your account', 'SlidersHorizontal', 'Limits and prices', 'How much you can send, and what it costs', 'limits', 'fees maximum raise'],
-  ['Bills and budgets', 'ReceiptText', 'Bills', 'Set up, change or stop a bill', 'bills', 'direct debit standing order company subscriptions payments'], ['Bills and budgets', 'ChartColumn', 'Budgets and categories', 'How much you plan to spend, and on what', 'budget', 'spending limit category month plan'],
   ['Settings', 'Lock', 'Security', 'Passcode, face, devices, street mode', 'security', 'fingerprint trusted person password code'], ['Settings', 'Bell', 'Alerts', 'What we tell you, and how', 'alerts', 'notifications email messages'], ['Settings', 'Type', 'Display', 'Text size, Simple view, contrast', 'display', 'bigger letters larger font big movement animation read'], ['Settings', 'Eye', 'Privacy and data', 'What we keep, download, consent', 'privacy', 'gdpr marketing delete'],
   ['Help', 'LifeBuoy', 'Help and complaints', 'Answers, tours, word list, phone lines', 'help', 'contact support'], ['Help', 'FileText', 'Licenses', 'Free materials used in the app', 'licenses', 'credits legal notices open source'], ['Prototype', 'Play', 'Prototype options', 'Try a situation, open an account, reset', 'prototype', 'start again demo'],
 ];
