@@ -1,0 +1,90 @@
+# Plainly SDD (Spec-Driven Development)
+
+This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
+
+**Tagline:** Banking for all  
+**Status:** official, version 1.11, 30 December 2026  
+**Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
+
+## How to read it
+
+- **Short on time?** Read page 1 (what Plainly is) and page 3 (the demo customer). They explain most decisions.
+- **Pages 4 to 7** hold the features, one page per build stage. Every feature has the same parts: what it is for, use cases, rules and edge cases.
+- **A use case** is something a customer wants to do. **An edge case** is what happens when it doesn't go to plan.
+- **Every line has a code**, such as SEND-4 for a use case or SEND-E4 for an edge case. Use the code to comment or ask for a change, for example "change SEND-E4".
+- **This spec exists in two places:** a Notion document and .md files. The words are identical, and every change is made in both.
+- **The right-hand column is the test.** A feature is finished only when the app does exactly what that column says.
+
+## Decisions already made
+
+| Decision | Choice |
+| --- | --- |
+| Name | Plainly |
+| Type of bank | European, in euros, digital only, with no human account manager |
+| Who must find it easy | Anyone from 20 to 75, on their own phone, without help |
+| Depth | Full product: everyday banking, international, savings, investments, credit and insurance |
+| My account | Personal details, account information and settings in one place, as easy to find as in Wise or Nubank |
+| Assistant | Prepared questions and answers, not a real AI. 295 answers on investing, common bank questions and Nina's own money. Unknown questions get an honest message |
+| First view | A ready-made customer with months of transactions, plus an optional account opening |
+| Build order | Four stages. The assistant grows with each one |
+| Cost | Zero. No paid services, plans or data |
+| Code and publishing | The code, its history and a copy of this spec are kept on GitHub. The app goes on Vercel only when it is finished |
+| Colors | Petrol, lilac and coral, chosen from three prototypes. Values and rules are on page 2. The app must not look like Nubank, Wise or BNP Paribas |
+
+## Design choices
+
+These were needed to write a complete spec. Each one is easy to change now and harder to change once the app is built.
+
+| Choice | Why | Where |
+| --- | --- | --- |
+| The tagline is "Banking for all" | It says who the bank is for | Everywhere |
+| The demo customer is Nina Keller, 38, living in Brussels | A mid-life customer has a reason to use every product | Page 3 |
+| The app always opens on the same day, Thursday 18 March 2027 | Every balance, chart and assistant answer stays correct | Page 3 |
+| Shops, companies and funds are invented. WhatsApp is named only as a way to get a code | Avoids using real brands without permission | Page 3 |
+| One app for all ages, with an optional Simple view that is never switched on by age | Nobody should be labelled as old | Page 2 |
+| A "Try a situation" panel lets visitors trigger problems, such as a fraud alert | Recruiters can see the edge cases without waiting for one | Page 2 |
+| People answer only emergencies, complaints and credit reviews. They never act as advisers | A bank can be digital only and still need a safety net | Pages 4 and 7 |
+| Crypto is available but never recommended | Nubank offers it, but it doesn't fit a cautious adviser | Page 6 |
+| Plainly Sans typeface, which is Atkinson Hyperlegible Next with a plain zero, and body text at 17 to 18 px | Free, and made for people with low vision | Page 2 |
+| The balance on Home is written as a sentence | It follows "Say it plainly" | Page 2 |
+| The full stop after "Plainly" is the brand shape | Simple, and linked to the name | Page 2 |
+| Icons are simple rounded lines, illustrations use the brand shape, and there are no stock photos | Free, and easy to recognise next to a word | Page 2 |
+
+## Change log
+
+| Date | Change |
+| --- | --- |
+| 2026-12-29 | First full draft of all pages |
+| 2026-12-29 | Colors chosen and added: petrol, lilac and coral (pages 1 and 2) |
+| 2026-12-29 | "Profile and settings" became "My account", reached in one tap from every main tab (pages 1, 2, 3, 4, 9 and 10) |
+| 2026-12-29 | The total on Home is explained stage by stage. No figure changed (page 3) |
+| 2026-12-29 | The prepared answers became a database and grew from 96 to 295, with investing and common bank questions (pages 5, 8, 9 and 10) |
+| 2026-12-29 | The spec was also written as .md files |
+| 2026-12-29 | Seven contradictions between pages fixed: when a payment needs level 2 (page 2), the Young account in Stage 1 and changing the passcode (page 4), mobile data prices (page 5), credit card bills in recommendations (page 6), what counts as affordable for a mortgage (page 7), and the length of answers (page 8) |
+| 2026-12-29 | Icons and illustrations decided, and the proposed details of the look became part of the spec (pages 1 and 2) |
+| 2026-12-29 | All pages became official, version 1.0 |
+| 2026-12-29 | Version 1.1, details added after building Stage 1: a rule on focus (page 2), extra invented shops, people and account numbers (page 3), and Stage 1 wording for the assistant (pages 8 and 9). No earlier figure changed |
+| 2026-12-30 | Version 1.2: people with only one name get a clear question instead of a box to tick (OPEN-E8, page 4) |
+| 2026-12-30 | Version 1.3: the name has three fields, for first, middle and last name, with first and last name required. This replaces the question from version 1.2 (OPEN rules and OPEN-E8, page 4) |
+| 2026-12-30 | Version 1.4: the address has a country list that decides which other fields appear. New edge case OPEN-E15, and changes to OPEN-E10, PROF-1 and PROF-E6 (pages 3, 4 and 10) |
+| 2026-12-30 | Version 1.5: in 12 countries the postcode fills in the town, and in some the state or province. The street is still typed, because free postcode lists don't include streets (OPEN rules and OPEN-E15 on page 4, sources on page 10) |
+| 2026-12-30 | Version 1.6: zeros are never crossed, so the typeface is now Plainly Sans (page 2). OPEN-E15 says what happens to the town when the postcode changes (page 4) |
+| 2026-12-30 | Version 1.7: the phone number has a country list that fills in the calling code, accepts any number that fits that country, and shares a screen with the address. New edge case OPEN-E16, and changes to the steps, OPEN-2, OPEN-3 and PROF-1 (pages 4 and 10) |
+| 2026-12-30 | Version 1.8: Plainly never shows or fills in the code that confirms a phone number or email. People choose SMS or WhatsApp, and the prototype simulates the message outside Plainly. Changes to OPEN-3, OPEN-E3, PROF-1 and PROF-E10 (page 4), the rules on page 2 and the checklist on page 10 |
+| 2026-12-30 | The rules from versions 1.3 to 1.8 were tested in the app and approved: name, address, postcode, plain zeros, phone number, and codes by SMS or WhatsApp |
+| 2026-12-30 | Version 1.9: every form for a legal name, an address or a phone number follows the account opening rules, in all stages (page 2). This carries the approved rules over to the later stages |
+| 2026-12-30 | Version 1.10: the code is kept on GitHub, and nothing goes on Vercel until the app is finished, which means all four stages. Before, each stage was going to be published on its own (pages 1 and 10) |
+| 2026-12-30 | Version 1.11: working notes reworded so that anyone can read the spec, and a copy added to GitHub (pages 1, 2 and 10). No feature or figure changed |
+
+## The pages
+
+- [1. What Plainly is](01-what-plainly-is.md)
+- [2. Rules for every screen](02-rules-for-every-screen.md)
+- [3. The demo customer and data](03-demo-customer-and-data.md)
+- [4. Stage 1: Everyday banking](04-stage-1-everyday-banking.md)
+- [5. Stage 2: International money and savings](05-stage-2-international-and-savings.md)
+- [6. Stage 3: Investments](06-stage-3-investments.md)
+- [7. Stage 4: Credit and insurance](07-stage-4-credit-and-insurance.md)
+- [8. The assistant](08-the-assistant.md)
+- [9. Prepared answers](09-prepared-answers.md)
+- [10. Building, checking and sources](10-building-checking-sources.md)

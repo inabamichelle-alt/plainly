@@ -1,0 +1,36 @@
+# 9. Prepared answers
+
+These are all the answers the assistant can give: **295 questions**, in one database. Each row holds the question, other ways to ask it, the answer, its button and the stage in which it first appears. To change what the assistant says, change the row.
+
+- **The number in the QA column is the code.** 14 means QA-14.
+- **Figures are Nina's on the demo day.** Where "Nina's figures" is ticked, the app works them out from the current data, so they change when the visitor uses the prototype.
+- **[category] and [shop]** in a question stand for any category or shop. The row shows an example.
+- **Source** links to where a general banking or investing fact was checked. Rows without a link follow the rules of this spec or explain widely known ideas, and were not checked one by one against a source.
+- Hello, Goodbye and similar replies are followed by suggested questions.
+- **Two answers have a shorter wording at first,** because the database wording mentions later features. Until Stage 3, QA-3 says: "I can explain the app, find things, and answer questions about your money." In Stage 1, QA-31 says: "The account, card and euro transfers have no fee. You pay for some extras, such as express delivery of a new card (€8.00)."
+
+## What is covered
+
+| Subject | Topics | Answers |
+| --- | --- | --- |
+| Investing | Investing basics, Investment products, Risk and returns, Costs and tax, How to invest, My investments, Investment scams | 116 |
+| Everyday banking | Payments, Cards, Account and security, My money, Life changes, Banking words | 98 |
+| Saving, travel and currencies | Saving, Travel and currencies | 27 |
+| Credit and insurance | Credit, Insurance | 24 |
+| Help and the prototype | Urgent help, Using the app, About the prototype, Small talk | 30 |
+| **Total** |  | **295** |
+
+## What it leaves out on purpose
+
+- Which investment to buy, and any forecast of prices.
+- Tax and legal advice. The answer explains the idea and says who to ask.
+- Rules that differ in each country, such as tax rates.
+- Real companies' products and prices.
+
+Anything else gets the honest message on page 8.
+
+## The glossary
+
+"What does [word] mean?" returns the one-sentence definition from the glossary in HELP-5. Words needed from Stage 1: IBAN, direct debit, repeating payment, available balance, instant transfer, reference, contactless, dispute, overdraft, statement. Each later stage adds its own words. Where a word also has a row in the database, the row's answer is used.
+
+## All questions and answers

@@ -1,0 +1,196 @@
+# 5. Stage 2: International money and savings
+
+This stage adds other currencies, travel, saving, and money shared with others. The Grow tab appears for the first time. Rates and prices are on page 3, except mobile data for trips, which is in TRAV-4.
+
+## Currencies (CURR)
+
+**What it is for:** holding and converting money without hidden costs.
+
+| Code | The customer wants to | What happens |
+| --- | --- | --- |
+| CURR-1 | See their currencies | £412.25 and $154.00, each with its value in euros |
+| CURR-2 | Open a currency | They choose from the list on page 3. It is ready at once, at no fee |
+| CURR-3 | Convert money | Type in either field. The rate, the fee and the final amount are visible before confirming |
+| CURR-4 | Convert when a rate is reached | They choose a target rate, an amount and an end date |
+| CURR-5 | Get an alert about a rate | Daily, or only at a chosen rate |
+| CURR-6 | Receive money in another currency | Account details for pounds and dollars, to copy or share |
+| CURR-7 | See how a rate has moved | A chart for 1 week, 1 month and 1 year, with a text summary: "One euro bought between £0.83 and £0.87 this year" |
+
+**Rules**
+
+- The fee is 0.5% of what the customer pays, at least €0.50, shown in euros. The rate shown is the rate used.
+- **Worked example:** pay €200.00, fee €1.00, €199.00 converted at 0.85, receive £169.15.
+- A quoted rate is held for 2 minutes, with the time left in words, and one tap renews it.
+
+| Code | Situation | What the app does |
+| --- | --- | --- |
+| CURR-E1 | The quoted rate runs out | It shows the new rate next to the old one and asks again. It never converts silently |
+| CURR-E2 | The amount is so small that the fee takes a large part | "The fee is 25% of this amount", when the fee is above 5% |
+| CURR-E3 | The result would be less than the smallest coin | It asks for a larger amount |
+| CURR-E4 | Yen has no decimals | The field accepts whole numbers only |
+| CURR-E5 | An automatic conversion can't happen because the money isn't there | It pauses, sends an alert, and stays active until its end date |
+| CURR-E6 | They convert back straight away | It warns that both conversions have a fee, and shows the loss |
+| CURR-E7 | Closing a currency that still has money | It offers to convert the rest to euros |
+| CURR-E8 | The value in euros goes down | It explains that exchange rates move, and shows the amount in the original currency first |
+
+## Sending money abroad (INTL)
+
+**What it is for:** the other person receives the amount expected, on the day expected.
+
+| Code | The customer wants to | What happens |
+| --- | --- | --- |
+| INTL-1 | Send to another country | Choose the country and currency first, so that only the needed details are asked |
+| INTL-2 | Choose who gets an exact amount | "You pay" or "They receive" can be typed. For £170.00 received, the customer pays €201.01, including a €1.01 fee |
+| INTL-3 | Know when it arrives | A date and time for this route, not a general range |
+| INTL-4 | Follow the transfer | Sent, converted, on its way to the other bank, arrived. Each step has a time |
+| INTL-5 | Send a large amount | A plan with the documents needed, the limit and the dates, before sending |
+| INTL-6 | Let the other person add their details | A secure link asks them for the account details |
+| INTL-7 | Repeat or schedule | As for transfers in euros. The rate is the one on the day, and the app says so |
+
+| Code | Situation | What the app does |
+| --- | --- | --- |
+| INTL-E1 | A detail is missing or wrong for that country | It explains where to find it, for example "6-digit sort code, on a bank card or statement" |
+| INTL-E2 | The other bank takes its own fee | It warns before sending when this is possible |
+| INTL-E3 | A bank holiday in the other country | The date takes it into account and says why |
+| INTL-E4 | Extra checks are needed | It says which document, why, and that the money is safe. Waiting time: 1 working day |
+| INTL-E5 | The country or currency isn't available | It says so at the first step and lists alternatives |
+| INTL-E6 | The transfer can't be made because of international sanctions | It says it can't be made for legal reasons, and that the money is untouched |
+| INTL-E7 | The transfer comes back | It returns in euros and shows both rates, with who carries the difference |
+| INTL-E8 | They want to cancel | Possible until "converted". After that, "Ask for it back", without a guarantee |
+| INTL-E9 | The name uses another alphabet | It asks for the name as written on the other person's bank documents |
+| INTL-E10 | The purpose of the payment is required | A short list to choose from, only for countries that need it |
+
+## Travel (TRAV)
+
+**What it is for:** using the card abroad without worry.
+
+| Code | The customer wants to | What happens |
+| --- | --- | --- |
+| TRAV-1 | Prepare a trip | Country and dates give a short checklist: card works there, cash tips, emergency number, insurance |
+| TRAV-2 | Pay from the right currency | Pounds are used first in the United Kingdom. If they run out, the rest comes from euros |
+| TRAV-3 | Take out cash | It shows how many free withdrawals are left and warns that the machine may add its own fee |
+| TRAV-4 | Buy mobile data for the trip | Choose the country and the amount of data, then simulated installation steps. Example prices for 30 days: 1 GB €4.00, 5 GB €12.00 |
+| TRAV-5 | See what a trip cost | Spending by trip, in euros and in the local currency |
+
+| Code | Situation | What the app does |
+| --- | --- | --- |
+| TRAV-E1 | The card is blocked for that region | The declined payment alert offers to allow the region for the trip only |
+| TRAV-E2 | The phone can't use a digital SIM | It says so before payment |
+| TRAV-E3 | The card is lost abroad | Freeze, virtual card in the phone, emergency cash explained, address for a new card |
+| TRAV-E4 | A shop converts to euros at a bad rate | The transaction shows the difference compared with the Plainly rate |
+| TRAV-E5 | Mobile data runs out or isn't used | An alert at 80%. Unused data has a clear end date and refund rule: full refund if never installed |
+| TRAV-E6 | Time zones | Times are local, with Brussels time in the details |
+
+## Pots (POTS)
+
+**What it is for:** putting money aside for something, without opening another account.
+
+| Code | The customer wants to | What happens |
+| --- | --- | --- |
+| POTS-1 | Create a pot | Name, picture, optional goal and date |
+| POTS-2 | Know how much to save | Lisbon trip: "€660.00 to go. Save €165.00 at the end of each month from March to June" |
+| POTS-3 | Save automatically | A fixed amount, a share of the salary, or rounding up card payments |
+| POTS-4 | Take money out | Immediate. No reason is asked |
+| POTS-5 | Lock a pot | Until a date or a goal. Opening early takes 24 hours |
+| POTS-6 | Pay a bill from a pot | Choose the company. The money leaves the pot instead of the main account |
+| POTS-7 | Save with someone | An invited person sees and adds to that pot only |
+| POTS-8 | Reach the goal | A quiet celebration, then: spend, keep, or start another |
+
+**Rule:** pots don't earn interest. The app says so when a pot is created, and points to savings for money that isn't needed soon.
+
+| Code | Situation | What the app does |
+| --- | --- | --- |
+| POTS-E1 | The date is too close | It shows what would be needed and offers a new date or amount |
+| POTS-E2 | Rounding up would leave too little money | It pauses when the main account is under €50.00 (can be changed) |
+| POTS-E3 | A payment needs money that is in a pot | It offers to move the missing amount. It never does so by itself |
+| POTS-E4 | A bill is higher than what the pot holds | It takes the rest from the main account only if this was agreed. If not, an alert the day before |
+| POTS-E5 | A pot with money is deleted | The money returns to the main account, after a review |
+| POTS-E6 | An invited person leaves | Everyone sees who added what. Their part is returned to them |
+| POTS-E7 | The goal is lowered below what is saved | It is marked as reached |
+| POTS-E8 | A locked pot in an emergency | A clear "I need it now" option, with a 24-hour wait |
+
+## Savings (SAVE)
+
+**What it is for:** earning interest, with a clear idea of how much and when.
+
+| Code | The customer wants to | What happens |
+| --- | --- | --- |
+| SAVE-1 | See what savings earn | €12,400.00 at 2.00%, about €20.67 a month before tax |
+| SAVE-2 | Add or take out money | Immediate, no fee |
+| SAVE-3 | Choose between easy access and fixed | A comparison on one screen: rate, access to the money, example in euros |
+| SAVE-4 | Open fixed savings | Amount and length, then the exact interest: €1,000.00 for 12 months gives €26.00 before tax |
+| SAVE-5 | Decide what happens at the end | Return to the main account (default) or renew. An alert is sent 14 days before |
+| SAVE-6 | Know the money is protected | A page explains the European guarantee of €100,000 per person and per bank, and reminds visitors that Plainly is fictitious |
+| SAVE-7 | Get the yearly interest document | A sample PDF with the total interest and tax withheld |
+
+| Code | Situation | What the app does |
+| --- | --- | --- |
+| SAVE-E1 | They need the fixed savings early | It shows the cost before confirming. Closing Nina's today costs 90 days of interest: €65.53 earned, minus €32.05, so she keeps €33.48 plus her €5,000.00 |
+| SAVE-E2 | Closed in the first 90 days | The cost is never more than the interest earned. The original amount is always returned in full |
+| SAVE-E3 | The savings rate goes down | An alert 2 months before, with the difference in euros and the option to leave free of charge |
+| SAVE-E4 | The total goes above €100,000.00 | It explains what is not covered by the guarantee |
+| SAVE-E5 | The end date is a weekend or bank holiday | It is paid on the next working day, with interest for those days |
+| SAVE-E6 | Tax depends on the country | Amounts are always marked "before tax", with a link explaining why |
+| SAVE-E7 | The amount is under the minimum (€500.00 for fixed) | It says so while typing |
+
+## Shared account (SHAR)
+
+**What it is for:** managing home costs together, as equals.
+
+| Code | The customer wants to | What happens |
+| --- | --- | --- |
+| SHAR-1 | Open one with someone | An invitation. Both confirm their identity and both sign |
+| SHAR-2 | See who paid what | Money in and spending by person and by category |
+| SHAR-3 | Split fairly | 50/50, by income, or custom. A monthly balance shows any difference |
+| SHAR-4 | Order a card for the account | Each person has their own card and PIN |
+| SHAR-5 | Choose who gets which alerts | Each person decides for themselves |
+| SHAR-6 | Leave or close it | The process depends on both. See the edge cases |
+
+**Rules:** both people can see and use all of the shared account, and both are responsible for it. Neither can see the other's personal accounts, and the app repeats this at the start.
+
+| Code | Situation | What the app does |
+| --- | --- | --- |
+| SHAR-E1 | The invitation isn't accepted | It ends after 14 days. It can be sent again or cancelled |
+| SHAR-E2 | The other person isn't a customer | They open their own account first, then return to the invitation |
+| SHAR-E3 | The two disagree or separate | Either can ask that both must approve each payment. It starts at once and both must agree to remove it |
+| SHAR-E4 | One wants to close and the other doesn't | It can't close without both. The app explains the options, including leaving when the balance isn't negative |
+| SHAR-E5 | One of them dies | The app explains what the other person can still do and which documents are needed |
+| SHAR-E6 | Someone feels unsafe with the other person | A discreet page explains how to open a private account, change alerts and get help. It is never listed in shared alerts |
+| SHAR-E7 | Tomas takes out a large amount | Both get an alert if they chose it. No judgement is made |
+
+## Young account (YOUN)
+
+**What it is for:** a first account for ages 10 to 17, supervised by a parent. The visitor sees the parent's side.
+
+| Code | The parent wants to | What happens |
+| --- | --- | --- |
+| YOUN-1 | Open an account for their child | The child's document, proof of the relationship, and the other parent's agreement if required |
+| YOUN-2 | Pay pocket money | A weekly or monthly amount |
+| YOUN-3 | Set rules | Limits, online purchases, withdrawals, types of shop |
+| YOUN-4 | Set small paid tasks | The child marks it done, the parent approves, the money moves |
+| YOUN-5 | Give more independence with age | At 13 and 16 the app suggests which rules to review |
+
+| Code | Situation | What the app does |
+| --- | --- | --- |
+| YOUN-E1 | The child turns 18 | From 60 days before, they are invited to confirm their identity. The parent's access ends on the birthday |
+| YOUN-E2 | The parents have different rules | The stricter rule applies, and both are told |
+| YOUN-E3 | The child is declined in a shop | The child gets a kind message. The parent can send money or change the rule |
+| YOUN-E4 | The child wants privacy | From 16, the parent sees amounts and categories, not shop names, unless both agree otherwise |
+| YOUN-E5 | Pocket money day and the parent has no money | The parent is alerted first. The child sees "On its way" |
+
+## Accounts at other banks (LINK)
+
+**What it is for:** one picture of all your money. The connection is simulated with an invented bank, "Banque Horizon".
+
+| Code | The customer wants to | What happens |
+| --- | --- | --- |
+| LINK-1 | Add another bank | Choose the bank, read what is shared and for how long, then approve on a simulated page of that bank |
+| LINK-2 | See everything together | The total shows "At Plainly" and "At other banks" separately |
+| LINK-3 | Stop sharing | One tap. The data is deleted from Plainly |
+
+| Code | Situation | What the app does |
+| --- | --- | --- |
+| LINK-E1 | Permission ends after 180 days | A reminder 7 days before. If not renewed, the last known amount is shown with its date and leaves the total |
+| LINK-E2 | The other bank is unavailable | It shows the last known amount with its time |
+| LINK-E3 | Their bank isn't on the list | It offers to add an amount by hand, clearly marked "Added by you" |
+| LINK-E4 | The same transfer appears in both banks | It is recognised as a move between own accounts and not counted as spending |

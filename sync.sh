@@ -3,7 +3,7 @@
 # Then check "git status", commit and push. Usage: sh sync.sh
 set -e
 P=/mnt/project-files; cd "$(dirname "$0")"
-for d in app assistant; do
+for d in app assistant sdd; do
   [ -d "$P/$d/" ] || { echo "missing $P/$d"; exit 1; }
   rm -rf "./$d"; cp -r "$P/$d" "./$d"
 done
