@@ -49,7 +49,7 @@ export function Home() {
     {empty && <section class="sec"><H2>Three first steps</H2><Rows><Row icon="Plus" name="Add money" note="By transfer or by card" onClick={() => go('add-money')} /><Row icon="CreditCard" name="Order a card" note="Your virtual card works already" onClick={() => go('cards')} /><Row icon="BookOpen" name="Look around" note="Short tours, with practice amounts" onClick={() => go('tours')} /></Rows></section>}
     {simple ? <>{blocks.attention}{blocks.latest}</> : s.homeOrder.filter((k) => !s.homeHide.includes(k)).map((k) => blocks[k])}
     {!simple && !empty && <Btn kind="second" icon="SlidersHorizontal" onClick={() => go('home-edit')}>Arrange Home</Btn>}
-    {s.id === 'alex' && <LinkBtn onClick={() => go('about')}>Go back to Nina's account</LinkBtn>}
+    {s.id === 'alex' && <LinkBtn onClick={() => go('prototype')}>Go back to Nina's account</LinkBtn>}
   </div>;
 }
 const BL = { attention: 'Needs attention', bills: 'After your bills', latest: 'Latest transactions', spending: 'Spending this month' };

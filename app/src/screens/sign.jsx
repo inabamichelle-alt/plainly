@@ -1,16 +1,14 @@
 import { useEffect, useState } from 'preact/hooks';
 import { S, root, act, toast, ask, session, notify, go, copy } from '../store.js';
 import { Btn, LinkBtn, Note, Field, Rows, Row, Proto, Icon, Me, Card, Choices, NoReal, Done } from '../ui.jsx';
-import { AboutBody, Phone } from './help.jsx';
+import { Phone } from './help.jsx';
 import { ScamHelp } from './safe.jsx';
 import { BereavementBody, badCode, NINA_BIRTH } from './profile.jsx';
 import { addWorking, longDay, TODAY } from '../lib.js';
 
 export const Brand = () => <span class="brand">Plainly<i aria-hidden="true" /></span>;
 export function Welcome() {
-  const [about, set] = useState(false);
-  if (about) return <div class="screen"><button class="pill back" style={{ alignSelf: 'flex-start' }} onClick={() => set(false)}><Icon n="ChevronLeft" w={2.6} />Back</button><h1 tabIndex={-1}>About this project</h1><AboutBody /></div>;
-  return <div class="welcome"><div class="art"><h1 tabIndex={-1}>Plainly</h1><p>Banking for all</p></div><div class="in">{session.note && <Note>{session.note}</Note>}<p>A bank app that says things simply. This is a prototype with invented people and money.</p><Btn onClick={() => act((s, r) => { r.entered = true; r.active = 'nina'; r.signed = false; })}>Explore as Nina</Btn><Btn kind="second" onClick={() => act((s, r) => { r.open = r.open || { v: 2, step: 0, a: {} }; r.open.on = true; })}>{root.open?.step > 0 ? 'Continue opening an account' : 'Open an account'}</Btn><Btn kind="ghost" onClick={() => set(true)}>About the project</Btn></div></div>;
+  return <div class="welcome"><div class="art"><h1 tabIndex={-1}>Plainly</h1><p>Banking for all</p></div><div class="in">{session.note && <Note>{session.note}</Note>}<p>A bank app that says things simply. This is a prototype with invented people and money.</p><Btn onClick={() => act((s, r) => { r.entered = true; r.active = 'nina'; r.signed = false; })}>Explore as Nina</Btn><Btn kind="second" onClick={() => act((s, r) => { r.open = r.open || { v: 2, step: 0, a: {} }; r.open.on = true; })}>{root.open?.step > 0 ? 'Continue opening an account' : 'Open an account'}</Btn></div></div>;
 }
 const clock = (ms) => `${Math.floor(ms / 60000)} min ${String(Math.floor((ms % 60000) / 1000)).padStart(2, '0')} s`;
 export function SignIn() {

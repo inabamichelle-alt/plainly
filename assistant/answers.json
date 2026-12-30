@@ -24,11 +24,8 @@
     "legit",
     "exist"
    ],
-   "answer": "No. Plainly is a fictitious bank, made as a design project. No real money is involved.",
-   "button": {
-    "label": "About the project",
-    "target": "project"
-   },
+   "answer": "No. Plainly is a prototype of a fictitious bank. No real money is involved.",
+   "button": null,
    "related": [
     "QA-226",
     "QA-233",
@@ -127,11 +124,8 @@
     "behind",
     "creator"
    ],
-   "answer": "Plainly was designed by Michelle Inaba as part of an AI Playground.",
-   "button": {
-    "label": "See the portfolio",
-    "target": "project"
-   },
+   "answer": "Plainly was designed by Michelle Inaba.",
+   "button": null,
    "related": [
     "QA-2",
     "QA-1",

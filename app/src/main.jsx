@@ -40,7 +40,7 @@ export const ROUTES = {
   shared: J.Shared, 'shared-who': J.SharedWho, 'shared-split': J.SharedSplit, 'shared-card': J.SharedCard, 'shared-alerts': J.SharedAlerts, 'shared-both': J.SharedBoth, approval: J.Approval, 'shared-leave': J.SharedLeave, 'shared-death': J.SharedDeath, 'shared-private': J.SharedPrivate, 'shared-open': J.SharedOpen,
   young: Y.Young, 'young-new': Y.YoungNew, 'young-rules': Y.YoungRules, 'young-pocket': Y.YoungPocket, 'young-task': Y.YoungTask, 'young-declined': Y.YoungDeclined,
   banks: L.Banks, 'bank-add': L.BankAdd, 'bank-hand': L.BankHand, bank: L.Bank,
-  help: H.Help, write: H.Write, phones: H.Phones, phishing: H.Phishing, complaint: H.Complaint, 'complaint-status': H.ComplaintStatus, glossary: H.Glossary, accessibility: H.Accessible, tours: H.Tours, tour: H.Tour, situations: H.Situations, reset: H.ResetPage, about: H.About, ask: Ask, questions: Questions,
+  help: H.Help, write: H.Write, phones: H.Phones, phishing: H.Phishing, complaint: H.Complaint, 'complaint-status': H.ComplaintStatus, glossary: H.Glossary, accessibility: H.Accessible, tours: H.Tours, tour: H.Tour, situations: H.Situations, reset: H.ResetPage, prototype: H.Prototype, licenses: H.Licenses, ask: Ask, questions: Questions,
 };
 const TABS = [['home', 'House', 'Home'], ['payments', 'ArrowLeftRight', 'Payments'], ['cards', 'CreditCard', 'Cards'], ['grow', 'Sprout', 'Grow'], ['ask', 'MessageCircle', 'Ask']];
 function App() {
@@ -63,9 +63,9 @@ function App() {
       <div aria-live="polite" role="status">{session.toast && <div class="toast"><Icon n="Info" /><span>{session.toast}</span></div>}</div><div role="status">{!session.modal.length && <Ping />}</div><Modals /></>}
   </div></div><Side inside={inside} /></div>;
 }
-const Side = ({ inside }) => <aside class="side" aria-label="About the prototype"><div><Brand /><p>A fictitious bank for people from 20 to 75. Everything you see is invented, and nothing is sent anywhere.</p></div>
+const Side = ({ inside }) => <aside class="side" aria-label="About the prototype"><div><Brand /><p>A fictitious bank. Everything you see is invented, and nothing is sent anywhere.</p></div>
   {inside ? <div class="card"><h2>Try a situation</h2><p class="note">See how Plainly reacts when something happens.</p><div>{H.situations().map((x) => <button key={x.id} class="sit" onClick={() => H.runSituation(x)}><Icon n={x.icon} s={22} /><span>{x.title}</span></button>)}<button class="sit" onClick={H.reset}><Icon n="RotateCcw" s={22} /><span>Reset everything</span></button></div></div>
-    : <div class="card"><h2>What to try first</h2><ul class="list"><li>Send money to someone new</li><li>Freeze the card</li><li>Ask Plainly a question</li></ul><p class="note">Sign in with any 6 digits. Then this panel lets you trigger situations, such as a fraud alert.</p></div>}<p class="note">Designed by Michelle Inaba. <a href="https://michelleinaba.framer.website/" target="_blank" rel="noopener">Portfolio</a></p></aside>;
+    : <div class="card"><h2>What to try first</h2><ul class="list"><li>Send money to someone new</li><li>Freeze the card</li><li>Ask Plainly a question</li></ul><p class="note">Sign in with any 6 digits. Then this panel lets you trigger situations, such as a fraud alert.</p></div>}</aside>;
 setRoutes(ROUTES); load();
 const link = location.hash.slice(1);
 if (link && !link.includes('/') && root.signed) { if (ROUTES[link]) go(link); else setTimeout(() => { go('home'); toast("We couldn't find that page."); }, 0); }
