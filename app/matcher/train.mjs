@@ -1,7 +1,7 @@
 // Learns how much each word says about each answer, and writes src/match.json. Usage: node matcher/train.mjs [--dev]
 // Needs two free public collections of example questions in MATCH_DATA (see matcher/README.md). The app doesn't need them
 import { build } from 'esbuild'; import { writeFileSync } from 'fs'; import { load, own } from './data.mjs';
-const dev = process.argv.includes('--dev'), STAGE = 3, r = await build({ entryPoints: [new URL('../src/words.js', import.meta.url).pathname], bundle: true, write: false, format: 'esm', platform: 'node', jsx: 'automatic', jsxImportSource: 'preact', loader: { '.json': 'json' } });
+const dev = process.argv.includes('--dev'), STAGE = 4, r = await build({ entryPoints: [new URL('../src/words.js', import.meta.url).pathname], bundle: true, write: false, format: 'esm', platform: 'node', jsx: 'automatic', jsxImportSource: 'preact', loader: { '.json': 'json' } });
 const { features } = await import('data:text/javascript;base64,' + Buffer.from(r.outputFiles[0].text).toString('base64'));
 let seed = 7; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
 const P = own(STAGE), X = load('train'), held = [], D = []; for (const e of X) (dev && rnd() < 0.15 ? held : D).push(e); for (const e of P) (dev && rnd() < 0.12 ? held : D).push(e);

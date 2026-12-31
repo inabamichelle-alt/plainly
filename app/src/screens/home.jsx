@@ -6,6 +6,7 @@ import { day, longDay, TODAY, shortDate, plural, lev } from '../lib.js';
 import { FEATURES } from '../find.js';
 import { bankNote } from './link.jsx';
 import { Pic } from './grow.jsx';
+import { loans } from '../credit.js';
 import { list as words } from '../lib.js';
 
 const fit = (txt) => ({ '--n': Math.max(txt.length, 7) }); // very large amounts shrink, never "…" (HOME-E6)
@@ -16,9 +17,9 @@ export const Attention = ({ all }) => {
   return <section class="sec"><H2>Needs attention</H2><Rows>{shown.map((n) => <div class={`att ${n.kind === 'sec' ? 'warn' : ''}`} key={n.id}><span class="disc" aria-hidden="true"><Icon n={n.icon} /></span><span class="txt"><strong>{hid(n.title)}</strong><span class="note">{hid(n.text)}</span><LinkBtn onClick={() => { act(() => { const x = s.notifs.find((y) => y.id === n.id); if (x) x.read = true; }); openNotif(n); }}>{n.action}</LinkBtn></span></div>)}</Rows>
     {!all && items.length > 3 && <LinkBtn onClick={() => go('messages')}>See {items.length - 3} more</LinkBtn>}</section>;
 };
-const ORDER = { sec: 0, out: 0.5, request: 1, bills: 2, budget: 3 };
-const ICON = { sec: 'ShieldAlert', request: 'HandCoins', bills: 'ReceiptText', budget: 'ChartColumn', in: 'ArrowDownLeft', out: 'ArrowUpRight', doc: 'FileText', card: 'CreditCard', save: 'PiggyBank', invest: 'TrendingUp' };
-const ACT = { sec: 'Check it now', request: 'Answer', bills: 'See the bills', budget: 'See my budget', doc: 'Add money', card: 'See what to do', save: 'See it', invest: 'See it', in: 'See it', out: 'See it' };
+const ORDER = { sec: 0, out: 0.5, card: 0.6, cover: 2, request: 1, bills: 2, budget: 3 };
+const ICON = { sec: 'ShieldAlert', request: 'HandCoins', bills: 'ReceiptText', budget: 'ChartColumn', in: 'ArrowDownLeft', out: 'ArrowUpRight', doc: 'FileText', card: 'CreditCard', save: 'PiggyBank', invest: 'TrendingUp', cover: 'ShieldCheck' };
+const ACT = { sec: 'Check it now', request: 'Answer', bills: 'See the bills', budget: 'See my budget', doc: 'Add money', card: 'See what to do', save: 'See it', invest: 'See it', cover: 'See it', in: 'See it', out: 'See it' };
 export const notifIcon = (k) => ICON[k] || 'Bell';
 export const attention = () => S().notifs.filter((n) => n.attention && !n.done).sort((a, b) => (ORDER[a.kind] ?? 5) - (ORDER[b.kind] ?? 5)).map((n) => ({ ...n, icon: ICON[n.kind] || 'Bell', action: n.action || ACT[n.kind] || 'Open' }));
 export const openNotif = (n) => {
@@ -49,7 +50,8 @@ function Tiles() {
       {(s.pots.length > 0 || s.save.open || s.fixed.length > 0) && <Tile label="Savings and pots" icon="PiggyBank" value={m(potsTotal() + savedTotal())} note={words([s.pots.length && plural(s.pots.length, 'pot'), (s.save.open || s.fixed.length) && 'savings'].filter(Boolean))} art={s.pots.length > 0 && <>{s.pots.slice(0, 3).map((p) => <Pic k={p.pic} key={p.id} />)}</>} onClick={() => go('grow')} />}
       {s.invest.log.length > 0 && <Tile label="Investments" icon="TrendingUp" value={m(investedNow())} note={`${m(sums().gain, true)} since you started`} onClick={() => go('invest')} />}
       {Object.keys(s.cur).length > 0 && <Tile label="Other currencies" icon="Coins" value={m(fxTotal())} note={words(Object.entries(s.cur).map(([c, x]) => mc(c, x.bal)))} onClick={() => go('currencies')} />}</>}
-    <Tile label="Your cards" value={plural(n, 'card')} note={frozen ? 'Frozen' : undefined} art={<MiniCard />} onClick={() => go('cards')} />
+    <Tile label="Your cards" value={plural(n, 'card')} note={[frozen && 'Frozen', s.credit && !s.credit.closed && s.credit.used > 0 && !s.street && `Credit card: ${m(s.credit.used)} used`].filter(Boolean).join('. ') || undefined} art={<MiniCard />} onClick={() => go('cards')} />
+    {!s.street && <Tile label="Loans and insurance" icon="Umbrella" value={loans().length ? m(loans().reduce((x, l) => x + l.bal, 0)) : undefined} note={loans().length ? `Left to repay. Not in your total` : 'Borrow, buy a home, be covered'} onClick={() => go('loans')} />}
     {!s.street && <>{s.banks.map((b) => <Tile key={b.id} label={b.name} icon="Building2" value={m(b.accs.reduce((x, y) => x + y.bal, 0))} note={bankNote(b)} onClick={() => go('bank', { id: b.id })} />)}{s.young && <Tile label={`${s.young.first}'s account`} icon="School" value={s.young.st === 'open' ? m(s.young.bal) : undefined} note={s.young.st === 'wait' ? 'Waiting for the other parent' : 'Not in your total'} onClick={() => go('young')} />}</>}
   </div>{a.shared?.broken && !s.street && <Btn kind="second" small onClick={() => act(() => { a.shared.broken = false; toast('Shared account loaded.'); })}>Try again</Btn>}
     {!s.street && <Rows><Row icon="ReceiptText" name="Set up a bill" note="Paid by you or taken by the company" onClick={() => go('bill-new')} /><Row icon="Plus" name="Add an account" note="Currency, pot, savings, child, other bank" onClick={() => go('add-account')} /></Rows>}</section>;
@@ -97,7 +99,7 @@ export function AfterBills() {
   const s = S(), ab = afterBills();
   return <Screen title={`${m(ab.left)} after your bills`} sub={ab.payday ? `This is what's left in your main account until payday, ${longDay(ab.payday)}.` : 'This covers the next 30 days, because we see no regular payday.'}>
     <Card><div class="mini-line"><span>In your main account</span><strong>{m(s.accounts.main.bal)}</strong></div><div class="mini-line"><span>Bills before then</span><strong>{m(-ab.sum)}</strong></div><hr class="hr" /><div class="mini-line"><strong>Left for you</strong><strong>{m(ab.left)}</strong></div></Card>
-    {ab.bills.length ? <Rows>{ab.bills.map((b) => <Row key={b.id} icon={b.kind === 'dd' ? 'ReceiptText' : 'Repeat'} name={b.name} note={longDay(b.date)} right={m(-b.amt)} onClick={() => (b.kind === 'dd' ? go('mandate', { id: b.ref }) : go('planned', { id: b.ref }))} />)}</Rows> : <Empty text="No bills are due before then." />}
+    {ab.bills.length ? <Rows>{ab.bills.map((b) => <Row key={b.id} icon={b.kind === 'dd' ? 'ReceiptText' : 'Repeat'} name={b.name} note={longDay(b.date)} right={m(-b.amt)} onClick={() => (b.kind === 'dd' ? go('mandate', { id: b.ref }) : b.kind === 'credit' ? go('cards', { id: 'credit' }) : go('planned', { id: b.ref }))} />)}</Rows> : <Empty text="No bills are due before then." />}
     <Btn kind="second" icon="Eye" onClick={() => go('decide')}>See what a purchase would change</Btn><Btn kind="second" onClick={() => go('bills')}>See the next 30 days</Btn><Btn kind="second" icon="Plus" onClick={() => go('bill-new')}>Set up a bill</Btn>
     <p class="note">Payments still on their way are already taken off. Your shared account isn't included.</p>
   </Screen>;

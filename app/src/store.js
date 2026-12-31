@@ -1,5 +1,6 @@
 import { useLayoutEffect, useState } from 'preact/hooks';
 import { makeNina, makeAlex, CATS, OTHER_CATS, VERSION, LIMITS, RATES } from './data.js';
+import { cardDue, watchOver } from './credit.js';
 import { TODAY, NOW, eur, uid, addDays, addMonths, nextWorking, day, longDay, diffDays, plain } from './lib.js';
 
 const KEY = 'plainly';
@@ -116,11 +117,12 @@ export const investTotal = () => investedNow() + investWait() + investComing();
 export const here = () => investTotal() + add(Object.values(S().accounts).filter((a) => !a.broken), (a) => a.bal) + fxTotal() + potsTotal() + savedTotal();
 export const elsewhere = () => add(S().banks.filter((b) => !b.ended), (b) => add(b.accs, (a) => a.bal));
 export const total = () => here() + elsewhere();
-export const accName = (id) => { const s = S(); return s.accounts[id]?.name || (id === 'cur' ? 'Other currencies' : s.pots.find((p) => p.id === id)?.name || (id === 'save' ? 'Savings account' : id === 'shared' ? 'Shared account, closed' : 'Closed pot')); };
+export const accName = (id) => { const s = S(); return s.accounts[id]?.name || (id === 'credit' ? 'Credit card' : id === 'cur' ? 'Other currencies' : s.pots.find((p) => p.id === id)?.name || (id === 'save' ? 'Savings account' : id === 'shared' ? 'Shared account, closed' : 'Closed pot')); };
 export const upcoming = (days = 30, until) => { // bills paid from a pot carry the pot's id, so they don't count against the main account
   const s = S(), end = until ? addDays(until, -1) : addDays(TODAY, days), out = [];
   for (const b of s.mandates) { if (b.gone) continue; let due = `2027-03-${String(b.day).padStart(2, '0')}`; for (let i = 0; i < 14; i++, due = addMonths(due, 1, b.day)) { const date = nextWorking(due); if (date > TODAY && date <= end && !(b.paidEarly === due)) out.push({ id: b.id + due, kind: 'dd', ref: b.id, name: b.name, amt: i < 2 && b.nextAmt && due === (b.nextDue || due) ? b.nextAmt : b.amt, date, due, acc: b.pot && s.pots.some((p) => p.id === b.pot) ? b.pot : b.acc, blocked: b.blocked || (b.max && b.amt > b.max) }); } }
   for (const p of s.scheduled) { let d = p.next, n = 0; while (d <= end && n < 60 && (!p.end || d <= p.end)) { if (d > TODAY) out.push({ id: p.id + d, kind: 'planned', ref: p.id, name: p.to, amt: p.amt, date: d, due: d, acc: p.from }); if (p.freq === 'once') break; d = nextRepeat(d, p); n++; } }
+  for (const x of cardDue()) if (x.date > TODAY && x.date <= end) out.push({ id: 'credit' + x.date, kind: 'credit', ref: 'credit', name: 'Credit card bill', amt: x.amt, date: x.date, due: x.date, acc: 'main' });
   return out.sort((a, b) => (a.date + a.kind < b.date + b.kind ? -1 : 1));
 };
 export const nextRepeat = (d, p) => (p.freq === 'week' ? addDays(d, 7) : addMonths(d, p.freq === 'year' ? 12 : 1, p.day || +d.slice(8, 10)));
@@ -140,7 +142,7 @@ export const matchTx = (t, q) => { const s = plain(q.trim()); if (!s) return tru
 
 // ---------- Actions that move money ----------
 export const notify = (n) => { const s = S(); s.notifs = [{ id: uid('n'), ts: `${TODAY}T${NOW}`, ...n }, ...s.notifs]; if (!n.silent) toast(hid(n.title)); };
-export const addTx = (t) => { const s = S(), x = { id: uid('t'), acc: 'main', ts: `${TODAY}T${NOW}`, status: 'done', at: Date.now(), ...t }; s.txs = [x, ...s.txs]; if (real(x) && s.accounts[x.acc]) s.accounts[x.acc].bal += x.amt; if (x.type === 'card' && x.amt < 0 && x.acc === 'main' && real(x)) roundUp(x); return x; };
+export const addTx = (t) => { const s = S(), x = { id: uid('t'), acc: 'main', ts: `${TODAY}T${NOW}`, status: 'done', at: Date.now(), ...t }; s.txs = [x, ...s.txs]; if (real(x) && x.acc === 'credit' && s.credit) s.credit.used -= x.amt; if (real(x) && s.accounts[x.acc]) { const was = s.accounts[x.acc].bal; s.accounts[x.acc].bal += x.amt; if (x.acc === 'main') watchOver(was); } if (x.type === 'card' && x.amt < 0 && x.acc === 'main' && real(x)) roundUp(x); return x; };
 // Rounding up card payments into a pot (POTS-3). It pauses when little money is left (POTS-E2)
 const roundUp = (t) => {
   const s = S(), p = s.pots.find((y) => y.round), up = (100 - (-t.amt % 100)) % 100; if (!p || !up) return;
@@ -161,8 +163,9 @@ export const moveOwn = (from, to, amt) => act((s) => { const A = s.accounts; add
 export const replaceCard = (old, why) => {
   const s = S(); old.status = 'blocked'; old.frozen = true; old.why = why;
   const n = String(2000 + Math.floor(Math.random() * 7000));
-  const v = { ...JSON.parse(JSON.stringify(s.cards[0])), id: uid('c'), name: 'Virtual card', last4: n, num: `4000 1234 5678 ${n}`, virtual: true, main: false, status: 'active', frozen: false, why: undefined, exp: '03/28', cvc: String(110 + Math.floor(Math.random() * 800)), sw: { online: true, contactless: true, cash: false, strip: false } };
-  s.cards.push(v);
+  const v = { ...JSON.parse(JSON.stringify(old.credit ? old : s.cards.find((c) => !c.credit) || s.cards[0])), id: uid('c'), name: 'Virtual card', last4: n, num: `4000 1234 5678 ${n}`, virtual: true, main: false, status: 'active', frozen: false, why: undefined, exp: '03/28', cvc: String(110 + Math.floor(Math.random() * 800)), sw: { online: true, contactless: true, cash: false, strip: false } };
+  if (old.credit) { v.name = 'Virtual credit card'; v.credit = true; v.main = false; delete v.acc; s.cards.push(v); if (!old.virtual) { const k = String(2000 + Math.floor(Math.random() * 7000)); s.cards.push({ ...JSON.parse(JSON.stringify(v)), id: uid('c'), name: 'Credit card', last4: k, num: `4000 1234 5678 ${k}`, virtual: false, status: 'ordered', exp: '03/31', delivery: 1, sw: { online: true, contactless: true, cash: false, strip: false } }); } return v; }
+  v.credit = false; s.cards.push(v);
   if (!old.virtual) { const k = String(2000 + Math.floor(Math.random() * 7000)); s.cards.unshift({ ...JSON.parse(JSON.stringify(v)), id: uid('c'), name: 'Debit card', last4: k, num: `4000 1234 5678 ${k}`, virtual: false, main: true, status: 'ordered', exp: '03/31', delivery: 1, sw: { online: true, contactless: true, cash: true, strip: false } }); old.main = false; }
   return v;
 };

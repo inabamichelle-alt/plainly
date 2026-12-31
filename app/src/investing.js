@@ -2,6 +2,7 @@
 import { S } from './store.js';
 import { plural, addMonths, TODAY } from './lib.js';
 import { habits } from './future.js';
+import { loans } from './credit.js';
 import { months } from './growth.js';
 
 // ---------- What can be bought (INVE) ----------
@@ -77,7 +78,7 @@ export const funds = (n, green) => Object.entries(PROFILES[n].mix).filter(([, v]
 const down = (x, to) => Math.max(0, Math.floor(x / to) * to);
 // Income that varies (INVR-E3): the average of the lowest three of the last six full months, from the payments on this account
 export const lowIncome = () => { const by = {}; for (let i = 1; i < 7; i++) by[addMonths(TODAY.slice(0, 8) + '01', -i).slice(0, 7)] = 0; for (const t of S().txs) if (t.cat === 'salary' && t.amt > 0 && t.ts.slice(0, 7) in by) by[t.ts.slice(0, 7)] += t.amt; const l = Object.values(by).sort((a, b) => a - b); return l[5] ? Math.round((l[0] + l[1] + l[2]) / 3) : null; };
-export const facts = (a = V().profile?.a) => { const s = S(), f = V().facts || {}, b = s.basics, pay = s.loan ? s.loan.pay : 0, put = s.save.bal + (s.pots.find((p) => p.id === 'safety')?.bal || 0), low = a?.q6 === 1 && f.inc === undefined ? lowIncome() : null, inc = f.inc ?? low ?? s.salary ?? null, cost = f.cost ?? (b ? b.home + pay + b.living : null), h = habits().left; return { inc, low, cost, put, save: (f.save ?? put) + (f.banks ? s.banks.filter((x) => !x.ended).reduce((a, x) => a + x.accs.reduce((y, z) => y + z.bal, 0), 0) : 0), debt: pay, big: f.big || 0, refuse: !!f.refuse, known: !!b, left: b && f.inc === undefined && f.cost === undefined && low === null ? h : inc === null || cost === null ? null : b ? h + (inc - s.salary) - (cost - (b.home + pay + b.living)) : inc - cost }; };
+export const facts = (a = V().profile?.a) => { const s = S(), f = V().facts || {}, b = s.basics, pay = loans().reduce((a, l) => a + l.pay, 0), put = s.save.bal + (s.pots.find((p) => p.id === 'safety')?.bal || 0), low = a?.q6 === 1 && f.inc === undefined ? lowIncome() : null, inc = f.inc ?? low ?? s.salary ?? null, cost = f.cost ?? (b ? b.home + pay + b.living : null), h = habits().left; return { inc, low, cost, put, save: (f.save ?? put) + (f.banks ? s.banks.filter((x) => !x.ended).reduce((a, x) => a + x.accs.reduce((y, z) => y + z.bal, 0), 0) : 0), debt: pay, big: f.big || 0, refuse: !!f.refuse, known: !!b, left: b && f.inc === undefined && f.cost === undefined && low === null ? h : inc === null || cost === null ? null : b ? h + (inc - s.salary) - (cost - (b.home + pay + b.living)) : inc - cost }; };
 // Month by month, in whole cents. A last rest under €5 is paid together with the final payment
 export const loanLeft = (bal, pay, rate) => { let n = 0, interest = 0, b = bal; while (b > 0 && n < 600) { const x = Math.round((b * rate) / 1200); interest += x; b = b + x - pay; n++; if (b < 500) b = 0; } return { n, interest }; };
 export const repay = (L, amt) => { const a = loanLeft(L.bal, L.pay, L.rate), b = loanLeft(L.bal - amt, L.pay, L.rate); return { save: Math.round(a.interest - b.interest), sooner: a.n - b.n }; };

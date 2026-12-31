@@ -23,6 +23,9 @@ import * as V from './screens/invest.jsx';
 import * as N from './screens/funds.jsx';
 import * as O from './screens/orders.jsx';
 import * as R2 from './screens/advice.jsx';
+import * as K from './screens/credit.jsx';
+import * as Q from './screens/loans.jsx';
+import * as U from './screens/insure.jsx';
 import { Decide } from './screens/decide.jsx';
 import { Explain, Letter } from './screens/letter.jsx';
 import { Ask, Questions } from './screens/ask.jsx';
@@ -50,6 +53,10 @@ export const ROUTES = {
   invest: V.Invest, 'invest-growth': V.InvestGrowth, 'invest-history': V.InvestHistory, 'invest-mix': V.InvestMix, rebalance: V.Rebalance, 'invest-plan': V.InvestPlan, 'invest-costs': V.InvestCosts, 'invest-docs': V.InvestDocs, 'invest-paper': V.InvestPaper, 'invest-move': V.InvestMove, 'invest-merge': V.InvestMerge,
   products: N.Products, product: N.Product, compare: N.Compare, 'product-doc': N.ProductDoc, lessons: N.Lessons, lesson: N.Lesson, knowledge: N.Knowledge, practice: N.Practice, buy: O.Buy, sell: O.Sell, order: O.Order, 'invest-check': O.InvestCheck,
   'profile-test': R2.ProfileIntro, profile: R2.Profile, recommendation: R2.Recommendation, 'loan-repay': R2.LoanRepay,
+  'credit-bill': K.CreditBill, 'credit-pay': K.CreditPay, 'credit-early': K.CreditEarly, 'credit-limit': K.CreditLimit, 'credit-new': K.CreditNew, parts: K.Parts, 'part-new': K.PartNew, part: K.Part, overdraft: K.Overdraft,
+  loans: Q.LoansHub, loan: Q.Loan, 'loan-end': Q.LoanEnd, 'loan-day': Q.LoanDay, 'loan-pause': Q.LoanPause, 'loan-undo': Q.LoanUndo, 'loan-help': Q.LoanHelp, 'loan-new': Q.LoanNew, 'loan-apply': Q.LoanApply, 'loan-doc': Q.LoanDoc, 'loan-check': Q.LoanCheck,
+  mortgage: Q.Mortgage, 'mortgage-home': Q.MortgageHome, 'mortgage-rates': Q.MortgageRates, 'mortgage-apply': Q.MortgageApply, 'mortgage-track': Q.MortgageTrack, 'mortgage-paper': Q.MortgagePaper, 'mortgage-guide': Q.MortgageGuide,
+  insurance: U.Insurance, cover: U.Cover, 'insurance-proof': U.InsuranceProof, 'insurance-needs': U.InsuranceNeeds, 'insurance-price': U.InsurancePrice, 'insurance-buy': U.InsuranceBuy, 'life-people': U.LifePeople, 'life-health': U.LifeHealth, claims: U.Claims, 'claim-new': U.ClaimNew, claim: U.Claim, cashback: U.Cashback, 'cashback-missing': U.CashbackMissing,
   decide: Decide, explain: Explain, letter: Letter,
   help: H.Help, write: H.Write, phones: H.Phones, phishing: H.Phishing, complaint: H.Complaint, 'complaint-status': H.ComplaintStatus, glossary: H.Glossary, accessibility: H.Accessible, tours: H.Tours, tour: H.Tour, situations: H.Situations, reset: H.ResetPage, prototype: H.Prototype, licenses: H.Licenses, ask: Ask, questions: Questions,
 };

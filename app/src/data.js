@@ -1,12 +1,12 @@
 // The only source for names, numbers and dates in the app. Mirrors SDD page 3.
 import { TODAY, addDays, nextWorking, prevWorking, rng, lastDay } from './lib.js';
 
-export const VERSION = 7;
+export const VERSION = 8;
 export const CATS = {
   groceries: ['Groceries', 'ShoppingBasket'], shopping: ['Shopping', 'ShoppingBag'], eating: ['Eating out', 'Utensils'], transport: ['Transport', 'TramFront'],
   leisure: ['Leisure', 'Ticket'], health: ['Health', 'HeartPulse'], bills: ['Bills and subscriptions', 'ReceiptText'], travel: ['Travel', 'Plane'], cash: ['Cash', 'Banknote'],
 };
-export const OTHER_CATS = { salary: ['Salary', 'Briefcase'], transfer: ['Transfers', 'ArrowLeftRight'], home: ['Home costs', 'House'], loan: ['Loan', 'Landmark'], invest: ['Investments', 'Sprout'], savings: ['Savings', 'PiggyBank'], topup: ['Money added', 'Plus'], fx: ['Currencies', 'Coins'] };
+export const OTHER_CATS = { salary: ['Salary', 'Briefcase'], transfer: ['Transfers', 'ArrowLeftRight'], home: ['Home costs', 'House'], loan: ['Loan', 'Landmark'], invest: ['Investments', 'Sprout'], savings: ['Savings', 'PiggyBank'], topup: ['Money added', 'Plus'], credit: ['Credit card', 'CreditCard'], cover: ['Insurance', 'ShieldCheck'], cashback: ['Cashback', 'Present'], fx: ['Currencies', 'Coins'] };
 export const SHOPS = {
   'Marché Vert': ['groceries', 'Rue du Midi, Brussels', 'MARCHE VERT BXL'], 'Café Merle': ['eating', 'Place Sainte-Catherine, Brussels', 'CAFE MERLE'], 'Osteria Nove': ['eating', 'Rue de Flandre, Brussels', 'OSTERIA NOVE SRL'],
   'Maison Fil': ['shopping', 'Rue Neuve, Brussels', 'MAISON FIL'], Novella: ['shopping', 'Galerie du Roi, Brussels', 'NVL RETAIL 0042'], 'Volta Electronics': ['shopping', 'Online', 'VOLTA ELECTRONICS'],
@@ -33,7 +33,7 @@ export const EXAMPLES = [
   ['Marta Silva', 'PT50 0002 0123 1234 5678 9015 4', "Bank can't check the name"], ['Jonas Weber', 'DE89 3704 0044 0523 0130 00', 'Typing mistake in the IBAN'], ['Nina Keller', 'BE71 0961 2345 6769', 'Your own IBAN'],
   ['Ines Gruber', 'AT61 1904 3002 3457 3201', 'Bank without instant transfers'], ['Sean Byrne', 'IE29 AIBK 9311 5212 3456 78', 'Transfer refused'], ['Dirk Maes', 'NL91 ABNA 0417 1643 00', 'Account closed, money comes back'],
 ];
-export const PRICES = [['Account, no monthly fee', 'No fee'], ['Debit card', 'No fee'], ['Transfers in euros', 'No fee'], ['Instant transfers in euros', 'No fee'], ['Cash withdrawals, first 5 each month', 'No fee'], ['Cash withdrawals after that', '€1.00 each'], ['Paying by card in another currency', 'No fee'], ['Converting money, or sending it in another currency', '0.5%, at least €0.50'], ['Mobile data for a trip, 1 GB for 30 days', '€4.00'], ['Mobile data for a trip, 5 GB for 30 days', '€12.00'], ['Pots, savings and shared account', 'No fee'], ['Buying and selling funds', 'No fee'], ['Looking after your funds, taken from their value', '0.25% a year'], ['Buying or selling a share or a bond', '€1.00 each'], ['Buying or selling crypto', '1% each'], ['Moving investments from another bank', 'No fee'], ['Replacement card by post', 'No fee'], ['Replacement card, express', '€8.00']];
+export const PRICES = [['Account, no monthly fee', 'No fee'], ['Debit card', 'No fee'], ['Transfers in euros', 'No fee'], ['Instant transfers in euros', 'No fee'], ['Cash withdrawals, first 5 each month', 'No fee'], ['Cash withdrawals after that', '€1.00 each'], ['Paying by card in another currency', 'No fee'], ['Converting money, or sending it in another currency', '0.5%, at least €0.50'], ['Mobile data for a trip, 1 GB for 30 days', '€4.00'], ['Mobile data for a trip, 5 GB for 30 days', '€12.00'], ['Pots, savings and shared account', 'No fee'], ['Credit card, if you pay the bill in full', 'No fee, no interest'], ['Credit card, if you pay less than the bill', '16.9% a year'], ['Paying a purchase in 3 parts', 'No fee, no interest'], ['Paying a purchase in 6 or 12 parts', '12.9% a year'], ['Overdraft, only for the days you use it', '9.9% a year'], ['Personal loan', '6.4% a year, 6.6% with everything included'], ['Repaying a loan early', 'No fee'], ['Phone insurance, from', '€4.80 a month'], ['Home insurance, from', '€9.10 a month'], ['Travel insurance, for one trip, from', '€4.90'], ['Life insurance, from', '€8.40 a month'], ['Car insurance, example price', '€42.00 a month'], ['Buying and selling funds', 'No fee'], ['Looking after your funds, taken from their value', '0.25% a year'], ['Buying or selling a share or a bond', '€1.00 each'], ['Buying or selling crypto', '1% each'], ['Moving investments from another bank', 'No fee'], ['Replacement card by post', 'No fee'], ['Replacement card, express', '€8.00']];
 // symbol, rate for one euro, name, more than one, lowest and highest of the year, decimals
 export const RATES = {
   GBP: ['£', 0.85, 'British pound', 'British pounds', 0.83, 0.87, 2], USD: ['$', 1.1, 'US dollar', 'US dollars', 1.04, 1.14, 2], CHF: ['CHF ', 0.95, 'Swiss franc', 'Swiss francs', 0.93, 0.98, 2], PLN: ['PLN ', 4.25, 'Polish zloty', 'Polish zlotys', 4.17, 4.36, 2],
@@ -88,9 +88,9 @@ export function makeHistory() {
       if (ym === '2026-11') { add(on(14), '12:30', 'Amélie Laurent', 2250, { cat: 'transfer', type: 'transfer', person: 'amelie', ref: 'Museum tickets' }); add(on(21), '18:04', 'Jonas Weber', -2250, { cat: 'transfer', type: 'transfer', person: 'jonas', ref: 'Birthday gift' }); }
       if (ym === '2027-01') add(on(14), '16:45', 'Fuel station Est', -5000, { cat: 'transport', type: 'card', card: '4821', place: 'Leuven', raw: 'FUEL EST 118', status: 'released' });
       if (feb) {
-        add(on(26), '20:41', 'Vela Air', -34280, { cat: 'travel', type: 'card', card: '7730', place: 'Online', raw: 'VELA AIR' });
-        add(on(27), '10:12', 'Nordrail', -9800, { cat: 'travel', type: 'card', card: '7730', place: 'Online', raw: 'NORDRAIL TICKETS' });
-        add(on(28), '18:22', 'Nordrail', -7200, { cat: 'travel', type: 'card', card: '7730', place: 'Online', raw: 'NORDRAIL TICKETS' });
+        add(on(26), '20:41', 'Vela Air', -34280, { cat: 'travel', type: 'card', card: '1956', acc: 'credit', place: 'Online', raw: 'VELA AIR' });
+        add(on(27), '10:12', 'Nordrail', -9800, { cat: 'travel', type: 'card', card: '1956', acc: 'credit', place: 'Online', raw: 'NORDRAIL TICKETS' });
+        add(on(28), '18:22', 'Nordrail', -7200, { cat: 'travel', type: 'card', card: '1956', acc: 'credit', place: 'Online', raw: 'NORDRAIL TICKETS' });
         add(on(6), '19:12', 'Jonas Weber', -3200, { cat: 'transfer', type: 'transfer', person: 'jonas', ref: 'Concert ticket' });
         add(on(24), '08:31', 'Café Merle', -640, { double: true }); add(on(24), '08:33', 'Café Merle', -640, { double: true });
       }
@@ -105,7 +105,7 @@ export function makeHistory() {
       x(4, '08:40', 'Café Merle', 860); add(on(4), '21:15', 'Amélie Laurent', -1800, { cat: 'transfer', type: 'transfer', person: 'amelie', ref: 'Taxi home' });
       x(5, '19:55', 'Osteria Nove', 4600); x(5, '17:30', 'Pharmacie Lys', 2130);
       x(6, '20:20', 'Kino Palace', 2350); x(7, '11:05', 'Marché Vert', 3875);
-      x(9, '13:12', 'Volta Electronics', 13000, { card: '7730' }); add(on(9), '09:00', 'Maison Fil', 3995, { refundOf: fil.id, cat: 'shopping' });
+      x(9, '13:12', 'Volta Electronics', 13000, { card: '1956', acc: 'credit' }); add(on(9), '09:00', 'Maison Fil', 3995, { refundOf: fil.id, cat: 'shopping' });
       x(10, '17:48', 'Maison Fil', 6400, { status: 'declined', reason: 'contactless' });
       x(10, '18:30', 'Marché Vert', 4710); x(11, '12:40', 'Café Merle', 1240);
       x(12, '15:22', 'Harbour Gallery', 2500, { cat: 'leisure', type: 'card', card: '4821', place: 'London, United Kingdom', raw: 'HARBOUR GALLERY SHOP', fx: ['GBP', 21.25], c: 'GB', tz: ['London', -1] });
@@ -141,7 +141,10 @@ const ymAt = (i) => { const k = 2026 * 12 + 2 + i; return `${Math.floor(k / 12)}
 const noInvest = () => ({ own: {}, log: [], moves: [], px: {}, orders: [], coming: [], plan: null, profile: null, facts: null, tests: [], test: null, know: {}, read: {}, follow: [], lessons: [], practice: null, rec: null, transfers: [] });
 const ninaInvest = () => ({ ...noInvest(), own: { shares: { val: 215000, cost: 198000 }, bonds: { val: 105800, cost: 102000 } }, plan: { amt: 10000, day: 5, mix: { shares: 65, bonds: 35 }, on: true }, read: { shares: 1, bonds: 1 },
   log: MOVES.map((_, i) => (i ? { id: 'iv' + i, ts: `${ymAt(i)}-05T06:00`, name: 'Monthly plan', amt: 10000, plan: true } : { id: 'iv0', ts: '2026-03-10T10:20', name: 'First investment', amt: 180000 })).reverse(), moves: MOVES.map((amt, i) => ({ ts: `${ymAt(i)}-18`, amt, change: true })) });
-const base = () => ({ invest: noInvest(),
+// Cashback on two offers Nina switched on in February (SDD page 7: REWA)
+const cashNina = () => ({ on: true, to: 'main', mine: ['nordrail', 'kino'], log: [
+  { id: 'cb3', offer: 'kino', shop: 'Kino Palace', buy: 2350, amt: 118, date: '2027-03-06', st: 'wait' }, { id: 'cb2', offer: 'nordrail', shop: 'Nordrail', buy: 7200, amt: 144, date: '2027-02-28', st: 'ok' }, { id: 'cb1', offer: 'nordrail', shop: 'Nordrail', buy: 9800, amt: 196, date: '2027-02-27', st: 'ok' }] });
+const base = () => ({ invest: noInvest(), loan: null, loans: [], offer: null, credit: null, over: { on: false, limit: 50000, told: '', since: null, days: 0 }, reviews: {}, wait: {}, mortgage: null, cover: [], claims: [], draft: null, cash: { on: true, to: 'main', mine: [], log: [] },
   people: [], scheduled: [], held: [], requests: [], links: [], group: null, mandates: [], cards: [], disputes: [], notifs: [], budgets: {}, customCats: {}, shopRules: {}, monthStart: 'first', limitChanges: [], limits: { transfer: 500000, card: 250000, cash: 50000, contactless: 5000, fresh: 100000 },
   cur: {}, fx: {}, pots: [], save: { bal: 0, rate: 2, log: [], open: false }, fixed: [], trips: [], sims: [], wires: [], autos: [], rateAlerts: [], roundFloor: 5000, joint: { split: 'half', mine: 50, dual: false, alerts: { in: true, out: false, big: true } }, invite: null, approvals: [], young: null, banks: [], fxSent: 0,
   hidden: false, homeOrder: ['attention', 'latest', 'spending'], homeHide: [], alerts: { in: 'app', out: 'app', bills: 'app', tips: 'off', min: 0, preview: false }, consent: { marketing: false, stats: false }, trustedPerson: null, street: false, biometrics: true, passcodeSet: true,
@@ -160,9 +163,10 @@ export function makeNina() {
     ].map((p) => ({ ...p, log: [] })),
     save: { bal: 1240000, rate: 2, open: true, log: savingsLog() }, fixed: [{ id: 'fixed1', amt: 500000, m: 12, rate: 2.6, start: '2026-09-15', end: '2027-09-15', after: 'back' }],
     trips: [{ id: 'london', c: 'GB', from: '2027-03-12', to: '2027-03-12' }, { id: 'bath', c: 'GB', from: '2026-10-16', to: '2026-10-18' }],
-    invest: ninaInvest(), basics: { home: 95000, living: 52000 }, loan: { bal: 474924, rate: 5.4, pay: 18090, n: 28 },
+    invest: ninaInvest(), basics: { home: 95000, living: 52000 }, loan: { id: 'loan', ref: 's-loan', name: 'Personal loan', amt: 600000, bal: 474924, rate: 5.4, pay: 18090, n: 28, of: 36, made: 8, day: 5, on: '2026-07-06' },
+    credit: { limit: 300000, used: 64280, pay: 'full', some: 10000, k: 0, since: '2026-11-16', log: [], plans: [], bills: [] }, cover: [{ id: 'phone', k: 'phone', price: 690, opts: ['theft'], from: '2025-10-22', renew: '2027-10-22' }], cash: cashNina(),
     txs: makeHistory(), people: PEOPLE.map((p) => ({ ...p })), payday: '2027-03-25', salary: 294000,
-    cards: [card('debit', 'Debit card', '4821', '09/29', { main: true }), card('online', 'Online debit card', '7730', '02/28', { virtual: true, cvc: '902', sw: { online: true, contactless: false, cash: false, strip: false } })],
+    cards: [card('debit', 'Debit card', '4821', '09/29', { main: true }), card('online', 'Online debit card', '7730', '02/28', { virtual: true, cvc: '902', sw: { online: true, contactless: false, cash: false, strip: false } }), card('credit', 'Credit card', '1956', '11/30', { credit: true, pin: '7264', cvc: '583', sw: { online: true, contactless: true, cash: false, strip: false } })],
     budgets: { groceries: 35000, shopping: 20000, eating: 18000, transport: 9000, leisure: 12000 },
     mandates: [
       { id: 'gym', name: 'Atelier Gym', amt: 3490, day: 20, acc: 'main', sub: true, last: '2027-02-22', since: 'September 2025', iban: 'BE43068999999501' }, { id: 'lumo', name: 'Lumo Mobile', amt: 1900, day: 21, acc: 'main', sub: true, last: '2027-02-22', since: 'September 2025' },

@@ -7666,7 +7666,7 @@
   ]
  },
  "set20": {
-  "tuned": false,
+  "tuned": true,
   "questions": [
    [
     "I'm 58 and have only ever used a savings book. What does someone do when they invest?",
@@ -8380,6 +8380,849 @@
    "What's the fastest way to learn Dutch?",
    "My plants are turning yellow",
    "How do I write a birthday poem?"
+  ],
+  "note": "Honest score for investing until Stage 4: 86 of 116 right, 98 with the choices. Used after that: one question about a recovery scam led to more examples for QA-188."
+ },
+ "set21": {
+  "tuned": true,
+  "note": "Credit, insurance and recovery scams: three questions for every Stage 4 answer (plain, chatty, roundabout). Written before any example was added. First score: 55 of 83 right, 64 with the choices. After that its misses led to more examples and two rules.",
+  "questions": [
+   [
+    "What do I owe on my credit card?",
+    [
+     "QA-81"
+    ]
+   ],
+   [
+    "ok so my card thing, when does the money for it actually leave my account and how much is it",
+    [
+     "QA-81"
+    ]
+   ],
+   [
+    "Those flights I put on plastic, what's the damage so far?",
+    [
+     "QA-81"
+    ]
+   ],
+   [
+    "What happens if I just pay the minimum on my card?",
+    [
+     "QA-82"
+    ]
+   ],
+   [
+    "money is tight this month so I'd rather only pay a little of the card and leave the rest, is that a bad idea",
+    [
+     "QA-82"
+    ]
+   ],
+   [
+    "How long would I be paying if I give you the smallest amount each time?",
+    [
+     "QA-82"
+    ]
+   ],
+   [
+    "What is APR?",
+    [
+     "QA-83"
+    ]
+   ],
+   [
+    "there's a percentage next to every loan I look at and I have no clue what it stands for",
+    [
+     "QA-83"
+    ]
+   ],
+   [
+    "Two banks quote me different percentages a year. What is actually in that number?",
+    [
+     "QA-83"
+    ]
+   ],
+   [
+    "Is it smart to pay my loan off sooner?",
+    [
+     "QA-84"
+    ]
+   ],
+   [
+    "I got a bonus at work, should I throw it at the loan or keep it",
+    [
+     "QA-84"
+    ]
+   ],
+   [
+    "Could I knock some months off what I still owe if I send extra?",
+    [
+     "QA-84"
+    ]
+   ],
+   [
+    "Can I get another loan?",
+    [
+     "QA-85"
+    ]
+   ],
+   [
+    "I'd like to borrow like 5000 for a second hand car, would that work with my salary",
+    [
+     "QA-85"
+    ]
+   ],
+   [
+    "Would my budget survive a new monthly repayment?",
+    [
+     "QA-85"
+    ]
+   ],
+   [
+    "Can I pay for something in instalments?",
+    [
+     "QA-86"
+    ]
+   ],
+   [
+    "I bought a washing machine with the credit card and want to cut it into smaller payments",
+    [
+     "QA-86"
+    ]
+   ],
+   [
+    "Is there a way to chop one big purchase into monthly bits?",
+    [
+     "QA-86"
+    ]
+   ],
+   [
+    "How big a mortgage could I get?",
+    [
+     "QA-87"
+    ]
+   ],
+   [
+    "my partner and I are looking at flats, what price range should we even be looking at with the bank",
+    [
+     "QA-87"
+    ]
+   ],
+   [
+    "What would you lend me for a place of my own?",
+    [
+     "QA-87"
+    ]
+   ],
+   [
+    "Is a cracked screen covered by my insurance?",
+    [
+     "QA-88"
+    ]
+   ],
+   [
+    "I pay for this phone insurance every month but honestly I don't know what it does",
+    [
+     "QA-88"
+    ]
+   ],
+   [
+    "If somebody grabs my mobile on the metro, does my policy pay?",
+    [
+     "QA-88"
+    ]
+   ],
+   [
+    "How do I file an insurance claim?",
+    [
+     "QA-89"
+    ]
+   ],
+   [
+    "my phone fell in the pool this morning and I have insurance with you, what do I do now",
+    [
+     "QA-89"
+    ]
+   ],
+   [
+    "Where do I send the pictures of the damage?",
+    [
+     "QA-89"
+    ]
+   ],
+   [
+    "Is home insurance necessary?",
+    [
+     "QA-90"
+    ]
+   ],
+   [
+    "just moved into a rented studio and my landlord mentioned insurance, do I really have to",
+    [
+     "QA-90"
+    ]
+   ],
+   [
+    "Which policies make sense for somebody living in a rental?",
+    [
+     "QA-90"
+    ]
+   ],
+   [
+    "Why did you reject my loan application?",
+    [
+     "QA-274"
+    ]
+   ],
+   [
+    "I asked for a credit card and got a no straight away, what's wrong with me",
+    [
+     "QA-274"
+    ]
+   ],
+   [
+    "On what grounds did you turn me down for borrowing?",
+    [
+     "QA-274"
+    ]
+   ],
+   [
+    "How do I improve my credit score?",
+    [
+     "QA-275"
+    ]
+   ],
+   [
+    "I want to be ready to ask for a big loan next year, what should I do in the meantime so they say yes",
+    [
+     "QA-275"
+    ]
+   ],
+   [
+    "Tips to look good to a lender?",
+    [
+     "QA-275"
+    ]
+   ],
+   [
+    "What if I can't pay my loan this month?",
+    [
+     "QA-276"
+    ]
+   ],
+   [
+    "I'm going to be late with the loan next month because I changed jobs, will you punish me",
+    [
+     "QA-276"
+    ]
+   ],
+   [
+    "Can you put my loan payments on hold for a bit?",
+    [
+     "QA-276"
+    ]
+   ],
+   [
+    "How does an overdraft work?",
+    [
+     "QA-277"
+    ]
+   ],
+   [
+    "can my account go negative if I really need it, and what does that cost me",
+    [
+     "QA-277"
+    ]
+   ],
+   [
+    "What if I spend more than what is in the account, on purpose?",
+    [
+     "QA-277"
+    ]
+   ],
+   [
+    "Can I still back out of a loan I signed yesterday?",
+    [
+     "QA-278"
+    ]
+   ],
+   [
+    "I signed the credit papers on Monday and now I regret it",
+    [
+     "QA-278"
+    ]
+   ],
+   [
+    "Is there a period where I can undo a loan agreement?",
+    [
+     "QA-278"
+    ]
+   ],
+   [
+    "Is it a good idea to merge all my loans?",
+    [
+     "QA-279"
+    ]
+   ],
+   [
+    "I have a car loan, a store card and money I owe another bank, would one single loan be better",
+    [
+     "QA-279"
+    ]
+   ],
+   [
+    "Would rolling my debts together save me anything?",
+    [
+     "QA-279"
+    ]
+   ],
+   [
+    "Should I take a fixed or a variable mortgage rate?",
+    [
+     "QA-280"
+    ]
+   ],
+   [
+    "the bank says my rate can move with the market, is that risky or should I lock it",
+    [
+     "QA-280"
+    ]
+   ],
+   [
+    "What's safer for a home loan, a percentage that stays or one that moves?",
+    [
+     "QA-280"
+    ]
+   ],
+   [
+    "What deposit do I need for a house?",
+    [
+     "QA-281"
+    ]
+   ],
+   [
+    "how much savings should we have before we go and buy our first flat",
+    [
+     "QA-281"
+    ]
+   ],
+   [
+    "Do I have to bring cash of my own when I purchase a home?",
+    [
+     "QA-281"
+    ]
+   ],
+   [
+    "Is buy now pay later actually free?",
+    [
+     "QA-282"
+    ]
+   ],
+   [
+    "those three payments without interest, where's the catch",
+    [
+     "QA-282"
+    ]
+   ],
+   [
+    "What do shops earn when they let me pay in slices for nothing?",
+    [
+     "QA-282"
+    ]
+   ],
+   [
+    "What does excess mean in insurance?",
+    [
+     "QA-283"
+    ]
+   ],
+   [
+    "it says I pay the first 50 euros myself, why",
+    [
+     "QA-283"
+    ]
+   ],
+   [
+    "The repair was 200 and I only got 150. Where did the rest go?",
+    [
+     "QA-283"
+    ]
+   ],
+   [
+    "How can I cancel my phone insurance?",
+    [
+     "QA-284"
+    ]
+   ],
+   [
+    "I don't use this insurance anymore, please get me out of it",
+    [
+     "QA-284"
+    ]
+   ],
+   [
+    "I'm paying too much for my policy, how do I end it?",
+    [
+     "QA-284"
+    ]
+   ],
+   [
+    "Should I get travel insurance?",
+    [
+     "QA-285"
+    ]
+   ],
+   [
+    "going to Japan in May, is it worth paying for cover in case I get sick there",
+    [
+     "QA-285"
+    ]
+   ],
+   [
+    "What if I have to call off my holiday, can I insure that?",
+    [
+     "QA-285"
+    ]
+   ],
+   [
+    "Why did you refuse my claim?",
+    [
+     "QA-286"
+    ]
+   ],
+   [
+    "you said no to paying for my broken phone, that's not fair, what can I do",
+    [
+     "QA-286"
+    ]
+   ],
+   [
+    "My insurance request came back negative. Can I fight it?",
+    [
+     "QA-286"
+    ]
+   ],
+   [
+    "Do I need life insurance?",
+    [
+     "QA-287"
+    ]
+   ],
+   [
+    "I have two small kids and I'm the only one working, what if something happens to me",
+    [
+     "QA-287"
+    ]
+   ],
+   [
+    "Who receives the money if I pass away?",
+    [
+     "QA-287"
+    ]
+   ],
+   [
+    "What is creditworthiness?",
+    [
+     "QA-293"
+    ]
+   ],
+   [
+    "why does a bank want to know what I earn before it lends",
+    [
+     "QA-293"
+    ]
+   ],
+   [
+    "They wrote that they'll assess my solvency. Meaning what?",
+    [
+     "QA-293"
+    ]
+   ],
+   [
+    "Where can I see my cashback?",
+    [
+     "QA-294"
+    ]
+   ],
+   [
+    "I bought train tickets with the 2 percent back thing on and I don't see anything yet",
+    [
+     "QA-294"
+    ]
+   ],
+   [
+    "Do I get something back when I shop with my card?",
+    [
+     "QA-294"
+    ]
+   ],
+   [
+    "A man called, he says he can return the money I lost to the fake trading site if I pay the taxes first",
+    [
+     "QA-188"
+    ]
+   ],
+   [
+    "I lost my savings in a crypto fraud and now an office in London offers to bring it back for a commission",
+    [
+     "QA-188"
+    ]
+   ],
+   [
+    "They located the funds that were stolen from me. They just need 250 euros for the paperwork. Can I trust it?",
+    [
+     "QA-188"
+    ]
+   ],
+   [
+    "Someone bought sneakers with my card and it wasn't me",
+    [
+     "QA-8"
+    ]
+   ],
+   [
+    "I can't pay the rent and the electricity this month",
+    [
+     "QA-13"
+    ]
+   ]
+  ],
+  "unrelated": [
+   "How long does it take to boil an egg?",
+   "What's the capital of Australia?",
+   "My dog won't eat, what now?",
+   "Write me a poem about autumn",
+   "Who won the election?",
+   "How do I fix a leaking tap?",
+   "Best books for a ten year old?",
+   "Is it going to rain tomorrow?",
+   "How tall is the Eiffel tower?",
+   "Translate hello into Greek",
+   "What should I wear to a wedding?",
+   "How do I get red wine out of a carpet?"
+  ]
+ },
+ "set22": {
+  "tuned": false,
+  "note": "Credit and insurance: two more questions for every Stage 4 answer. Written after the examples and before the first score, and never used for a change.",
+  "questions": [
+   [
+    "What do I owe on the credit card right now?",
+    [
+     "QA-81"
+    ]
+   ],
+   [
+    "I used the card a lot this month, what's the damage going to be in April",
+    [
+     "QA-81"
+    ]
+   ],
+   [
+    "Is it bad to pay just the smallest amount every month?",
+    [
+     "QA-82"
+    ]
+   ],
+   [
+    "if I settle a little bit of the card each time, when am I finally done",
+    [
+     "QA-82"
+    ]
+   ],
+   [
+    "What is APR?",
+    [
+     "QA-83"
+    ]
+   ],
+   [
+    "They write 6.6% on the loan page, what does that figure really tell me",
+    [
+     "QA-83"
+    ]
+   ],
+   [
+    "I got a bonus, should I throw it at my loan?",
+    [
+     "QA-84"
+    ]
+   ],
+   [
+    "Would I get a penalty for finishing my loan sooner than planned?",
+    [
+     "QA-84"
+    ]
+   ],
+   [
+    "Could I manage one more loan next to the one I have?",
+    [
+     "QA-85"
+    ]
+   ],
+   [
+    "How big a loan payment is still comfortable for me?",
+    [
+     "QA-85"
+    ]
+   ],
+   [
+    "Can I split the price of my new fridge over a few months?",
+    [
+     "QA-86"
+    ]
+   ],
+   [
+    "I'd rather not pay the whole laptop at once, what are my options on the card",
+    [
+     "QA-86"
+    ]
+   ],
+   [
+    "What size of mortgage would you give me?",
+    [
+     "QA-87"
+    ]
+   ],
+   [
+    "we dream about our own place, what's the maximum the bank would put in",
+    [
+     "QA-87"
+    ]
+   ],
+   [
+    "Would my insurance pay if I drop my phone in the sink?",
+    [
+     "QA-88"
+    ]
+   ],
+   [
+    "What am I actually getting for the 6.90 a month for my phone?",
+    [
+     "QA-88"
+    ]
+   ],
+   [
+    "My phone screen broke, how do I get the insurance to pay?",
+    [
+     "QA-89"
+    ]
+   ],
+   [
+    "where do I report a theft to the insurance",
+    [
+     "QA-89"
+    ]
+   ],
+   [
+    "Is it compulsory to insure my flat?",
+    [
+     "QA-90"
+    ]
+   ],
+   [
+    "I only rent a room, should I bother insuring my stuff",
+    [
+     "QA-90"
+    ]
+   ],
+   [
+    "You rejected me for credit, what was the reason?",
+    [
+     "QA-274"
+    ]
+   ],
+   [
+    "The computer said no to my loan. Can a human look at it?",
+    [
+     "QA-274"
+    ]
+   ],
+   [
+    "What can I do so that banks say yes to me?",
+    [
+     "QA-275"
+    ]
+   ],
+   [
+    "My loan got turned down before, how do I do better next time",
+    [
+     "QA-275"
+    ]
+   ],
+   [
+    "I think I'll skip a loan instalment, what happens then?",
+    [
+     "QA-276"
+    ]
+   ],
+   [
+    "money is short in April and the loan is due, can we move it",
+    [
+     "QA-276"
+    ]
+   ],
+   [
+    "Can my account go into the red?",
+    [
+     "QA-277"
+    ]
+   ],
+   [
+    "what does it cost to be a hundred euros under zero for a week or so",
+    [
+     "QA-277"
+    ]
+   ],
+   [
+    "I changed my mind about the loan I took last week",
+    [
+     "QA-278"
+    ]
+   ],
+   [
+    "How many days do I have to give a loan back?",
+    [
+     "QA-278"
+    ]
+   ],
+   [
+    "Is one big loan better than several small ones?",
+    [
+     "QA-279"
+    ]
+   ],
+   [
+    "I pay four different lenders every month and I'm losing track, could I put it all in one place",
+    [
+     "QA-279"
+    ]
+   ],
+   [
+    "Which mortgage rate is safer, fixed or variable?",
+    [
+     "QA-280"
+    ]
+   ],
+   [
+    "My brother pays less since rates fell but mine never moves, how does that work for home loans",
+    [
+     "QA-280"
+    ]
+   ],
+   [
+    "How big should my down payment be?",
+    [
+     "QA-281"
+    ]
+   ],
+   [
+    "Can you buy a flat with nothing saved?",
+    [
+     "QA-281"
+    ]
+   ],
+   [
+    "Does buy now pay later cost anything?",
+    [
+     "QA-282"
+    ]
+   ],
+   [
+    "What's the danger in paying everything in three goes?",
+    [
+     "QA-282"
+    ]
+   ],
+   [
+    "Why do I have to pay the first 50 euros of a repair?",
+    [
+     "QA-283"
+    ]
+   ],
+   [
+    "my claim was paid but they took a piece off, what is that piece called",
+    [
+     "QA-283"
+    ]
+   ],
+   [
+    "I want to stop my phone insurance",
+    [
+     "QA-284"
+    ]
+   ],
+   [
+    "can I still get rid of an insurance I bought ten days ago",
+    [
+     "QA-284"
+    ]
+   ],
+   [
+    "Should I insure my trip to Portugal?",
+    [
+     "QA-285"
+    ]
+   ],
+   [
+    "who pays the hospital if I break a leg on holiday",
+    [
+     "QA-285"
+    ]
+   ],
+   [
+    "The insurance doesn't want to pay, why?",
+    [
+     "QA-286"
+    ]
+   ],
+   [
+    "I don't agree with your decision about my broken phone",
+    [
+     "QA-286"
+    ]
+   ],
+   [
+    "Is life insurance worth it for me?",
+    [
+     "QA-287"
+    ]
+   ],
+   [
+    "My wife doesn't work, how would she pay the rent without me",
+    [
+     "QA-287"
+    ]
+   ],
+   [
+    "What do you check before giving someone a loan?",
+    [
+     "QA-293"
+    ]
+   ],
+   [
+    "The letter says my creditworthiness is insufficient, what is that",
+    [
+     "QA-293"
+    ]
+   ],
+   [
+    "When do I get my money back from the train ticket offer?",
+    [
+     "QA-294"
+    ]
+   ],
+   [
+    "The 5% from the cinema never showed up",
+    [
+     "QA-294"
+    ]
+   ]
+  ],
+  "unrelated": [
+   "How do I insulate my attic?",
+   "Who won the race on Sunday?",
+   "Can you help me split a cake into eight pieces?",
+   "what's a good name for a parrot"
   ]
  }
 }

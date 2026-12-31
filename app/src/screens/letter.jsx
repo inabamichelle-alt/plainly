@@ -23,7 +23,7 @@ function Words({ l, c, fr }) {
   const [o, set] = useState(false), t = l.text.find((x) => x[0] === c), q = fr ? l.fr[c] : t.slice(1); if (!t) return null;
   return <div class="orig"><LinkBtn icon="FileText" aria-expanded={o} onClick={() => set(!o)}>{o ? 'Hide the original words' : 'See the original words'}</LinkBtn>{o && <blockquote lang={fr ? 'fr' : 'en'}><strong>{c}. {q[0]}</strong><p>{q[1]}</p></blockquote>}</div>;
 }
-const Fold = ({ title, children }) => { const [o, set] = useState(false); return <div class="fold"><button type="button" class="row" aria-expanded={o} onClick={() => set(!o)}><span class="txt"><strong>{title}</strong></span><Icon n={o ? 'ChevronUp' : 'ChevronDown'} s={20} w={2.6} /></button>{o && <div class="in">{children}</div>}</div>; };
+export const Fold = ({ title, children }) => { const [o, set] = useState(false); return <div class="fold"><button type="button" class="row" aria-expanded={o} onClick={() => set(!o)}><span class="txt"><strong>{title}</strong></span><Icon n={o ? 'ChevronUp' : 'ChevronDown'} s={20} w={2.6} /></button>{o && <div class="in">{children}</div>}</div>; };
 
 export function Letter({ id, v }) {
   const s = S(), l = letterOf(id), f = useF({ q: null }), fr = v === 'fr', lost = v === 'gap' ? l.gap : [], has = (c) => !lost.includes(c), kept = (s.letters || []).find((x) => x.id === id), txt = (x) => (typeof x === 'function' ? x(s) : x);

@@ -8,7 +8,7 @@ import { shortDate, longDay, parseAmount, uid, TODAY, addDays, addMonths, plural
 import { makePdf, saveFile } from '../pdf.js';
 import { put as pay } from '../saving.js';
 import { V, byId, held, worth, sums, investMonths, mixOf, shareOf, profile, costNow, yearCost, yearly, pct, buys, PRODUCTS, PROFILES, kindName } from '../investing.js';
-import { catchUp, open, STATE, planItem, planOn, setPlan, stopPlan, planDay, nextPlanDay, splitPlan, place, own, market, LIMIT_DAYS } from '../orders.js';
+import { orderOf, catchUp, open, STATE, planItem, planOn, setPlan, stopPlan, planDay, nextPlanDay, splitPlan, place, own, market, LIMIT_DAYS } from '../orders.js';
 
 // ---------- The mix ----------
 export const Mix = ({ l = mixOf(), names }) => <><div class="mix" role="img" aria-label={l.map((x) => `${x.pc}% ${x.name.toLowerCase()}`).join(', ')}>{l.map((x) => <i key={x.k} class={x.k} style={{ width: x.pc + '%' }} />)}</div>{names && <div class="key">{l.map((x) => <span key={x.k} class={x.k}><i />{x.name} {x.pc}%</span>)}</div>}</>;
