@@ -3,7 +3,7 @@
 This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
 
 **Tagline:** Banking for all  
-**Status:** official, version 1.27, 31 December 2026  
+**Status:** official, version 1.28, 31 December 2026  
 **Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
 
 ## How to read it
@@ -92,6 +92,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | 2026-12-31 | Version 1.25: a very small language model inside the app now helps the assistant choose among the prepared answers, and the measured results are new (page 8). Two more free sources are credited (pages 4 and 10). INVR-E3 says how income that varies is worked out (page 6). Cashback is in Cards, and the overdraft is on the main account's page (page 7 and QA-294 on page 9). The number of answers is the same |
 | 2026-12-31 | Version 1.26: the investor test is easier to find, from Grow, My account, Investments and the suggested questions. "Which type of investment is best for me?" now leads to the test, or to the mix that fits the profile. Changes to My account (page 4), INVP (page 6), ASK-2, ASK-8 and the suggested questions (page 8) |
 | 2026-12-31 | Version 1.27, details added after building Stage 4, the last one. New section with the loan, card, insurance and cashback details, and the prices (page 3). The credit card bill now counts in "See it before you decide", so its examples have new figures (pages 3 and 5). The example loan is worked out to the cent, and there is more detail on card limits, paying in parts and car insurance (page 7). Changes to HOME, My account and HELP-5 (page 4), and to the suggested questions, ASK-E11, ASK-E13 and the measured results (page 8) |
+| 2026-12-31 | Version 1.28: the assistant's results on the public question collections were measured again with all four stages in, and one more result is listed (page 8) |
 
 ## The pages
 
@@ -2014,19 +2015,20 @@ This runs in the visitor's browser and costs nothing.
 
 Each answer needs at least five other phrasings, including short ones ("iban?"), long ones, and ones with a typing error. The database on page 9 already has five or more for every answer. More are added when testing shows a gap. The example questions come from this database, from questions written for Plainly and from two free public collections (page 10).
 
-**Measured on 31 December 2026.** The goal is 9 out of 10 (page 10). Questions about investing, credit and insurance asked in a roundabout way are still below it. The public collections were measured before Stage 4 was added, and everything else after.
+**Measured on 31 December 2026.** The goal is 9 out of 10 (page 10). Questions about investing, credit and insurance asked in a roundabout way are still below it. So are both public collections, by a smaller margin. Everything was measured after Stage 4 was added.
 
 | Test questions | Right answer at once | At once or among the choices |
 | --- | --- | --- |
 | 98 everyday questions, written after the matching was first finished | 96% | 98% |
-| 2,240 customer service questions from a public collection, kept apart from the learning | 89% | 95% |
+| 2,240 customer service questions from a public collection, kept apart from the learning | 88% | 94% |
+| 1,170 short everyday requests from a second public collection, such as greetings and bill dates, also kept apart | 85% | 89% |
 | 50 questions on "Before you say yes" (SEE and LETT), written before the changes they measure | 94% | 96% |
 | 116 questions on investing (Stage 3), one for each answer, in roundabout wording on purpose | 74% | 85% |
 | 52 questions on credit and insurance (Stage 4), written before their first score | 77% | 85% |
 
 After a miss in the first set, one word was removed from a rule. After a miss in the investing set, more examples were added for one answer. Apart from that, these questions were not used to improve the matching. All except the public ones were written for Plainly, so questions from real people are still the better test.
 
-The honest message appeared for all 56 unrelated questions written with these sets, and for 94% of 3,545 from a public collection. A question that uses an investing word in another sense, such as "How do I fund a school play?", can still be misunderstood.
+The honest message appeared for all 56 unrelated questions written with these sets, and for 94% of 3,545 from the second public collection. A question that uses an investing word in another sense, such as "How do I fund a school play?", can still be misunderstood.
 
 ## Use cases
 
