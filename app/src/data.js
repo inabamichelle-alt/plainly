@@ -122,11 +122,18 @@ export function makeHistory() {
 
 const card = (id, name, last4, exp, o = {}) => ({ id, name, last4, exp, frozen: false, status: 'active', pin: '5038', cvc: '417', num: `4000 1234 5678 ${last4}`, sw: { online: true, contactless: true, cash: true, strip: false }, regions: { Europe: true, 'North America': false, 'South America': false, Asia: false, Africa: false, Oceania: false }, gambling: false, ...o });
 
-// The savings account: €200.00 on the 28th and interest on the last day of the month, worked out backwards from today's balance
+// The savings account, opened on 10 September 2025: €200.00 on the 28th, a larger amount in June, some money out for the summer, and interest
+// on the last day of the month. 2026 adds up to the €187.40 of the yearly document, and the last day to today's €12,400.00
 const savingsLog = () => {
-  const L = [], add = (ts, name, amt) => L.push({ id: 'sv' + L.length, ts, name, amt }); let bal = 1240000;
-  for (const ym of ['2027-02', '2027-01', '2026-12', '2026-11', '2026-10', '2026-09']) { const n = lastDay(+ym.slice(0, 4), +ym.slice(5)), before = bal - 20000, i = Math.round((before / (1 + (0.02 * n) / 365)) * ((0.02 * n) / 365)); add(`${ym}-${n}T23:00`, 'Interest, before tax', i); add(`${ym}-28T06:00`, 'From main account', 20000); bal = before - i; }
-  return L;
+  const L = [], add = (ts, name, amt) => L.push({ id: 'sv' + L.length, ts, name, amt }), once = { '2025-09-10': ['From Banque Horizon', 583520], '2026-06-19': ['From main account', 360000], '2026-07-10': ['To main account', -90000] };
+  for (let bal = 0, k = 2025 * 12 + 8; k < 2026 * 12 + 8; k++) {
+    const ym = `${Math.floor(k / 12)}-${String((k % 12) + 1).padStart(2, '0')}`, n = lastDay(+ym.slice(0, 4), +ym.slice(5)); let sum = 0;
+    for (let d = 1; d <= n; d++) { const on = `${ym}-${String(d).padStart(2, '0')}`; if (once[on]) { add(`${on}T10:12`, ...once[on]); bal += once[on][1]; } if (d === 28) { add(`${on}T06:00`, 'From main account', 20000); bal += 20000; } sum += bal; }
+    const i = Math.round((sum * 0.02) / 365); add(`${ym}-${n}T23:00`, 'Interest, before tax', i); bal += i;
+  }
+  L.reverse(); let bal = 1240000; const late = [];
+  for (const ym of ['2027-02', '2027-01', '2026-12', '2026-11', '2026-10', '2026-09']) { const n = lastDay(+ym.slice(0, 4), +ym.slice(5)), before = bal - 20000, i = Math.round((before / (1 + (0.02 * n) / 365)) * ((0.02 * n) / 365)); late.push({ id: `sv-${ym}i`, ts: `${ym}-${n}T23:00`, name: 'Interest, before tax', amt: i }, { id: `sv-${ym}`, ts: `${ym}-28T06:00`, name: 'From main account', amt: 20000 }); bal = before - i; }
+  return [...late, ...L];
 };
 const base = () => ({
   people: [], scheduled: [], held: [], requests: [], links: [], group: null, mandates: [], cards: [], disputes: [], notifs: [], budgets: {}, customCats: {}, shopRules: {}, monthStart: 'first', limitChanges: [], limits: { transfer: 500000, card: 250000, cash: 50000, contactless: 5000, fresh: 100000 },

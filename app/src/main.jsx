@@ -14,6 +14,7 @@ import * as H from './screens/help.jsx';
 import * as X from './screens/fx.jsx';
 import * as I from './screens/abroad.jsx';
 import * as T from './screens/travel.jsx';
+import { SaveGrowth, SaveHistory } from './screens/growth.jsx';
 import * as G from './screens/grow.jsx';
 import * as J from './screens/together.jsx';
 import * as Y from './screens/young.jsx';
@@ -38,7 +39,7 @@ export const ROUTES = {
   currencies: X.Currencies, 'currency-open': X.CurrencyOpen, currency: X.Currency, 'currency-details': X.CurrencyDetails, convert: X.Convert, 'auto-convert': X.AutoConvert, 'rate-alerts': X.RateAlerts, rate: X.RatePage,
   abroad: I.Abroad, 'abroad-blocked': I.AbroadBlocked, transfers: I.Transfers, transfer: I.Transfer, 'abroad-plan': I.AbroadPlan, 'abroad-ask': I.AbroadAsk,
   travel: T.Travel, 'trip-new': T.TripNew, trip: T.Trip, 'trip-cost': T.TripCost, 'region-trip': T.RegionTrip, 'cash-abroad': T.CashAbroad, 'mobile-data': T.MobileData, sim: T.Sim, 'lost-abroad': T.LostAbroad,
-  grow: G.Grow, 'pot-new': G.PotNew, pot: G.Pot, 'pot-move': G.PotMove, 'pot-lock': G.PotLock, 'pot-bill': G.PotBill, savings: G.Savings, 'save-move': G.SaveMove, 'save-compare': G.SaveCompare, 'fixed-new': G.FixedNew, fixed: G.Fixed, protection: G.Protection,
+  grow: G.Grow, 'pot-new': G.PotNew, pot: G.Pot, 'pot-move': G.PotMove, 'pot-lock': G.PotLock, 'pot-bill': G.PotBill, savings: G.Savings, 'save-growth': SaveGrowth, 'save-history': SaveHistory, 'save-move': G.SaveMove, 'save-compare': G.SaveCompare, 'fixed-new': G.FixedNew, fixed: G.Fixed, protection: G.Protection,
   shared: J.Shared, 'shared-who': J.SharedWho, 'shared-split': J.SharedSplit, 'shared-card': J.SharedCard, 'shared-alerts': J.SharedAlerts, 'shared-both': J.SharedBoth, approval: J.Approval, 'shared-leave': J.SharedLeave, 'shared-death': J.SharedDeath, 'shared-private': J.SharedPrivate, 'shared-open': J.SharedOpen,
   young: Y.Young, 'young-new': Y.YoungNew, 'young-rules': Y.YoungRules, 'young-pocket': Y.YoungPocket, 'young-task': Y.YoungTask, 'young-declined': Y.YoungDeclined,
   banks: L.Banks, 'bank-add': L.BankAdd, 'bank-hand': L.BankHand, bank: L.Bank,

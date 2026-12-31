@@ -8,6 +8,7 @@ import { quote, quoteFor, rateText, nm } from './world.js';
 import { SENDS, EURO } from './world.js';
 import { countryName } from './address.jsx';
 import { planText, early, monthly } from './saving.js';
+import { earnedIn, building, payDay } from './growth.js';
 import { GLOSSARY } from './screens/help.jsx';
 import { rank } from './match.js';
 
@@ -167,6 +168,11 @@ const wealth = (q) => {
     if (from !== to && ((from && to) || (a && (from === 'shared' || to === 'shared') && !x === !from && !y === !to))) { const F = from || (to === 'main' ? 'save' : 'main'), T = to || 'main', nm = (i) => ({ main: 'your main account', shared: 'the shared account', save: 'your savings account' })[i] || s.pots.find((z) => z.id === i).name; return { text: `I prepared ${a ? eurH(a, 1) : 'it'} from ${nm(F)} to ${nm(T)}. I never move money myself, so you check and confirm it.`, button: { label: 'Move money', go: ['move', { from: F, to: T, amt: num }] } }; }
   }
   const saveIt = move && move[1] === 'save' && a && !/\b(for|every|each|month|how)\b/.test(p); if (move && /\b(savings?|pots?)\b/.test(p) || (move && pot) || saveIt) { const out = /^(take|withdraw)/.test(move[1]) || /\b(from|out of)\b (my |the )?(savings?|pot|safety|lisbon|laptop)/.test(p), way = out ? 'out' : 'in', what = a ? eurH(a, 1) : 'it'; if (pot) return { text: `I prepared ${what} ${out ? 'from' : 'for'} ${pot.name}. I never move money myself, so you check and confirm it.`, button: { label: out ? 'Take out money' : 'Add money', go: pot.lock && out ? ['pot', { id: pot.id }] : ['pot-move', { id: pot.id, dir: way, a: num }] } }; if (/\bsavings?\b/.test(p) && !/fixed/.test(p) || saveIt) return { text: `I prepared ${what} ${out ? 'from' : 'for'} your savings account. I never move money myself, so you check and confirm it.`, button: { label: out ? 'Take out savings' : 'Add to savings', go: ['save-move', { dir: way, a: num }] } }; }
+  // What savings earned until now, and their history (SAVE-8, SAVE-9)
+  if (/\b(savings?|interest)\b/.test(p) && !/\b(fixed|invest\w*|loan|debt|credit|tax\w*|pots?|how (do|can|should|could) i|calculated|mean|will|would|goal)\b/.test(p) && s.save.log.length) {
+    if (/\b(earned|earnt|gained|made|grown|grew|grow|growing|growth|increased|evolution)\b/.test(p)) { const g = earnedIn(12), b = building(); return { code: 'QA-52', text: `${g ? `Your savings earned ${eurH(g)} in the last 12 months, before tax.` : 'Your savings have not been paid interest yet.'}${b ? ` About ${eurH(b)} more is paid on ${shortDate(payDay())}.` : ''}`, button: { label: 'See how they grow', go: ['save-growth', {}] } }; }
+    if (/\b(history|movements?|statement)\b/.test(p) && /savings?/.test(p)) return { code: 'QA-52', text: 'Here is everything that went in and out of your savings, with the interest.', button: { label: 'See the history', go: ['save-history', {}] } };
+  }
   if (/\b(how much|what)\b.*\b(have|is|do i|in|put)\b.*\b(savings?|pots?|aside)\b/.test(p) && !/\b(earn|return|grow|give|get|pay|interest|rate|mean|should|difference|advantages?|benefits?|fixed|pots? (work|earn)|what is a)\b/.test(p) || (pot && /\b(how (much|full) (is|do i have)|balance|what is in|whats in|what's in|status)\b/.test(p))) {
     if (pot) return { text: `${pot.name} has ${eurH(pot.bal)}${pot.goal ? ` of ${eurH(pot.goal)}` : ''}.`, button: { label: 'See the pot', go: ['pot', { id: pot.id }] } };
     const l = [...s.pots.map((x) => [x.name, eurH(x.bal)]), s.save.bal > 0 && ['Savings account', eurH(s.save.bal)], ...s.fixed.map((x) => ['Fixed savings', eurH(x.amt)])].filter(Boolean); return { text: l.length ? `You've put aside ${eurH(s.pots.reduce((x, y) => x + y.bal - (y.theirs || 0), 0) + s.save.bal + s.fixed.reduce((x, y) => x + y.amt, 0))}.` : 'You have no pots or savings yet.', card: l, button: { label: 'Go to Grow', go: ['grow', {}] } };
