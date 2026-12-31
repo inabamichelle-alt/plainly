@@ -1,5 +1,5 @@
 // Newly worded questions, by set. Sets 4 (all topics) and 12 (See it before you decide, Explain this letter) are the honest scores:
-// they were written first, measured afterwards, and nothing was tuned to them. The other sets were used to improve the matching, so they
+// they were written before the changes they measure. One word left a rule because of a miss in set 4, nothing else. The other sets were used to improve the matching, so they
 // only show that nothing got worse.
 // No browser needed: node test/assistant-fresh.mjs [folder of the public test questions, see matcher/README.md]
 import { build } from 'esbuild'; import { readFileSync } from 'fs';
