@@ -81,7 +81,7 @@ Anything else gets the honest message on page 8.
 | 208 | Why is my payment being held for checks? | Something looked like a common scam, such as a new person or an unusual amount. The pause gives you time to check. Nothing has left your account. | payment paused; why do I have to wait; security check on transfer; 30 minute wait; transfer blocked | What to check | 1 |  |  |
 | 295 | How do I split costs with a group? | Create a group in Request. Add each expense, and I show the fewest payments needed to settle. | group expenses; holiday costs with friends; share expenses; who owes what; settle up | Create a group | 1 |  |  |
 | 296 | How do I set up a bill? | In Payments, choose Set up a bill. The company can take the money each time, or you send the same amount regularly. You can also pay a single bill. | add a bill; set up a direct debit; let a company take money; pay a company automatically; where do I set up my bills | Set up a bill | 1 |  |  |
-| 298 | How do I move money between my accounts? | In Payments, choose Move between your accounts. Pick the account the money comes from, the one it goes to, and the amount. It moves at once, with no fee. | transfer between my own accounts; move money to savings; take money out of savings; internal transfer; checking to savings | Move money | 1 |  |  |
+| 298 | How do I move money between my accounts? | In Payments, choose Move money. Pick the account the money comes from, the one it goes to, and the amount. It moves at once, with no fee. | transfer between my own accounts; move money to savings; take money out of savings; internal transfer; checking to savings | Move money | 1 |  |  |
 
 ### Cards
 
@@ -113,7 +113,7 @@ Anything else gets the honest message on page 8.
 | QA | Question | Answer | Also asked as | Button | Stage | Nina's figures | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 34 | How much money do I have? | You have €3,284.16 in your main account, and €1,146.50 in the account you share with Tomas. | balance; my total; what's my balance; how much is in my account; money in all my accounts | See accounts | 1 | Yes |  |
-| 35 | How much can I spend before payday? | After four bills of €71.79 in total, you have €3,212.37 until payday, on Thursday 25 March. | what's left; safe to spend; money left this month; after my bills | See the bills | 1 | Yes |  |
+| 35 | How much can I spend before payday? | After four bills of €71.79 in total, you have €3,212.37 until payday, on Thursday 25 March. | what's left; safe to spend; money left this month; after my bills; how much is left after my bills | See the bills | 1 | Yes |  |
 | 36 | When do I get paid? | Your next salary should arrive on Thursday 25 March, earlier than usual, because the 27th is a Saturday and Friday is a bank holiday. | salary; payday; when does my salary arrive; next pay; wage date |  | 1 | Yes |  |
 | 37 | How much have I spent this month? | €677.00 from 1 to 18 March. This doesn't include home costs, savings or your loan. | spending in march; total spending; monthly expenses; what did I spend; my expenses | See spending | 1 | Yes |  |
 | 38 | What did I spend most on? | Groceries, with €214.35. Then Shopping, €189.95, and Eating out, €126.80. | biggest category; where does my money go; top spending; what costs me most; largest expense | See spending | 1 | Yes |  |
@@ -174,7 +174,7 @@ Anything else gets the honest message on page 8.
 | QA | Question | Answer | Also asked as | Button | Stage | Nina's figures | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 301 | Can you explain a letter or a contract? | Yes. In Explain this letter, you see what it costs, what to watch out for and which dates matter, in plain words. Each point shows the original words. | I don't understand this contract; what does this letter mean; explain the small print; summarise my contract; help me read a bill | Explain this letter | 2 |  |  |
-| 302 | Can I trust the explanation of my letter? | Each point shows the words it comes from, so you can check it. The letter itself is what counts, and this isn't legal advice. Before a big decision, ask a consumer or tenant organisation. | is the summary of my contract right; is this legal advice; what if the explanation is wrong; who can check my contract | Explain this letter | 2 |  |  |
+| 302 | Can I trust the explanation of my letter? | Each point shows the words it comes from, so you can check it. The letter itself is what counts, and this isn't legal advice. Before a big decision, ask a consumer or tenant organisation. | is the summary of my contract right; is this legal advice; what if the explanation is wrong; who can check my contract; can you make a mistake about my contract | Explain this letter | 2 |  |  |
 
 ### Using the app
 
