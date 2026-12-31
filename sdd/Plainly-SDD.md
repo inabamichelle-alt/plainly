@@ -1382,7 +1382,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 
 **Rules**
 
-- Every explanation says that the letter itself is what counts, that this isn't legal advice, and that consumer and tenant organisations can help, many for free.
+- Every explanation says that the letter itself is what counts, that this isn't legal advice, and that consumer and tenant organisations can help, many for free. For a scam, it says to ask someone they trust before paying anything.
 - It never says whether to sign. It shows the costs, the dates and the risks.
 - Only the customer can see their letters.
 
