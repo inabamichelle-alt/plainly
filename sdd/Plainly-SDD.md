@@ -3,7 +3,7 @@
 This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
 
 **Tagline:** Banking for all  
-**Status:** official, version 1.24, 31 December 2026  
+**Status:** official, version 1.25, 31 December 2026  
 **Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
 
 ## How to read it
@@ -89,6 +89,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | 2026-12-31 | Version 1.22: the savings account shows how the money grows and its full history. New SAVE-8, SAVE-9 and SAVE-E8 (page 5), the history behind them (page 3), and the shortcuts of the savings page (page 2). No earlier figure changed |
 | 2026-12-31 | Version 1.23, details added after building Stage 3: investments are inside Grow, with a growth page and a history. New INVM-8 and INVM-9 (page 6), prices and results of every product (page 3), and more detail on the test, the suggestion, orders and costs (page 6). My account is now on Home only, and the other main tabs have Back, which leads to Home (pages 2 and 4). Changes to HELP-5 (page 4), SEE-3 (page 5), the assistant and its measured results (page 8). No earlier figure changed |
 | 2026-12-31 | Version 1.24: the place of Stage 4 is decided. The credit card is in Cards. Loans, mortgage and insurance share a page called "Loans and insurance", opened from Home and My account, and no longer in Grow (pages 2, 4, 7 and 8) |
+| 2026-12-31 | Version 1.25: a very small language model inside the app now helps the assistant choose among the prepared answers, and the measured results are new (page 8). Two more free sources are credited (pages 4 and 10). INVR-E3 says how income that varies is worked out (page 6). Cashback is in Cards, and the overdraft is on the main account's page (page 7 and QA-294 on page 9). The number of answers is the same |
 
 ## The pages
 
@@ -1089,7 +1090,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | Settings | Display | Simple view, text size, contrast, less movement |
 | Settings | Privacy and data | Stored data, download, consent |
 | Help | Help and complaints | Everything in HELP |
-| Help | Licenses | Credits for the free materials: postcodes, address and phone formats, typeface, icons, and the example questions that taught the assistant |
+| Help | Licenses | Credits for the free materials: postcodes, address and phone formats, typeface, icons, and the example questions and word meanings that taught the assistant |
 | Prototype | Prototype options | "Try a situation", Create an account, Reset the prototype |
 | Last | Close my account, Sign out | Separate from the rest, at the very end. Sign out is also at the top |
 
@@ -1600,7 +1601,7 @@ If she invests, her current mix is 67% shares and 33% bonds, which is riskier th
 | --- | --- | --- |
 | INVR-E1 | Nothing is left over each month | No monthly amount is suggested. It points to the budget instead |
 | INVR-E2 | The one-off amount would be under €100.00 | It suggests starting monthly, or saving |
-| INVR-E3 | Income varies a lot | It uses the lowest three months of the last six |
+| INVR-E3 | Income varies a lot | It uses the average of the lowest three of the last six full months. "How we worked this out" shows it as "Income we used". If the customer typed their income, that number is used instead |
 | INVR-E4 | There is under 3 months of history | It asks for income and costs instead of guessing |
 | INVR-E5 | A large purchase is planned | The amount is left out if the customer mentions it in the check of facts |
 | INVR-E6 | The profile is older than 12 months | It must be confirmed or updated first |
@@ -1702,7 +1703,7 @@ Plainly also charges 0.25% a year for investing in funds. It is added to the fun
 
 This stage lets people borrow and protect themselves with the full cost visible. All rates, insurers and prices are invented.
 
-**Where it is:** the credit card is in Cards, next to the other cards. Loans, mortgage and insurance share one page, "Loans and insurance", opened from Home and My account.
+**Where it is:** the credit card is in Cards, next to the other cards, and so are paying in parts and cashback. The overdraft is on the main account's page. Loans, mortgage and insurance share one page, "Loans and insurance", opened from Home and My account.
 
 ## Rules for this whole stage
 
@@ -1937,7 +1938,7 @@ The assistant, called **Ask Plainly**, replaces the human account manager. This 
 
 ## Honest about what it is
 
-It is not a real AI. Every answer is written in advance, and personal figures are filled in from the demo data. This is stated in three places:
+It is not a real AI. Every answer is written in advance, and personal figures are filled in from the demo data. A very small language model inside the app only helps to choose which answer fits. It writes nothing. The app says that answers are prepared in three places:
 
 - Under the title, always visible: "Prototype with prepared answers".
 - In the first message: "Hi Nina, I can help you use Plainly, understand your money and learn about investing. In this prototype my answers are prepared in advance."
@@ -1962,24 +1963,24 @@ This runs in the visitor's browser and costs nothing.
 
 1. **Tidy the text.** Ignore capitals, accents, punctuation and small words. Correct common typing errors.
 2. **Check for urgent words first:** stolen, lost, scam, someone called, didn't make this payment, can't pay, and similar. These always win.
-3. **Weigh every word.** Each word, and each pair of words, speaks for or against each answer. These weights were learned beforehand from more than 25,000 example questions, and the app holds only the resulting table. Written rules for common patterns, such as "what if I lose my card", add to these weights. Words that mean the same count as equal: "block", "freeze", "lock", "stop" a card.
+3. **Compare the question with every answer, in two ways.** A table says how much each word, and each pair of words, speaks for or against each answer. Words that mean the same count as equal: "block", "freeze", "lock", "stop" a card. A very small language model made for Plainly, about 1 MB with 12,000 words, compares the meaning, so wording that is in no example can still be understood. Both learned beforehand from more than 30,000 example questions, and they choose together. Written rules for common patterns, such as "what if I lose my card", help only when the result isn't clear.
 4. **Pick out details** such as a shop, category, month, person or amount: "How much did I spend on groceries in February?"
 5. **Decide:** a clear match is answered. If two or three are close, it asks "Did you mean one of these?". If nothing fits, it shows the honest message.
 
 Each answer needs at least five other phrasings, including short ones ("iban?"), long ones, and ones with a typing error. The database on page 9 already has five or more for every answer. More are added when testing shows a gap. The example questions come from this database, from questions written for Plainly and from two free public collections (page 10).
 
-**Measured on 31 December 2026.** The goal is 9 out of 10 (page 10). Investing is still below it, so that part is being improved. The public collections were measured before Stage 3 was added, and everything else after.
+**Measured on 31 December 2026.** The goal is 9 out of 10 (page 10). Investing questions asked in a roundabout way are still below it.
 
 | Test questions | Right answer at once | At once or among the choices |
 | --- | --- | --- |
-| 98 everyday questions, written after the matching was first finished | 92% | 96% |
-| 2,240 customer service questions from a public collection, kept apart from the learning | 87% | 92% |
-| 50 questions on "Before you say yes" (SEE and LETT), written before the changes they measure | 90% | 90% |
-| 52 questions on investing (Stage 3), asked once before any change was made for them | 71% | 81% |
+| 98 everyday questions, written after the matching was first finished | 97% | 99% |
+| 2,240 customer service questions from a public collection, kept apart from the learning | 89% | 95% |
+| 50 questions on "Before you say yes" (SEE and LETT), written before the changes they measure | 94% | 98% |
+| 116 questions on investing (Stage 3), one for each answer, in roundabout wording on purpose | 74% | 84% |
 
-After a miss in the first set, one word was removed from a rule. Apart from that, these questions were not used to improve the matching.
+After a miss in the first set, one word was removed from a rule. Apart from that, these questions were not used to improve the matching. All except the public ones were written for Plainly, so questions from real people are still the better test.
 
-The honest message appeared for 36 of 40 newly written unrelated questions, and for 92% of 3,550 from a public collection.
+The honest message appeared for all 52 unrelated questions written with these sets, and for 94% of 3,545 from a public collection. A question that uses an investing word in another sense, such as "How do I fund a school play?", can still be misunderstood.
 
 ## Use cases
 
@@ -2242,7 +2243,7 @@ Anything else gets the honest message on page 8.
 | 253 | Does the app work without internet? | You can see your last information and ask me questions. You need internet to send money or change something. | offline; no connection; no wifi; bad signal; app is offline |  | 1 |  |  |
 | 254 | Can I change the language? | Not in this prototype. It's in English only. | french; spanish; language settings; speak another language; english only |  | 1 |  |  |
 | 255 | How do I search for a payment? | Use Search at the top of Home. Try a shop, an amount or a word from your note. You can filter by date. | find a transaction; look for an old payment; search; filter payments; find a purchase | Search | 1 |  |  |
-| 294 | Where is my cashback? | Open Cashback in Grow. It shows what's waiting, confirmed and paid. It can take up to 5 days to appear after a purchase. | cashback; rewards; money back offers; partner offers; my cashback is missing | See cashback | 4 |  |  |
+| 294 | Where is my cashback? | Open Cashback in Cards. It shows what's waiting, confirmed and paid. It can take up to 5 days to appear after a purchase. | cashback; rewards; money back offers; partner offers; my cashback is missing | See cashback | 4 |  |  |
 
 ### Banking words
 
@@ -2597,3 +2598,4 @@ Plainly is fictitious, so it isn't legally bound by these rules. They make the p
 - Towns for each postcode: [GeoNames](https://www.geonames.org/) postal codes, under the CC BY 4.0 licence, in a copy from April 2024. The credit is on the Licenses screen, in My account.
 - Phone number formats of 243 countries and territories: libphonenumber-js, free under the MIT licence and made from Google's public phone data. It is built into the app and credited on the same screen.
 - Example questions that taught the assistant which words people use: [BANKING77](https://github.com/PolyAI-LDN/task-specific-datasets) by PolyAI, under the CC BY 4.0 licence, and [CLINC150](https://github.com/clinc/oos-eval) by Clinc, under the CC BY 3.0 licence. The questions themselves are not in the app. Both are credited on the same screen.
+- Word meanings for the assistant's very small language model: [all-MiniLM-L6-v2](https://github.com/huggingface/sentence-transformers) by sentence-transformers, under the Apache 2.0 licence, and wink-embeddings-sg-100d, under the MIT licence and made from GloVe. The small model learned from them. They are not in the app, and both are credited on the same screen.

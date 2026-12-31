@@ -13,7 +13,7 @@ The assistant, called **Ask Plainly**, replaces the human account manager. This 
 
 ## Honest about what it is
 
-It is not a real AI. Every answer is written in advance, and personal figures are filled in from the demo data. This is stated in three places:
+It is not a real AI. Every answer is written in advance, and personal figures are filled in from the demo data. A very small language model inside the app only helps to choose which answer fits. It writes nothing. The app says that answers are prepared in three places:
 
 - Under the title, always visible: "Prototype with prepared answers".
 - In the first message: "Hi Nina, I can help you use Plainly, understand your money and learn about investing. In this prototype my answers are prepared in advance."
@@ -38,24 +38,24 @@ This runs in the visitor's browser and costs nothing.
 
 1. **Tidy the text.** Ignore capitals, accents, punctuation and small words. Correct common typing errors.
 2. **Check for urgent words first:** stolen, lost, scam, someone called, didn't make this payment, can't pay, and similar. These always win.
-3. **Weigh every word.** Each word, and each pair of words, speaks for or against each answer. These weights were learned beforehand from more than 25,000 example questions, and the app holds only the resulting table. Written rules for common patterns, such as "what if I lose my card", add to these weights. Words that mean the same count as equal: "block", "freeze", "lock", "stop" a card.
+3. **Compare the question with every answer, in two ways.** A table says how much each word, and each pair of words, speaks for or against each answer. Words that mean the same count as equal: "block", "freeze", "lock", "stop" a card. A very small language model made for Plainly, about 1 MB with 12,000 words, compares the meaning, so wording that is in no example can still be understood. Both learned beforehand from more than 30,000 example questions, and they choose together. Written rules for common patterns, such as "what if I lose my card", help only when the result isn't clear.
 4. **Pick out details** such as a shop, category, month, person or amount: "How much did I spend on groceries in February?"
 5. **Decide:** a clear match is answered. If two or three are close, it asks "Did you mean one of these?". If nothing fits, it shows the honest message.
 
 Each answer needs at least five other phrasings, including short ones ("iban?"), long ones, and ones with a typing error. The database on page 9 already has five or more for every answer. More are added when testing shows a gap. The example questions come from this database, from questions written for Plainly and from two free public collections (page 10).
 
-**Measured on 31 December 2026.** The goal is 9 out of 10 (page 10). Investing is still below it, so that part is being improved. The public collections were measured before Stage 3 was added, and everything else after.
+**Measured on 31 December 2026.** The goal is 9 out of 10 (page 10). Investing questions asked in a roundabout way are still below it.
 
 | Test questions | Right answer at once | At once or among the choices |
 | --- | --- | --- |
-| 98 everyday questions, written after the matching was first finished | 92% | 96% |
-| 2,240 customer service questions from a public collection, kept apart from the learning | 87% | 92% |
-| 50 questions on "Before you say yes" (SEE and LETT), written before the changes they measure | 90% | 90% |
-| 52 questions on investing (Stage 3), asked once before any change was made for them | 71% | 81% |
+| 98 everyday questions, written after the matching was first finished | 97% | 99% |
+| 2,240 customer service questions from a public collection, kept apart from the learning | 89% | 95% |
+| 50 questions on "Before you say yes" (SEE and LETT), written before the changes they measure | 94% | 98% |
+| 116 questions on investing (Stage 3), one for each answer, in roundabout wording on purpose | 74% | 84% |
 
-After a miss in the first set, one word was removed from a rule. Apart from that, these questions were not used to improve the matching.
+After a miss in the first set, one word was removed from a rule. Apart from that, these questions were not used to improve the matching. All except the public ones were written for Plainly, so questions from real people are still the better test.
 
-The honest message appeared for 36 of 40 newly written unrelated questions, and for 92% of 3,550 from a public collection.
+The honest message appeared for all 52 unrelated questions written with these sets, and for 94% of 3,545 from a public collection. A question that uses an investing word in another sense, such as "How do I fund a school play?", can still be misunderstood.
 
 ## Use cases
 

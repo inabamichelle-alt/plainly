@@ -145,7 +145,7 @@ If she invests, her current mix is 67% shares and 33% bonds, which is riskier th
 | --- | --- | --- |
 | INVR-E1 | Nothing is left over each month | No monthly amount is suggested. It points to the budget instead |
 | INVR-E2 | The one-off amount would be under €100.00 | It suggests starting monthly, or saving |
-| INVR-E3 | Income varies a lot | It uses the lowest three months of the last six |
+| INVR-E3 | Income varies a lot | It uses the average of the lowest three of the last six full months. "How we worked this out" shows it as "Income we used". If the customer typed their income, that number is used instead |
 | INVR-E4 | There is under 3 months of history | It asks for income and costs instead of guessing |
 | INVR-E5 | A large purchase is planned | The amount is left out if the customer mentions it in the check of facts |
 | INVR-E6 | The profile is older than 12 months | It must be confirmed or updated first |

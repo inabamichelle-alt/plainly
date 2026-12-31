@@ -378,7 +378,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | Settings | Display | Simple view, text size, contrast, less movement |
 | Settings | Privacy and data | Stored data, download, consent |
 | Help | Help and complaints | Everything in HELP |
-| Help | Licenses | Credits for the free materials: postcodes, address and phone formats, typeface, icons, and the example questions that taught the assistant |
+| Help | Licenses | Credits for the free materials: postcodes, address and phone formats, typeface, icons, and the example questions and word meanings that taught the assistant |
 | Prototype | Prototype options | "Try a situation", Create an account, Reset the prototype |
 | Last | Close my account, Sign out | Separate from the rest, at the very end. Sign out is also at the top |
 

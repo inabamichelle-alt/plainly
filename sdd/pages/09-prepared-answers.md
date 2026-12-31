@@ -191,7 +191,7 @@ Anything else gets the honest message on page 8.
 | 253 | Does the app work without internet? | You can see your last information and ask me questions. You need internet to send money or change something. | offline; no connection; no wifi; bad signal; app is offline |  | 1 |  |  |
 | 254 | Can I change the language? | Not in this prototype. It's in English only. | french; spanish; language settings; speak another language; english only |  | 1 |  |  |
 | 255 | How do I search for a payment? | Use Search at the top of Home. Try a shop, an amount or a word from your note. You can filter by date. | find a transaction; look for an old payment; search; filter payments; find a purchase | Search | 1 |  |  |
-| 294 | Where is my cashback? | Open Cashback in Grow. It shows what's waiting, confirmed and paid. It can take up to 5 days to appear after a purchase. | cashback; rewards; money back offers; partner offers; my cashback is missing | See cashback | 4 |  |  |
+| 294 | Where is my cashback? | Open Cashback in Cards. It shows what's waiting, confirmed and paid. It can take up to 5 days to appear after a purchase. | cashback; rewards; money back offers; partner offers; my cashback is missing | See cashback | 4 |  |  |
 
 ### Banking words
 
