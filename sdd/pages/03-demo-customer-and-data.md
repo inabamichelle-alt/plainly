@@ -198,4 +198,4 @@ Nina put in €3,000.00: €1,800.00 on 10 March 2026, then €100.00 a month fo
 
 ## A second customer for account opening
 
-Visitors who choose "Open an account" get their own empty customer. The form is pre-filled with invented details (Alex Martin, born 14 May 1996, Rue Exemple 8, 69002 Lyon, France) that can be edited. The new account starts at €0.00, with an example top-up of €50.00. It shows the empty states that Nina's account can't.
+Visitors who choose "Create an account" get their own empty customer. Creating another one replaces it, and a note says so first. The form is pre-filled with invented details (Alex Martin, born 14 May 1996, Rue Exemple 8, 69002 Lyon, France) that can be edited. The new account starts at €0.00, with an example top-up of €50.00. It shows the empty states that Nina's account can't.

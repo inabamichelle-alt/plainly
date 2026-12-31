@@ -10,7 +10,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
-| OPEN-1 | Know what is needed first | The first screen lists an identity document, a phone and 5 minutes, and says the account has no monthly fee |
+| OPEN-1 | Know what is needed first | The first screen, "Create an account", lists an identity document, a phone and 5 minutes, and says the account has no monthly fee. "I already have an account" goes to the sign-in page |
 | OPEN-2 | Move through the form easily | One subject per screen, with the step number. Address and phone number share a screen. Back keeps every answer |
 | OPEN-3 | Confirm their phone number | Under the phone number, they choose how to get a 6-digit code: SMS (already selected) or WhatsApp. The code arrives outside Plainly, and they type or paste it on the next screen. In the prototype, a notification or the "Open Messages" button (or "Open WhatsApp") leads to a simulated message, and a line says that real messages can't be sent. The code is asked again only if the number changes |
 | OPEN-4 | Prove who they are | They choose passport, identity card or residence permit, then see a simulated photo and selfie. The camera is never used |
@@ -63,8 +63,10 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | SIGN-1 | Sign in | They use their passcode, or fingerprint or face |
 | SIGN-2 | Recover a forgotten passcode | They confirm their identity document and a selfie, then choose a new one |
 | SIGN-3 | Use a new phone | They confirm their identity. The old phone is signed out and gets an alert |
-| SIGN-4 | Get help without signing in | "Lost card or phone" and "I think I'm being scammed" are on the sign-in screen |
+| SIGN-4 | Get help without signing in | "Lost card or phone", "I think I'm being scammed" and "Someone died" are on every sign-in page. If the phone already knows the customer, they can freeze all their cards there. If not, the page shows the phone line, because the app can't know whose cards to freeze |
 | SIGN-5 | See where they are signed in | My account, then Security, lists devices, with last use and a Sign out button for each |
+| SIGN-6 | Sign in on a phone that doesn't know them | "Sign in" on the welcome screen asks for the email or customer number, and the passcode. A code by SMS or WhatsApp follows only the first time on that phone, or after a lost phone. In the prototype, one tap fills in an example |
+| SIGN-7 | Use another account | After signing out, "Use another account" opens the same page. In the prototype, it switches between Nina and the account the visitor created |
 
 | Code | Situation | What the app does |
 | --- | --- | --- |
@@ -75,29 +77,30 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | SIGN-E5 | Just recovered on a new phone | Transfers to new people are limited to €500.00 for 24 hours, with the reason |
 | SIGN-E6 | Sign-in from an unusual place | An alert asks "Was this you?". "No" signs out all devices and opens protection |
 | SIGN-E7 | The phone is too old or has been modified | It explains what won't work, and that the account and card still do |
+| SIGN-E8 | The email, customer number or passcode is wrong | One message says the email or passcode isn't right, and never which of the two. It says how many tries are left. After five, the 15-minute wait in SIGN-E1 applies |
 
 ## Home (HOME)
 
 **What it is for:** answering "How am I doing?" in five seconds.
 
-**What it shows, in order:** the My account button (top left), search, messages and help, the total, four main actions (Send, Request, Add money, Card), "Your budgets", the accounts, what needs attention, "After your bills", latest transactions, spending this month.
+**What it shows, in order:** the My account button (top left), search, messages and help, the total, four shortcuts (Send, Request, Add money, Move money), the main account with what is left after bills, "Your budgets", "Your money" (tiles for the other accounts, savings and cards), "Set up a bill", "Add an account", what needs attention, latest transactions, spending this month.
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
 | HOME-1 | See what they have | The total and each account, matching page 3 exactly |
-| HOME-2 | Know what is really available | "After your bills: €3,212.37 until payday, Thursday 25 March". Tapping it shows the four bills. A second link opens "Set up a bill" |
-| HOME-3 | See what needs attention | Up to three cards, most urgent first, each with one action. Others are one tap away |
+| HOME-2 | Know what is really available | The main account's card shows "€3,212.37 left after bills. Until payday, 25 March". Tapping it shows the four bills and a "Set up a bill" button. If the money doesn't cover the bills, it shows how much is short |
+| HOME-3 | See what needs attention | Up to three messages, most urgent first, each with one action. Others are one tap away |
 | HOME-4 | Hide the balances | One tap hides every amount in the app. It stays that way |
-| HOME-5 | Rearrange Home | They can move sections up and down with buttons, or hide them. "Your budgets" can be hidden but not moved. "Back to standard" undoes it |
+| HOME-5 | Rearrange Home | They can move three sections up and down with buttons, or hide them: what needs attention, latest transactions and spending this month. "Your budgets" can be hidden but not moved. "Back to standard" undoes it |
 | HOME-6 | Search everything | One search covers transactions, people, features and help. "Freeze" finds the card action |
-| HOME-7 | Follow their budgets | The "Your budgets" card shows what is left of the planned total, how many categories are over, and a button to see or change them. With no budgets, it offers "Create a budget" |
+| HOME-7 | Follow their budgets | The "Your budgets" card shows what is left of the planned total, and how many categories are over. Tapping it lets them see or change the budgets. With no budgets, it offers "Create a budget" |
 
 | Code | Situation | What the app does |
 | --- | --- | --- |
 | HOME-E1 | A new customer has no money and no history | It shows how to add money, and sample cards are clearly marked as examples |
 | HOME-E2 | The balance is zero or below | It states the amount calmly and offers ways to add money |
 | HOME-E3 | A balance can't be loaded | It shows the last known amount with its time, and leaves it out of the total with a note |
-| HOME-E4 | There is no regular payday | "After your bills" covers the next 30 days instead |
+| HOME-E4 | There is no regular payday | The amount left after bills covers the next 30 days instead |
 | HOME-E5 | A payment is still on its way | It is already deducted from the available amount and marked "On its way" |
 | HOME-E6 | The amount is very large | It shrinks to fit on one line and never shows "…" |
 | HOME-E7 | Search finds nothing | It suggests close matches and offers to ask the assistant |
@@ -243,6 +246,8 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 
 **What it is for:** full control of every card, in seconds.
 
+**What each card shows:** four shortcuts (Freeze card, See the number, PIN, Limits), where it works, the phone's wallet, and the last three payments with today's use of the limit. A virtual card has no PIN shortcut.
+
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
 | CARD-1 | Freeze or unfreeze a card | One tap. Unfreezing needs level 2. The card visibly changes state |
@@ -354,7 +359,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 
 **How to get there:** a round button with the customer's initials or photo and the words "My account", at the top left of Home, Payments, Cards, Grow and Ask. It takes one tap. Wise and Nubank both open the profile from the top left of their Home screen, so it is where many people will look first. Plainly adds the words, because initials alone don't say what the button does.
 
-**What the customer sees first:** name, customer number, and the main account's IBAN with Copy and Share. Then a short list, where each line says what is inside.
+**What the customer sees first:** name, customer number, and the main account's IBAN with Copy and Share. Sign out is at the top of the page. Then a short list, where each line says what is inside.
 
 | Group | Line | What is inside |
 | --- | --- | --- |
@@ -370,8 +375,8 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | Settings | Privacy and data | Stored data, download, consent |
 | Help | Help and complaints | Everything in HELP |
 | Help | Licenses | Credits for the free materials: postcodes, address and phone formats, typeface, icons, and the example questions that taught the assistant |
-| Prototype | Prototype options | "Try a situation", Open an account, Reset the prototype |
-| Last | Sign out, Close my account | Two separate lines at the very end |
+| Prototype | Prototype options | "Try a situation", Create an account, Reset the prototype |
+| Last | Close my account, Sign out | Separate from the rest, at the very end. Sign out is also at the top |
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
@@ -387,7 +392,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | PROF-10 | See their personal details | Every detail on one screen, with an Edit button next to each one that can be changed |
 | PROF-11 | Choose how the app addresses them | A preferred name, and a sample photo or initials. The legal name stays on documents |
 | PROF-12 | Find a setting by its name | "Search settings" at the top of the list. "Bigger letters" finds text size |
-| PROF-13 | Sign out | One tap and a short confirmation. Signing back in returns to Home |
+| PROF-13 | Sign out | One tap at the top or the end of My account, and a short confirmation. The phone stays known, so signing back in takes only the passcode, fingerprint or face, and returns to Home |
 
 | Code | Situation | What the app does |
 | --- | --- | --- |

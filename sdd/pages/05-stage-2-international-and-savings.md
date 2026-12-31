@@ -1,6 +1,6 @@
 # 5. Stage 2: International money and savings
 
-This stage adds other currencies, travel, saving, and money shared with others. The Grow tab appears for the first time. Rates and prices are on page 3, except mobile data for trips, which is in TRAV-4.
+This stage adds other currencies, travel, saving, and money shared with others. The Grow tab appears for the first time, with four shortcuts and a tile for each pot. Rates and prices are on page 3, except mobile data for trips, which is in TRAV-4.
 
 ## Currencies (CURR)
 

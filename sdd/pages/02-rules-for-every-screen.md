@@ -107,6 +107,10 @@ The colors are **petrol, lilac and coral**, chosen on 29 December 2026 from thre
 | The full stop after "Plainly" becomes the brand shape, such as the large coral circle on the card | Simple, recognisable and linked to the name |
 | Icons: simple rounded lines in one thickness, drawn for Plainly or from a free set | Easy to recognise, and always next to a word |
 | Illustrations: simple shapes built from the brand shape, in petrol, lilac and coral. No stock photos | Free, and they look like one family |
+| Home and My account open with a petrol area at the top, and the rest of the page is a light sheet with rounded corners over it | The most important information comes first and stands out |
+| Main actions are round shortcuts, always with their name under the picture. Home: Send, Request, Add money, Move money. Payments: Send, Request, Move money, Send abroad, Pay a bill, Set up a bill. Cards: Freeze card, See the number, PIN, Limits. Grow: Create a pot, Move money, Savings account, Fixed savings | Quick to find, and a picture alone doesn't say what a button does |
+| Each card shows one subject and one main number | Easy to read at a glance |
+| Accounts, cards and pots are tiles in two columns, or one column when the text is large | Less scrolling, and nothing is cut off |
 
 ## States every screen needs
 
@@ -180,9 +184,9 @@ Lowering a limit works at once. Raising one needs level 2 and starts after 4 hou
 | Where it runs | Any recent phone or computer browser. On a computer the app sits inside a phone frame, at 390 by 844 px |
 | Smallest screen | 320 px wide, with nothing cut off |
 | Label | A small "Prototype, not a real bank" note is always visible |
-| Welcome | Two choices: explore as Nina (main button) or open an account |
+| Welcome | Three choices: create an account (main button), sign in, or explore as Nina. A sentence above them suggests Nina for a quick look. If an account opening was stopped, the first button continues it |
 | About the project | The app never describes the project itself: the idea, how it was made, who designed it or the portfolio. That belongs outside the app. It keeps only what a visitor needs: the "Prototype, not a real bank" note, notes on invented data, and the prototype tools. If someone asks the assistant, it gives a short, honest answer (ASK-E15) |
-| Passcode | Any 6 digits work for Nina, with a hint on screen. 000000 always shows the "wrong passcode" path |
+| Passcode | Any 6 digits work, for Nina and for an account the visitor created, with a hint on screen. 000000 always shows the "wrong passcode" path |
 | Saving | Changes stay in the visitor's browser until they press Reset. A new visitor starts fresh |
 | Time | Always Thursday 18 March 2027, 10:30 in Brussels. "Later today" events are triggered from the panel below |
 | Sending actions | Phone calls, messages, emails and downloads of real files don't happen, except sample PDF statements |
