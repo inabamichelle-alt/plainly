@@ -3,7 +3,7 @@
 This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
 
 **Tagline:** Banking for all  
-**Status:** official, version 1.23, 31 December 2026  
+**Status:** official, version 1.24, 31 December 2026  
 **Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
 
 ## How to read it
@@ -88,6 +88,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | 2026-12-31 | Version 1.21: the button that starts reading aloud also stops it, on every screen (page 2). Changes to LETT-1 (page 5) and ASK-11 (page 8) |
 | 2026-12-31 | Version 1.22: the savings account shows how the money grows and its full history. New SAVE-8, SAVE-9 and SAVE-E8 (page 5), the history behind them (page 3), and the shortcuts of the savings page (page 2). No earlier figure changed |
 | 2026-12-31 | Version 1.23, details added after building Stage 3: investments are inside Grow, with a growth page and a history. New INVM-8 and INVM-9 (page 6), prices and results of every product (page 3), and more detail on the test, the suggestion, orders and costs (page 6). My account is now on Home only, and the other main tabs have Back, which leads to Home (pages 2 and 4). Changes to HELP-5 (page 4), SEE-3 (page 5), the assistant and its measured results (page 8). No earlier figure changed |
+| 2026-12-31 | Version 1.24: the place of Stage 4 is decided. The credit card is in Cards. Loans, mortgage and insurance share a page called "Loans and insurance", opened from Home and My account, and no longer in Grow (pages 2, 4, 7 and 8) |
 
 ## The pages
 
@@ -218,7 +219,8 @@ These rules apply everywhere, so the feature pages don't repeat them. If a featu
 
 **Five tabs at the bottom**, always with an icon and a word: **Home**, **Payments**, **Cards**, **Grow** and **Ask**.
 
-- Grow holds pots and savings (Stage 2), investments (Stage 3), and borrowing and insurance (Stage 4). In Stage 1 this tab is not shown, so there are four.
+- Grow holds pots and savings (Stage 2) and investments (Stage 3). In Stage 1 this tab is not shown, so there are four.
+- From Stage 4, the credit card is in Cards. Loans, mortgage and insurance share one page, "Loans and insurance", opened from Home and My account.
 - Ask opens the assistant. It is also available from the help button at the top right of every screen, always in the same place.
 - **My account** is at the top left of Home, as initials or a photo with the words "My account". It opens personal details, account information and settings in one tap (see PROF on page 4). On the other main tabs, the same place holds Back, which leads to Home.
 - Messages and search sit at the top of Home.
@@ -792,7 +794,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 
 **What it is for:** answering "How am I doing?" in five seconds.
 
-**What it shows, in order:** the My account button (top left), search, messages and help, the total, four shortcuts (Send, Request, Add money, Move money), the main account with what is left after bills, "Your budgets", "Before you say yes" (from Stage 2), "Your money" (tiles for the other accounts, savings, investments and cards), "Set up a bill", "Add an account", what needs attention, latest transactions, spending this month.
+**What it shows, in order:** the My account button (top left), search, messages and help, the total, four shortcuts (Send, Request, Add money, Move money), the main account with what is left after bills, "Your budgets", "Before you say yes" (from Stage 2), "Your money" (tiles for the other accounts, savings, investments and cards, and from Stage 4 "Loans and insurance"), "Set up a bill", "Add an account", what needs attention, latest transactions, spending this month.
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
@@ -1081,6 +1083,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | You | Changes in my life | New job, move, separation, birth or death in the family |
 | Your account | Account details and documents | IBAN of each account, statements, contracts, proof of account |
 | Your account | Limits and prices | All limits, the price list |
+| Your account | Loans and insurance | Loans, mortgage and insurance, from Stage 4 |
 | Settings | Security | Passcode, fingerprint or face, devices, trusted person, street mode |
 | Settings | Alerts | What to be told about, and how |
 | Settings | Display | Simple view, text size, contrast, less movement |
@@ -1699,6 +1702,8 @@ Plainly also charges 0.25% a year for investing in funds. It is added to the fun
 
 This stage lets people borrow and protect themselves with the full cost visible. All rates, insurers and prices are invented.
 
+**Where it is:** the credit card is in Cards, next to the other cards. Loans, mortgage and insurance share one page, "Loans and insurance", opened from Home and My account.
+
 ## Rules for this whole stage
 
 - Every place that offers credit shows this sentence clearly: "Borrowing money costs money."
@@ -2040,7 +2045,7 @@ The honest message appeared for 36 of 40 newly written unrelated questions, and 
 | Investments, from Stage 3 | How are my investments doing? · How much could I invest? · Can I lose money? · What is a fund? |
 | Products and lessons, from Stage 3 | What is a fund? · How do I choose a fund? · Which investment will go up most? · What does investing cost? |
 | Investor profile and suggestion, from Stage 3 | What kind of investor am I? · What do the five profiles mean? · Why do you ask about my income and savings? · Saving or investing? |
-| Grow, from Stage 4 | What is my credit card bill? · Should I repay my loan early? · Can I afford a new loan? · What does my phone insurance cover? |
+| Loans and insurance, from Stage 4 | How much could I borrow for a home? · Should I repay my loan early? · Can I afford a new loan? · What does my phone insurance cover? |
 
 ---
 

@@ -83,7 +83,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 
 **What it is for:** answering "How am I doing?" in five seconds.
 
-**What it shows, in order:** the My account button (top left), search, messages and help, the total, four shortcuts (Send, Request, Add money, Move money), the main account with what is left after bills, "Your budgets", "Before you say yes" (from Stage 2), "Your money" (tiles for the other accounts, savings, investments and cards), "Set up a bill", "Add an account", what needs attention, latest transactions, spending this month.
+**What it shows, in order:** the My account button (top left), search, messages and help, the total, four shortcuts (Send, Request, Add money, Move money), the main account with what is left after bills, "Your budgets", "Before you say yes" (from Stage 2), "Your money" (tiles for the other accounts, savings, investments and cards, and from Stage 4 "Loans and insurance"), "Set up a bill", "Add an account", what needs attention, latest transactions, spending this month.
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
@@ -372,6 +372,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | You | Changes in my life | New job, move, separation, birth or death in the family |
 | Your account | Account details and documents | IBAN of each account, statements, contracts, proof of account |
 | Your account | Limits and prices | All limits, the price list |
+| Your account | Loans and insurance | Loans, mortgage and insurance, from Stage 4 |
 | Settings | Security | Passcode, fingerprint or face, devices, trusted person, street mode |
 | Settings | Alerts | What to be told about, and how |
 | Settings | Display | Simple view, text size, contrast, less movement |

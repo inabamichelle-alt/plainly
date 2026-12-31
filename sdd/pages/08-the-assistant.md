@@ -121,4 +121,4 @@ The honest message appeared for 36 of 40 newly written unrelated questions, and 
 | Investments, from Stage 3 | How are my investments doing? · How much could I invest? · Can I lose money? · What is a fund? |
 | Products and lessons, from Stage 3 | What is a fund? · How do I choose a fund? · Which investment will go up most? · What does investing cost? |
 | Investor profile and suggestion, from Stage 3 | What kind of investor am I? · What do the five profiles mean? · Why do you ask about my income and savings? · Saving or investing? |
-| Grow, from Stage 4 | What is my credit card bill? · Should I repay my loan early? · Can I afford a new loan? · What does my phone insurance cover? |
+| Loans and insurance, from Stage 4 | How much could I borrow for a home? · Should I repay my loan early? · Can I afford a new loan? · What does my phone insurance cover? |

@@ -2,6 +2,8 @@
 
 This stage lets people borrow and protect themselves with the full cost visible. All rates, insurers and prices are invented.
 
+**Where it is:** the credit card is in Cards, next to the other cards. Loans, mortgage and insurance share one page, "Loans and insurance", opened from Home and My account.
+
 ## Rules for this whole stage
 
 - Every place that offers credit shows this sentence clearly: "Borrowing money costs money."

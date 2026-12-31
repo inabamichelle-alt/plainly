@@ -6,7 +6,8 @@ These rules apply everywhere, so the feature pages don't repeat them. If a featu
 
 **Five tabs at the bottom**, always with an icon and a word: **Home**, **Payments**, **Cards**, **Grow** and **Ask**.
 
-- Grow holds pots and savings (Stage 2), investments (Stage 3), and borrowing and insurance (Stage 4). In Stage 1 this tab is not shown, so there are four.
+- Grow holds pots and savings (Stage 2) and investments (Stage 3). In Stage 1 this tab is not shown, so there are four.
+- From Stage 4, the credit card is in Cards. Loans, mortgage and insurance share one page, "Loans and insurance", opened from Home and My account.
 - Ask opens the assistant. It is also available from the help button at the top right of every screen, always in the same place.
 - **My account** is at the top left of Home, as initials or a photo with the words "My account". It opens personal details, account information and settings in one tap (see PROF on page 4). On the other main tabs, the same place holds Back, which leads to Home.
 - Messages and search sit at the top of Home.
