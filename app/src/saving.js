@@ -1,5 +1,5 @@
 // The sums behind pots and savings (SDD page 5: POTS and SAVE)
-import { S, act, addTx, notify } from './store.js';
+import { S, act, addTx, notify, moveOwn, potPut } from './store.js';
 import { TODAY, NOW, addDays, addMonths, diffDays, lastDay, dow, holiday, nextWorking, MONTHS, uid, longDay, eur } from './lib.js';
 
 const ym = (d) => +d.slice(0, 4) * 12 + +d.slice(5, 7) - 1, endOf = (k) => { const y = Math.floor(k / 12), m = (k % 12) + 1; return `${y}-${String(m).padStart(2, '0')}-${lastDay(y, m)}`; };
@@ -22,5 +22,13 @@ export const early = (f) => { const n = diffDays(f.start, TODAY), earned = days(
 export const endOfFixed = (start, m, amt, rate) => { const due = addMonths(start, m), paid = nextWorking(due), n = diffDays(due, paid); return { due, paid, n, extra: days(amt, rate, n), why: holiday(due) || { 0: 'a Sunday', 6: 'a Saturday' }[dow(due)] }; };
 // Everything the European guarantee looks at: own accounts, half of the shared one, pots, savings and other currencies
 export const guaranteed = (here) => { const s = S(), half = s.accounts.shared && !s.accounts.shared.broken ? Math.round(s.accounts.shared.bal / 2) : 0; return here - half; };
-export const saveMove = (amt) => act((s) => { s.save.bal += amt; s.save.open = true; s.save.log = [{ id: uid('v'), ts: `${TODAY}T${NOW}`, name: amt > 0 ? 'From main account' : 'To main account', amt }, ...s.save.log]; addTx({ name: amt > 0 ? 'To savings' : 'From savings', amt: -amt, cat: 'savings', type: 'internal' }); });
+const savePut = (amt, name) => { const v = S().save; v.bal += amt; v.open = true; v.log = [{ id: uid('v'), ts: `${TODAY}T${NOW}`, name, amt }, ...v.log]; };
+export const saveMove = (amt) => moveAny(amt > 0 ? 'main' : 'save', amt > 0 ? 'save' : 'main', Math.abs(amt));
+// Everything of your own that money can move between: accounts, savings and pots (SEND-7). What an invited person added to a pot stays theirs
+export const places = () => { const s = S(); return [...Object.values(s.accounts).filter((a) => !a.broken).map((a) => ({ id: a.id, name: a.name, low: a.name.toLowerCase(), bal: a.bal, acc: true })), { id: 'save', name: 'Savings account', low: 'savings account', bal: s.save.bal }, ...s.pots.map((p) => ({ id: p.id, name: p.name, low: p.name, bal: p.bal - (p.theirs || 0), pot: p, lock: !!p.lock }))]; };
+export const moveAny = (from, to, amt) => act((s) => {
+  const l = places(), a = l.find((x) => x.id === from), b = l.find((x) => x.id === to); if (a.acc && b.acc) return moveOwn(from, to, amt);
+  const put = (x, o, n) => { const name = `${n > 0 ? 'From' : 'To'} ${o.id === 'save' ? 'savings' : o.low}`; if (x.acc) addTx({ acc: x.id, name, amt: n, cat: 'savings', type: 'internal' }); else if (x.pot) potPut(x.pot, n, name); else savePut(n, name); };
+  put(b, a, amt); put(a, b, -amt);
+});
 export { notify, longDay };

@@ -11115,6 +11115,45 @@
    "urgent": false,
    "usesDemoData": false,
    "source": null
+  },
+  {
+   "code": "QA-298",
+   "topic": "Payments",
+   "stage": 1,
+   "question": "How do I move money between my accounts?",
+   "alsoAskedAs": [
+    "transfer between my own accounts",
+    "move money to savings",
+    "take money out of savings",
+    "internal transfer",
+    "checking to savings"
+   ],
+   "keywords": [
+    "move",
+    "money",
+    "between",
+    "accounts",
+    "transfer",
+    "own",
+    "savings",
+    "take",
+    "out",
+    "internal",
+    "checking"
+   ],
+   "answer": "In Payments, choose Move between your accounts. Pick the account the money comes from, the one it goes to, and the amount. It moves at once, with no fee.",
+   "button": {
+    "label": "Move money",
+    "target": "send"
+   },
+   "related": [
+    "QA-15",
+    "QA-52",
+    "QA-50"
+   ],
+   "urgent": false,
+   "usesDemoData": false,
+   "source": null
   }
  ]
 }
