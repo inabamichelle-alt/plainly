@@ -18,6 +18,8 @@ import * as G from './screens/grow.jsx';
 import * as J from './screens/together.jsx';
 import * as Y from './screens/young.jsx';
 import * as L from './screens/link.jsx';
+import { Decide } from './screens/decide.jsx';
+import { Explain, Letter } from './screens/letter.jsx';
 import { Ask, Questions } from './screens/ask.jsx';
 import { Welcome, SignIn, LogIn, RecoverIn, Brand } from './screens/sign.jsx';
 import { Ping } from './codes.jsx';
@@ -40,6 +42,7 @@ export const ROUTES = {
   shared: J.Shared, 'shared-who': J.SharedWho, 'shared-split': J.SharedSplit, 'shared-card': J.SharedCard, 'shared-alerts': J.SharedAlerts, 'shared-both': J.SharedBoth, approval: J.Approval, 'shared-leave': J.SharedLeave, 'shared-death': J.SharedDeath, 'shared-private': J.SharedPrivate, 'shared-open': J.SharedOpen,
   young: Y.Young, 'young-new': Y.YoungNew, 'young-rules': Y.YoungRules, 'young-pocket': Y.YoungPocket, 'young-task': Y.YoungTask, 'young-declined': Y.YoungDeclined,
   banks: L.Banks, 'bank-add': L.BankAdd, 'bank-hand': L.BankHand, bank: L.Bank,
+  decide: Decide, explain: Explain, letter: Letter,
   help: H.Help, write: H.Write, phones: H.Phones, phishing: H.Phishing, complaint: H.Complaint, 'complaint-status': H.ComplaintStatus, glossary: H.Glossary, accessibility: H.Accessible, tours: H.Tours, tour: H.Tour, situations: H.Situations, reset: H.ResetPage, prototype: H.Prototype, licenses: H.Licenses, ask: Ask, questions: Questions,
 };
 const TABS = [['home', 'House', 'Home'], ['payments', 'ArrowLeftRight', 'Payments'], ['cards', 'CreditCard', 'Cards'], ['grow', 'Sprout', 'Grow'], ['ask', 'MessageCircle', 'Ask']];

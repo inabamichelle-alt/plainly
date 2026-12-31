@@ -60,8 +60,8 @@ export function DdBack({ id }) {
   return <Screen title="Did you agree to this payment?" sub={`${t.name}, ${eur(-t.amt)}, ${longDay(t.ts)}. That's more than 8 weeks ago.`}>{f.agreed ? <><Note title="The bank can't return this one">After 8 weeks we can only return payments you never agreed to. Contact {t.name} and ask them for a refund.</Note><Btn onClick={() => go('home')}>Go to Home</Btn></> : <><Btn kind="second" onClick={() => { paid(); f.set({ done: true, claim: true }, true); }}>No, I never agreed to it</Btn><Btn kind="second" onClick={() => f.set({ agreed: true }, true)}>Yes, I agreed to it</Btn><p class="note">For payments you never agreed to, you have 13 months.</p></>}</Screen>;
 }
 const BILL = { name: 'Energy', iban: 'BE43 0689 9999 9501', amt: '128.00', ref: '+++090/9337/55493+++' };
-export function PayBill({ name = '', iban = '', amt = '' }) {
-  const s = S(), f = useF({ step: name ? 1 : 0, name, iban, amt, ref: '', scan: '' }), a = parseAmount(f.amt), c = checkIban(f.iban);
+export function PayBill({ name = '', iban = '', amt = '', ref = '' }) {
+  const s = S(), f = useF({ step: name ? 1 : 0, name, iban, amt, ref, scan: '' }), a = parseAmount(f.amt), c = checkIban(f.iban);
   const usual = f.name.trim().toLowerCase() === 'energy' ? 'BE43068999999501' : null, fake = usual && c.ok && c.iban !== usual;
   const scan = (k) => k === 'ok' ? f.set({ ...BILL, step: 1, scanned: true }) : k === 'fake' ? f.set({ ...BILL, iban: 'LT12 1000 0111 0100 1000', step: 1, scanned: true }) : f.set({ scan: k });
   if (f.step === 0) return <Screen title="Pay a bill" step={[1, 3]}><div class="photo" role="img" aria-label="A simulated camera view of a bill with a QR code"><div class="doc"><p><i /><i /><i /></p></div></div><p>Point your phone at the QR code on the bill. In this prototype the camera is never used, so choose a sample.</p>

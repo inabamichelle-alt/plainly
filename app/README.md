@@ -5,6 +5,7 @@ The specification is `/mnt/project-files/sdd/` (page 4 is Stage 1, page 5 is Sta
 
 - `dist/index.html`: the finished app. Put this one file on any host.
 - `src/`: source. `data.js` demo data, `store.js` state and money actions, `assistant.js` the assistant's conversation, `answers.json` a copy of `/mnt/project-files/assistant/answers.json`, `screens/` one file per area.
+- "Before you say yes": `src/future.js` (the next 12 months with and without a choice, and how a sentence such as "a sofa for €900" is read), `src/letters.js` (sample letters, each explanation points to its clause), screens `decide` and `letter`. `node test/future.mjs` checks the sums and the reading without a browser.
 - Stage 2 lives in `src/world.js` (currencies, fees, countries, arrival dates), `src/saving.js` (pots, interest, early closing, the guarantee) and `src/screens/`: `fx` currencies, `abroad` transfers abroad, `travel`, `grow` pots and savings, `together` shared account, `young`, `link` other banks. Rates, bank details and companies are invented.
 - `matcher/`: teaches the assistant which words belong to which answer, and writes `src/match.json`. See `matcher/README.md`. It learns from two free collections, BANKING77 (CC BY 4.0) and CLINC150 (CC BY 3.0), credited on the Licenses screen.
 - `src/addresses.js`: address formats of 250 countries, made by `tools/addresses.py` from Google's public address data (google-i18n-address, BSD licence). `src/address.jsx` is the one address form, used in account opening and My account.

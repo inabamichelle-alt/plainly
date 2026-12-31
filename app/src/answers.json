@@ -1284,7 +1284,6 @@
    "alsoAskedAs": [
     "what's left",
     "safe to spend",
-    "can I afford this",
     "money left this month",
     "after my bills"
    ],
@@ -1295,7 +1294,6 @@
     "whats",
     "left",
     "safe",
-    "afford",
     "money",
     "month",
     "after",
@@ -11150,6 +11148,168 @@
     "QA-15",
     "QA-52",
     "QA-50"
+   ],
+   "urgent": false,
+   "usesDemoData": false,
+   "source": null
+  },
+  {
+   "code": "QA-299",
+   "topic": "My money",
+   "stage": 2,
+   "question": "Can I afford to buy something?",
+   "alsoAskedAs": [
+    "can I afford this",
+    "is it a good time to buy",
+    "can I pay for a big purchase",
+    "should I buy it now or wait",
+    "will I have enough if I buy it"
+   ],
+   "keywords": [
+    "afford",
+    "buy",
+    "something",
+    "good",
+    "time",
+    "pay",
+    "big",
+    "purchase",
+    "should",
+    "now",
+    "wait",
+    "will",
+    "have",
+    "enough"
+   ],
+   "answer": "Type it in See it before you decide, for example \"a sofa for €900\". You see what would be left before each payday, and what to do if it doesn't fit.",
+   "button": {
+    "label": "See it before you decide",
+    "target": "decide"
+   },
+   "related": [
+    "QA-35",
+    "QA-300",
+    "QA-50"
+   ],
+   "urgent": false,
+   "usesDemoData": false,
+   "source": null
+  },
+  {
+   "code": "QA-300",
+   "topic": "My money",
+   "stage": 2,
+   "question": "What if my rent or my salary changes?",
+   "alsoAskedAs": [
+    "what if my rent goes up",
+    "what if I work fewer hours",
+    "what if I lose my job",
+    "simulate a change",
+    "see my future balance"
+   ],
+   "keywords": [
+    "rent",
+    "salary",
+    "changes",
+    "goes",
+    "up",
+    "work",
+    "fewer",
+    "hours",
+    "lose",
+    "job",
+    "simulate",
+    "change",
+    "see",
+    "future",
+    "balance"
+   ],
+   "answer": "In See it before you decide, type the change. You see the next 12 months with and without it, and what would be left each month. Nothing moves.",
+   "button": {
+    "label": "See it before you decide",
+    "target": "decide"
+   },
+   "related": [
+    "QA-299",
+    "QA-35",
+    "QA-13"
+   ],
+   "urgent": false,
+   "usesDemoData": false,
+   "source": null
+  },
+  {
+   "code": "QA-301",
+   "topic": "Documents",
+   "stage": 2,
+   "question": "Can you explain a letter or a contract?",
+   "alsoAskedAs": [
+    "I don't understand this contract",
+    "what does this letter mean",
+    "explain the small print",
+    "summarise my contract",
+    "help me read a bill"
+   ],
+   "keywords": [
+    "explain",
+    "letter",
+    "contract",
+    "don",
+    "t",
+    "understand",
+    "mean",
+    "small",
+    "print",
+    "summarise",
+    "help",
+    "read",
+    "bill"
+   ],
+   "answer": "Yes. In Explain this letter, you see what it costs, what to watch out for and which dates matter, in plain words. Each point shows the original words.",
+   "button": {
+    "label": "Explain this letter",
+    "target": "explain"
+   },
+   "related": [
+    "QA-302",
+    "QA-197",
+    "QA-299"
+   ],
+   "urgent": false,
+   "usesDemoData": false,
+   "source": null
+  },
+  {
+   "code": "QA-302",
+   "topic": "Documents",
+   "stage": 2,
+   "question": "Can I trust the explanation of my letter?",
+   "alsoAskedAs": [
+    "is the summary of my contract right",
+    "is this legal advice",
+    "what if the explanation is wrong",
+    "who can check my contract"
+   ],
+   "keywords": [
+    "trust",
+    "explanation",
+    "letter",
+    "summary",
+    "contract",
+    "right",
+    "legal",
+    "advice",
+    "wrong",
+    "who",
+    "check"
+   ],
+   "answer": "Each point shows the words it comes from, so you can check it. The letter itself is what counts, and this isn't legal advice. Before a big decision, ask a consumer or tenant organisation.",
+   "button": {
+    "label": "Explain this letter",
+    "target": "explain"
+   },
+   "related": [
+    "QA-301"
    ],
    "urgent": false,
    "usesDemoData": false,

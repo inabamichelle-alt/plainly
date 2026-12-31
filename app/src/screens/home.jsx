@@ -38,6 +38,8 @@ function MainCard() {
   return <section class="sec"><Card class="money"><button type="button" class="head" onClick={() => go('account', { acc: 'main' })}><span class="txt"><span class="cap">{a.name}</span><span class="sum" style={{ '--big': '34px', '--n': Math.max(m(a.bal).length + 4, 12) }}>{m(a.bal)}</span></span><span class="disc" aria-hidden="true"><Icon n="Wallet" /></span></button>
     {s.txs.length > 0 && <button type="button" class={'inset' + (short ? ' warn' : '')} onClick={() => go('after-bills')}><span class="disc" aria-hidden="true"><Icon n={short ? 'TriangleAlert' : 'Check'} /></span><span class="txt"><strong><b style={{ '--n': m(Math.abs(ab.left)).length }}>{m(Math.abs(ab.left))}</b> {short ? 'short' : 'left'} after bills</strong><span class="note">{ab.payday ? `Until payday, ${shortDate(ab.payday)}` : 'For the next 30 days'}</span></span><Icon n="ChevronRight" s={20} w={2.6} /></button>}</Card></section>;
 }
+// Help with a decision, before it is made: what it does to your money, and what a letter really says (HOME-8). Also in Simple view
+const BeforeYes = () => <section class="sec"><H2>Before you say yes</H2><div class="tiles two-up"><button type="button" class="card helper" onClick={() => go('decide')}><span class="disc" aria-hidden="true"><Icon n="Eye" /></span><strong>See it before you decide</strong><span class="note">What a choice does to your money</span></button><button type="button" class="card helper" onClick={() => go('explain')}><span class="disc" aria-hidden="true"><Icon n="FileText" /></span><strong>Explain this letter</strong><span class="note">Contracts and bills in plain words</span></button></div></section>;
 const MiniCard = () => <svg viewBox="0 0 120 52" class="minicard" aria-hidden="true"><rect x="14" width="92" height="40" rx="9" fill="#A99BD0" /><rect y="8" width="120" height="60" rx="11" fill="#0B4A5C" /><circle cx="104" cy="50" r="24" fill="#FF836B" /></svg>;
 function Tiles() {
   const s = S(), a = s.accounts, n = s.cards.filter((c) => c.status === 'active').length, frozen = s.cards.some((c) => c.status === 'active' && c.frozen);
@@ -69,6 +71,7 @@ export function Home() {
     {a.main.bal <= 0 && !empty && <Note title={a.main.bal < 0 ? `Your main account is ${eur(a.main.bal)}` : 'Your main account is at €0.00'}><p>You can add money at any time. There is no fee.</p><Btn small onClick={() => go('add-money')}>Add money</Btn>{s.id === 'nina' && <LinkBtn onClick={() => go('reset')}>Or reset the prototype</LinkBtn>}</Note>}
     <MainCard />
     {!simple && !s.homeHide.includes('budgets') && <BudgetCard />}
+    <BeforeYes />
     <Tiles />
     {empty && <section class="sec"><H2>Three first steps</H2><Rows><Row icon="Plus" name="Add money" note="By transfer or by card" onClick={() => go('add-money')} /><Row icon="CreditCard" name="Order a card" note="Your virtual card works already" onClick={() => go('cards')} /><Row icon="BookOpen" name="Look around" note="Short tours, with practice amounts" onClick={() => go('tours')} /></Rows></section>}
     {simple ? <>{blocks.attention}{blocks.latest}</> : s.homeOrder.filter((k) => !s.homeHide.includes(k)).map((k) => blocks[k])}
@@ -93,7 +96,7 @@ export function AfterBills() {
   return <Screen title={`${m(ab.left)} after your bills`} sub={ab.payday ? `This is what's left in your main account until payday, ${longDay(ab.payday)}.` : 'This covers the next 30 days, because we see no regular payday.'}>
     <Card><div class="mini-line"><span>In your main account</span><strong>{m(s.accounts.main.bal)}</strong></div><div class="mini-line"><span>Bills before then</span><strong>{m(-ab.sum)}</strong></div><hr class="hr" /><div class="mini-line"><strong>Left for you</strong><strong>{m(ab.left)}</strong></div></Card>
     {ab.bills.length ? <Rows>{ab.bills.map((b) => <Row key={b.id} icon={b.kind === 'dd' ? 'ReceiptText' : 'Repeat'} name={b.name} note={longDay(b.date)} right={m(-b.amt)} onClick={() => (b.kind === 'dd' ? go('mandate', { id: b.ref }) : go('planned', { id: b.ref }))} />)}</Rows> : <Empty text="No bills are due before then." />}
-    <Btn kind="second" onClick={() => go('bills')}>See the next 30 days</Btn><Btn kind="second" icon="Plus" onClick={() => go('bill-new')}>Set up a bill</Btn>
+    <Btn kind="second" icon="Eye" onClick={() => go('decide')}>See what a purchase would change</Btn><Btn kind="second" onClick={() => go('bills')}>See the next 30 days</Btn><Btn kind="second" icon="Plus" onClick={() => go('bill-new')}>Set up a bill</Btn>
     <p class="note">Payments still on their way are already taken off. Your shared account isn't included.</p>
   </Screen>;
 }

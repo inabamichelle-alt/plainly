@@ -1,4 +1,5 @@
 // Finds the prepared answer for a question. Runs in the browser, costs nothing (SDD page 8).
+import { habits, look, read as readChoice, verdict } from './future.js';
 import DATA from './answers.json';
 import { S, eurH, spending, period, total, afterBills, catInfo, upcoming } from './ask-data.js';
 import { plain, longDay, showIban, MONTHS, plural, list, shortDate, parseAmount, TODAY } from './lib.js';
@@ -167,11 +168,17 @@ const act = (q) => {
   return { text: `I prepared ${req ? 'a request to' : 'a transfer to'} ${who.name}${a?.cents ? ` for ${eurH(a.cents, 1)}` : ''}. I never move money myself, so you check and confirm it.`, button: { label: req ? 'Go to the request' : 'Check the transfer', go: [req ? 'request' : 'send', { person: who.id, amt: a?.cents ? (a.cents / 100).toFixed(2) : '' }] } };
 };
 const fromEntry = (a, q) => ({ code: a.code, text: a.answer, button: a.button && { label: a.button.label, target: a.button.target }, related: a.related, urgent: a.urgent, ...(dynamic(a.code, q) || {}) });
-const SUGG = { home: ['QA-35', 'QA-38', 'QA-14', 'QA-1'], payments: ['QA-15', 'QA-11', 'QA-18', 'QA-25'], cards: ['QA-21', 'QA-22', 'QA-8', 'QA-23'], grow: ['QA-52', 'QA-50', 'QA-53', 'QA-55'], travel: ['QA-47', 'QA-48', 'QA-270', 'QA-271'], currencies: ['QA-269', 'QA-46', 'QA-49', 'QA-268'], abroad: ['QA-46', 'QA-272', 'QA-49', 'QA-273'], shared: ['QA-56', 'QA-267', 'QA-244', 'QA-34'], young: ['QA-248', 'QA-243', 'QA-1', 'QA-34'] };
+const SUGG = { home: ['QA-299', 'QA-301', 'QA-35', 'QA-14'], payments: ['QA-15', 'QA-11', 'QA-18', 'QA-25'], cards: ['QA-21', 'QA-22', 'QA-8', 'QA-23'], grow: ['QA-52', 'QA-50', 'QA-53', 'QA-55'], travel: ['QA-47', 'QA-48', 'QA-270', 'QA-271'], currencies: ['QA-269', 'QA-46', 'QA-49', 'QA-268'], abroad: ['QA-46', 'QA-272', 'QA-49', 'QA-273'], shared: ['QA-56', 'QA-267', 'QA-244', 'QA-34'], young: ['QA-248', 'QA-243', 'QA-1', 'QA-34'] };
 const AREA = { trip: 'travel', 'trip-new': 'travel', 'cash-abroad': 'travel', 'mobile-data': 'travel', sim: 'travel', 'lost-abroad': 'travel', 'trip-cost': 'travel', currency: 'currencies', 'currency-open': 'currencies', 'currency-details': 'currencies', convert: 'currencies', rate: 'currencies', 'rate-alerts': 'currencies', 'auto-convert': 'currencies', transfer: 'abroad', transfers: 'abroad', 'abroad-plan': 'abroad', 'abroad-ask': 'abroad', pot: 'grow', 'pot-new': 'grow', 'pot-move': 'grow', 'pot-lock': 'grow', 'pot-bill': 'grow', savings: 'grow', 'save-move': 'grow', 'save-compare': 'grow', 'fixed-new': 'grow', fixed: 'grow', protection: 'grow', 'shared-who': 'shared', 'shared-split': 'shared', 'shared-card': 'shared', 'shared-alerts': 'shared', 'shared-both': 'shared', 'shared-leave': 'shared', 'shared-open': 'shared', approval: 'shared', 'young-new': 'young', 'young-rules': 'young', 'young-pocket': 'young', 'young-task': 'young', send: 'payments', bills: 'payments', mandates: 'payments', mandate: 'payments', request: 'payments', people: 'payments', person: 'payments', 'planned-list': 'payments', 'pay-bill': 'payments', move: 'payments', 'card-pin': 'cards', 'card-where': 'cards', 'card-number': 'cards', 'card-new': 'cards', 'card-replace': 'cards' };
 export const suggestions = (from) => SUGG[from] || SUGG[AREA[from]] || SUGG.home;
 const OWNDATA = new Set(['QA-34', 'QA-35', 'QA-36', 'QA-37', 'QA-38', 'QA-39', 'QA-40', 'QA-41', 'QA-42', 'QA-44', 'QA-49', 'QA-50', 'QA-51', 'QA-52', 'QA-255', 'QA-269']);
 const near = (q) => rank(q).map((x) => x[1]).filter((c) => byCode[c] && byCode[c].topic !== 'Small talk').slice(0, 3);
+// "Can I afford a sofa for €900?" is worked out with the person's own numbers, as in See it before you decide (ASK-12)
+const seeFirst = (q, n) => {
+  if (!/\bafford\b|\benough\b.*\b(for|to buy|to pay for)\b|\b(what if|what happens if|what would happen if|should i)\b.*\b(buy|bought|rent|salary|earn|job|pension|work)\b/.test(n) || /\b(loan|borrow|credit|mortgage|lost|pin|cards?|bills?)\b/.test(n)) return null;
+  const x = readChoice(q); if (!x || x.amt === null || habits().left === null) return null;
+  const items = [{ id: 'a1', ...x }], r = look(items), [t, text] = verdict(r, items); return { code: x.kind === 'once' ? 'QA-299' : 'QA-300', text: `${t}. ${text}`, card: [], button: { label: 'See it month by month', go: ['decide', { q }] }, related: ['QA-299', 'QA-300', 'QA-35'].filter((c) => c !== (x.kind === 'once' ? 'QA-299' : 'QA-300')) };
+};
 export function answer(q, state = {}) {
   const p = plain(q).replace(/[’']/g, "'").trim(), n = p.replace(/'/g, '');
   if (SELF.test(p)) return { kind: 'care', text: "I'm only a prototype, and you deserve support from a person right now. If you are in danger, call your local emergency services, or 112 in Europe. You can also talk to someone you trust, or to a crisis helpline in your country. Please don't stay alone with this." };
@@ -188,9 +195,10 @@ export function answer(q, state = {}) {
   const two = q.split(/\?\s*(?:and\s+)?|\s+and (?=how|what|where|when|why|can|do)\b/i).map((x) => x.trim()).filter((x) => x.length > 5);
   if (two.length === 2 && !state.inner) { const a = answer(two[0], { ...state, inner: true }), b = answer(two[1], { ...state, inner: true }); if (!a.miss && !b.miss && a.code !== b.code && !a.options) return { ...a, second: two[1][0].toUpperCase() + two[1].slice(1).replace(/\?$/, '') + '?' }; }
   if (/^what time is it|\bwho invented\b|\b(recommend|suggest)\b.*\b(book|film|movie|podcast|song|recipe|restaurant|hotel)|\btell me (the news|a joke|a story)\b|\bcover letter\b|\bteach me\b|^(please |can you )?(write|translate|draw|sing|paint|compose)\b/.test(n)) return { miss: true, text: FALLBACK, related: suggestions(state.from).slice(0, 3) };
+  const choice = seeFirst(q, n); if (choice) return choice;
   const made = act(q); if (made) return made;
   // A clear order with an amount, or a question about one pot or the shared account
-  const order = /^(please |can you |could you |i want to |id like to )?(put|add|save|move|take|withdraw|convert|change|exchange|buy|sell)\b.*\d/.test(n) || (potIn(p) && /\bhow (much|full)\b/.test(n)) || /\b(shared|joint)\b.*\bbalance\b|\bbalance\b.*\b(shared|joint)\b/.test(n), told = order && wealth(q); if (told) return told;
+  const order = /\btransfer\b.*\d.*\b(from|to|into) (my|the)\b/.test(n) || /^(please |can you |could you |i want to |id like to )?(put|add|save|move|take|withdraw|convert|change|exchange|buy|sell)\b.*\d/.test(n) || (potIn(p) && /\bhow (much|full)\b/.test(n)) || /\b(shared|joint)\b.*\bbalance\b|\bbalance\b.*\b(shared|joint)\b/.test(n), told = order && wealth(q); if (told) return told;
   const exact = PHRASES[raw(q).join(' ')]; if (exact) return fromEntry(exact, q);
   const mean = n.match(/(?:what (?:does|do|is|are|s)|whats|meaning of|define|explain)\s+(?:an? |the |by )?"?([a-z ]+?)"?(?: mean| stand for)?\??$/) || (n.split(' ').length <= 2 ? [0, n.replace(/\?/g, '')] : null), g = mean && GLOSSARY.find(([w]) => plain(w) === mean[1].trim() || plain(w) + 's' === mean[1].trim());
   const hint = byRule(q), R = rank(q, hint), [p1, c1] = R[0], own = R.filter((x) => byCode[x[1]]), off = R.find((x) => x[1] === 'OFF')[0], sure = p1 >= 0.5 || (p1 >= 0.28 && p1 >= R[1][0] * 1.5 && off < 0.25);
