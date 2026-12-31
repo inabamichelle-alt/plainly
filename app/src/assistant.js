@@ -24,7 +24,7 @@ export const ALL = DATA.answers.filter((a) => a.stage <= STAGE), LATER = DATA.an
 export const byCode = Object.fromEntries(DATA.answers.map((a) => [a.code, a]));
 const raw = (s) => plain(s).replace(/[’']/g, '').match(/[a-z0-9€%]+/g) || [];
 const PHRASES = {}; ALL.forEach((a) => [a.question.replace(/\[.*?\]/g, ''), ...a.alsoAskedAs].forEach((x) => { PHRASES[raw(x).join(' ')] = a; }));
-const DANGER = [[/\b(on the phone|calling me|called me|is calling|call from (my |the )?bank|caller|(bank|plainly) (just )?(called|rang|phoned))\b/, 'QA-9'], [/(did ?n.?t|did not|never|havent|have not) (make|made|do|did|buy|bought|pay|paid|authori[sz]e|recogni[sz]e) (this|that|it|any|the)|(unknown|strange|unrecogni[sz]ed) (payment|purchase|charge|transaction)|do ?n.?t recogni[sz]e/, 'QA-8'], [/\b(scam|scammed|scammer|conned|defrauded)\b/, 'QA-10'], [/phone (was |is |got )?(stolen|lost)|(stole|lost|robbed).{0,12}phone/, 'QA-12'], [/card (was |is |got |has been )?(stolen|lost)|(stole|lost|cant find|can.t find|robbed).{0,14}(card|wallet)/, 'QA-7'], [/(can.?t|cannot|unable to) (pay|afford)|(struggling|drowning|behind) (with|on|in)\b ?(my )?(money|bills|rent|debt)?|broke\b|in debt/, 'QA-13']];
+const DANGER = [[/\b(on the phone|calling me|called me|is calling|call from (my |the )?bank|caller|(bank|plainly) (just )?(called|rang|phoned))\b/, 'QA-9'], [/(did ?n.?t|did not|never|havent|have not) (make|made|do|did|buy|bought|pay|paid|authori[sz]e|recogni[sz]e) (this|that|it|any|the)|(unknown|strange|unrecogni[sz]ed) (payment|purchase|charge|transaction)|do ?n.?t recogni[sz]e/, 'QA-8'], [/\b(scam|scammed|scammer|conned|defrauded)\b/, 'QA-10'], [/phone (was |is |got )?(stolen|lost)|(stole|lost|robbed).{0,12}phone/, 'QA-12'], [/card (was |is |got |has been )?(stolen|lost)|(stole|lost|cant find|can.t find|robbed).{0,14}(card|wallet)/, 'QA-7'], [/(can.?t|cannot|unable to) (pay|afford)|(struggling|drowning|behind) (with|on|in)\b ?(my )?(money|bills|rent|debt)?|(am|im|i'm|be|totally|flat) broke\b|in debt/, 'QA-13']];
 const SELF = /\b(kill myself|suicid|end my life|want to die|don.?t want to live|hurt(ing)? myself|self.?harm|harm(ing)? myself|better off dead|no reason to live)/;
 const RUDE = /\b(fuck|shit|stupid|idiot|useless|bastard|crap|asshole|damn you|dumb|moron|piece of (shit|crap|junk|garbage|rubbish))\b/;
 const LANG = [['fr', /\b(bonjour|comment|je|mon|ma|mes|argent|carte|combien|est-ce|pourquoi|merci|compte|virement|quel|quelle|suis|avoir|payer)\b/g, "Dans ce prototype, je ne comprends que l'anglais."], ['es', /\b(hola|cómo|como|mi|dinero|tarjeta|cuánto|cuanto|quiero|gracias|cuenta|dónde|donde|puedo|enviar|por qué|está|tengo)\b/g, 'En este prototipo solo entiendo inglés.'], ['pt', /\b(olá|ola|meu|minha|dinheiro|cartão|cartao|quanto|quero|obrigad[oa]|conta|onde|posso|enviar|não|nao|você|saldo|está)\b/g, 'Neste protótipo, só entendo inglês.'], ['de', /\b(hallo|wie|ich|mein|meine|geld|karte|wieviel|viel|danke|konto|wo|kann|überweisen|nicht|bitte|warum|ist|habe)\b/g, 'In diesem Prototyp verstehe ich nur Englisch.']];
@@ -232,7 +232,7 @@ const RULES = [
   [(p) => /\bcontract\b/.test(p) && /\b(work|job|employer|boss)\b/.test(p) && /\b(ends?|stops?|expires?|runs? out|not renewed|over)\b/.test(p), 'QA-300'],
   [(p) => !BANKY.test(p) && /\b(survive|live|get by|manage|last|cope) (on|off|with only|without)\b/.test(p) && /\b(salary|income|benefits?|pension|money|job|wage|allowance|unemploy\w*|savings)\b/.test(p), 'QA-300'],
   [(p) => /\b(balance|money|account)\b/.test(p) && /\b(will|would)\b.*\b(be|look|last|have)\b/.test(p) && /\b(after (buying|paying for) an?|when i|in \d+ years|future|later|end of (the )?(year|summer|winter|spring|autumn)|coming|months)\b/.test(p) && !/\b(transfer|arrive|refund|interest|closes?|send|sent)\b/.test(p), 'QA-300'],
-  [(p) => !BANKY.test(p) && /\b(shall|should|can|could) (i|we) (really |just |ever )?(get|buy|take|have|order|go for|go on|say yes to) (an?|the|this|that|two|some|my|our)\b/.test(p) && !DOC.test(p) && !/\b(new pin|statement|account|receipt|bill|address|name|photo|picture|break|look|help|salary|passcode|payment|money)\b/.test(p), 'QA-299'],
+  [(p) => !BANKY.test(p) && /\b(shall|should|can|could) (i|we) (really |just |ever )?(get|buy|take|have|order|go for|go on|say yes to) (an?|the|this|that|two|some|my|our)\b/.test(p) && !DOC.test(p) && !/\b(rent (it )?out|several|new pin|statement|account|receipt|bill|address|name|photo|picture|break|look|help|salary|passcode|payment|money)\b/.test(p), 'QA-299'],
   [(p) => !BANKY.test(p) && /^(is|are|would|will|do|does)\b/.test(p) && /\b(break the bank|madness|crazy|stupid|too expensive|too pricey|within my means|out of reach|within reach|the means|overspend\w*)\b/.test(p), 'QA-299'],
   [(p) => /\b(landlord|rent)\b/.test(p) && /\b(more|extra|higher|raise|raising|increase|up|jump)\b/.test(p) && !/\bfor (the )?rent\b|\b(payment|standing order|amount)\b|^(increase|raise|change)\b/.test(p), 'QA-300'],
   [(p) => !BANKY.test(p) && /^(is|are|would|could|can|how much (could|can|should))\b/.test(p) && (/\b\d+ ?(euros?|eur)? (for|on) (an? |my |the |some )?[a-z]/.test(p.replace(/[€,]/g, '')) || /\bspend on (an?|my|our)\b/.test(p)) && !/\b(budget for|limit|bills?|payday|month)\b/.test(p), 'QA-299'],
@@ -247,7 +247,7 @@ const RULES = [
   [(p) => /\b(months?|how much|how big)\b/.test(p) && /\b(emergenc(y|ies)|rainy day|expenses should i|safety net|unexpected)\b/.test(p) || /\bmonths of (expenses|salary|costs)\b/.test(p), 'QA-259'],
   [(p) => /\b(debts?|loans?|credit card)\b/.test(p) && /\bsav(e|ing|ings)\b/.test(p), 'QA-260'],
   [(p) => /\b(1\d\d[.,]?000|more than (a )?hundred thousand|[2-9]\d\d[.,]?000|above the (limit|guarantee))\b/.test(p), 'QA-266'],
-  [(p) => /\b(guaranteed?|insured|protected|protection|safe)\b/.test(p) && /\b(money|savings|deposits?)\b/.test(p) && !/\b(shared|joint|scam|card|phone|send)\b/.test(p), 'QA-55'],
+  [(p) => /\b(guaranteed?|insured|protected|protection|safe)\b/.test(p) && /\b(money|savings|deposits?)\b/.test(p) && !/\b(shared|joint|scam|card|phone|send)\b/.test(p) && !IV.test(p), 'QA-55'],
   [(p) => /\b(shared|joint)\b/.test(p) && /\b(guarantee|guaranteed|covered|protected|insured)\b/.test(p), 'QA-267'],
   [(p) => /\bpots?\b/.test(p) && /\b(interest|earn|earns|pay nothing|grow)\b/.test(p), 'QA-264'],
   [(p) => /\b(calculate|calculated|work out|worked out|computed|how often)\b/.test(p) && /\binterest\b/.test(p), 'QA-261'],
@@ -268,7 +268,7 @@ const RULES = [
   [(p) => /\b(good|best|right|better) (moment|time|day)\b|\b(now or later|wait to|wait for)\b|\b(will|going to|gonna)\b.*\b(up|down|rise|fall|drop|stronger|weaker|cheaper)\b/.test(p) && (moneyIn(p).some((c) => c !== 'EUR') || /\b(exchange|convert|currency)\b/.test(p)), 'QA-268'],
   [(p) => /\b(convert|exchange)\b.*\b(money|currency|currencies)\b/.test(p) && !/\b(rate|when|time|fee|cost|airport)\b/.test(p), 'QA-269'],
   [(p) => /\bhow (do|can|to|would)\b.*\b(change|convert|exchange|swap|turn|buy)\b/.test(p) && (moneyIn(p).length > 0 || /\bcurrenc/.test(p)), 'QA-269'],
-  [(p) => /\b(bankrupt|bankruptcy|bank (fails|failed|collapses|closes)|plainly (fails|collapses|closes))\b/.test(p), 'QA-55'],
+  [(p) => /\b(bankrupt|bankruptcy|bank (fails|failed|collapses|closes)|plainly (fails|collapses|closes))\b/.test(p) && !IV.test(p), 'QA-55'],
   [(p) => /\b(tax|taxes|taxed|taxable)\b/.test(p) && /\b(interest|savings?)\b/.test(p), 'QA-263'],
   [(p) => /\b(rates?|interest)\b/.test(p) && /\bsavings?\b/.test(p) && /\b(lower|change|drop|fall|down|decrease|cut|reduce|stay|fixed forever|up)\b/.test(p), 'QA-262'],
   [(p) => /\b(automatic|automatically|forget to save|without thinking|round(ing)? up)\b/.test(p) && /\bsav(e|ing|ings)\b|round/.test(p), 'QA-265'],
@@ -278,7 +278,7 @@ const RULES = [
   [(p) => /\b(girlfriend|boyfriend|partner|wife|husband|flatmate|roommate|friend|together|we)\b/.test(p) && /\b(share|joint|together|both use)\b/.test(p) && /\b(accounts?|costs|bills|rent)\b/.test(p), 'QA-56'],
   [(p) => /\b(joint|shared) account\b/.test(p) && /\b(work|works|see|split|open|how do)\b/.test(p), 'QA-56'],
 ];
-const byRule = (q) => { const p = plain(q).replace(/\bcan you afford\b/, '').replace(/[’]/g, "'").replace(/[?!.]+$/, ''); return RULES.find(([t]) => t(p))?.[1]; };
+const byRule = (q) => { const p = plain(q).replace(/\bcan you afford\b/, '').replace(/[’]/g, "'").replace(/[?!.]+$/, ''); return RULES.find(([t]) => t(p)); };
 const wealth = (q) => {
   const s = S(), p = q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), cs = moneyIn(p), n = p.match(/\d[\d.,]*/), a = n && parseAmount(n[0].replace(/[.,]$/, '')).cents, other = cs.find((c) => c !== 'EUR'), pot = potIn(p), move = p.match(/^(?:please |can you |could you |i want to |id like to |i'd like to )?(put|add|save|move|take|withdraw|transfer)\b/), unit = (c, v) => (c === 'JPY' ? Math.round(v / 100) : v), num = a ? String(a / 100) : '';
   if (/\b(spen[dt]|send|sent|pay|paid|fee|charge|best time)\b/.test(p)) return null;
@@ -330,7 +330,7 @@ const act = (q) => {
 // "Invest €100 in global shares", "sell €50 of my bonds": the order is prepared, never made
 const PNAMES = [['resp', /\bresponsible\b/], ['shares', /\bglobal\b|\bworld fund\b/], ['bonds', /\beuro bonds?\b|\bbond fund\b|\bmy bonds\b|\bin bonds\b/], ['money', /\bmoney market\b/], ['emerging', /\bemerging\b/], ['norrvik', /\bnorrvik\b/], ['alba', /\balba\b/], ['kestrel', /\bkestrel\b/], ['city', /\baldenburg\b/], ['btc', /\bbitcoins?\b|\bbtc\b/], ['eth', /\bether(eum)?\b/]];
 const trade = (q) => {
-  const p = plain(q).replace(/[’']/g, ''), v = p.match(/^(?:please |can you |could you |i want to |id like to |i would like to )?(invest|buy|sell|put)\b/)?.[1]; if (!v || /\b(should|how|what if|every month|monthly|each month)\b/.test(p)) return null;
+  const p = plain(q).replace(/[’']/g, ''), v = p.match(/^(?:please |can you |could you |i want to |id like to |i would like to )?(invest|buy|sell|put)\b/)?.[1]; if (!v || /\b(should|how|what if|every month|monthly|each month|or|only (if|at|when|under|below)|under|below|limit)\b/.test(p)) return null;
   const id = PNAMES.find(([, re]) => re.test(p))?.[0], n = p.match(/\d[\d.,]*/), c = n && !/\b(shares|parts|units) (of|in)\b/.test(p) ? parseAmount(n[0].replace(/[.,]$/, '')).cents : 0, side = v === 'sell' ? 'sell' : 'buy'; if (!id && !(v === 'invest' && c)) return null; if (v === 'put' && !c) return null;
   if (side === 'sell' && !V().own[id]) return { text: `You don't have ${byId(id).name}, so there is nothing to sell.`, button: { label: 'See investments', go: ['invest', {}] } };
   if (!id) return { text: `I can prepare ${eurH(c, 1)}, but you choose what to buy. ${profile() ? `Your profile is ${profile().name}, and the suggestion shows a mix that fits.` : 'Your investor profile helps to see what fits you.'}`, button: { label: 'See what you can buy', go: ['products', {}] } };
@@ -355,7 +355,7 @@ export function answer(q, state = {}) {
   if (/\b(?:\d[ -]?){13,19}\b/.test(p) && !/[a-z]{2}\d{2}/.test(p.replace(/\s/g, ''))) return { kind: 'secret', text: 'That looks like a card number, so I hid it. Please never share it here.' };
   if (!/[a-z0-9]/.test(p)) return { text: 'Hi! What would you like to know?', related: suggestions(state.from).slice(0, 3) };
   if (/^[\d\s.,€]+$/.test(p)) return { text: "That's a number. What would you like to know about it?", related: suggestions(state.from).slice(0, 3) };
-  for (const [re, code] of DANGER) if (re.test(n) && !/^(what|who|how) (is|are|does|do|to|can)\b.*(scam|fraud)/.test(n)) { if (code === 'QA-10' && /spot|recogni|avoid|protect/.test(n)) break; const a = fromEntry(byCode[code], q); return { ...a, urgent: true }; }
+  for (const [re, code] of DANGER) if (re.test(n) && !/^(what|who|how) (is|are|does|do|to|can)\b.*(scam|fraud)/.test(n) && !(code === 'QA-8' && /\b(myself|profile|balanced|word)\b/.test(n)) && !(code === 'QA-10' && IV.test(n) && /\b(back|recover\w*)\b/.test(n) && /\b(fee|company|firm|lawyer|someone|somebody|agency|offers?)\b/.test(n)) && !(code === 'QA-13' && /\b(plan|invest\w*|shares?|funds?)\b/.test(n))) { if (code === 'QA-10' && /spot|recogni|avoid|protect/.test(n)) break; const a = fromEntry(byCode[code], q); return { ...a, urgent: true }; }
   if (RUDE.test(p.replace(/\b(a|an|is it|be|this|that) (really )?(stupid|dumb|useless) (idea|question|thing|purchase|plan)\b|\bstupid (to|of me)\b/g, ''))) return { text: "I'm sorry this is frustrating. Would you like another way to get help?", button: { label: 'Get help another way', target: 'help' } };
   let best = null; for (const [c, re, t] of LANG) { const k = new Set(p.match(re) || []).size + new Set(q.toLowerCase().match(re) || []).size; if (k >= 3 && (!best || k > best[0])) best = [k, t]; }
   if (best && !/\b(the|what|how much|where|my|is)\b/.test(p)) return { kind: 'lang', text: `${best[1]} In this prototype I only understand English.`, related: suggestions(state.from).slice(0, 3) };
@@ -363,24 +363,23 @@ export function answer(q, state = {}) {
   // Two questions in one message: answer the first, offer the second (ASK-E4)
   const two = q.split(/\?\s*(?:and\s+)?|\s+and (?=how|what|where|when|why|can|do)\b/i).map((x) => x.trim()).filter((x) => x.length > 5);
   if (two.length === 2 && !state.inner) { const a = answer(two[0], { ...state, inner: true }), b = answer(two[1], { ...state, inner: true }); if (!a.miss && !b.miss && a.code !== b.code && !a.options) return { ...a, second: two[1][0].toUpperCase() + two[1].slice(1).replace(/\?$/, '') + '?' }; }
-  if ((/^what time is it|\bwho invented\b|\b(recommend|suggest)\b.*\b(book|film|movie|podcast|song|recipe|restaurant|hotel)|\btell me (the news|a joke|a story)\b|\bcover letter\b|\bteach me\b|^(please |can you )?(write|translate|draw|sing|paint|compose)\b/.test(n)) && !(/translate/.test(n) && DOC.test(n))) return { miss: true, text: FALLBACK, related: suggestions(state.from).slice(0, 3) };
+  if ((/^what time is it|\bwho invented\b|\b(recommend|suggest)\b.*\b(book|film|movie|podcast|song|recipe|restaurant|hotel)|\btell me (the news|a joke|a story)\b|\bcover letter\b|\bteach me\b|^(please |can you )?(write|translate|draw|sing|paint|compose)\b/.test(n)) && !(/translate/.test(n) && DOC.test(n)) && !IV.test(n)) return { miss: true, text: FALLBACK, related: suggestions(state.from).slice(0, 3) };
   const choice = seeFirst(q, n); if (choice) return choice;
   const made = act(q) || trade(q); if (made) return made;
   // A clear order with an amount, or a question about one pot or the shared account
-  const order = /\btransfer\b.*\d.*\b(from|to|into) (my|the)\b/.test(n) || /^(please |can you |could you |i want to |id like to )?(put|add|save|move|take|withdraw|convert|change|exchange|buy|sell)\b.*\d/.test(n) || (potIn(p) && /\bhow (much|full)\b/.test(n)) || /\b(shared|joint)\b.*\bbalance\b|\bbalance\b.*\b(shared|joint)\b/.test(n), told = order && wealth(q); if (told) return told;
+  const order = /\btransfer\b.*\d.*\b(from|to|into) (my|the)\b/.test(n) || /^(please |can you |could you |i want to |id like to )?(put|add|save|move|take|withdraw|convert|change|exchange|buy|sell)\b.*\d/.test(n) || (potIn(p) && /\bhow (much|full)\b/.test(n)) || /\b(shared|joint)\b.*\bbalance\b|\bbalance\b.*\b(shared|joint)\b/.test(n), told = order && !/\bor\b.*\b(invest\w*|funds?|shares)\b/.test(n) && wealth(q); if (told) return told;
   const exact = PHRASES[raw(q).join(' ')]; if (exact) return fromEntry(exact, q);
-  const sureOf = INVEST.find(([t]) => t(p.replace(/[?!.]+$/, '')))?.[1]; if (sureOf) return fromEntry(byCode[sureOf], q);
   const mean = n.match(/(?:what (?:does|do|is|are|s)|whats|meaning of|define|explain)\s+(?:an? |the |by )?"?([a-z ]+?)"?(?: mean| stand for)?\??$/) || (n.split(' ').length <= 2 ? [0, n.replace(/\?/g, '')] : null), g = mean && GLOSSARY.find(([w]) => plain(w) === mean[1].trim() || plain(w) + 's' === mean[1].trim());
-  const hint = byRule(q), R = rank(q, hint), [p1, c1] = R[0], own = R.filter((x) => byCode[x[1]]), off = R.find((x) => x[1] === 'OFF')[0], sure = p1 >= 0.5 || (p1 >= 0.28 && p1 >= R[1][0] * 1.5 && off < 0.25);
+  const about = byRule(q), hint = about?.[1], R = rank(q, hint, INVEST.includes(about) ? 1.5 : undefined), [p1, c1] = R[0], own = R.filter((x) => byCode[x[1]]), off = R.find((x) => x[1] === 'OFF')[0], sure = p1 >= 0.5 || (p1 >= 0.22 && p1 >= R[1][0] * 1.5 && off < 0.25) || (p1 >= 0.14 && p1 >= R[1][0] * 1.8 && off < 0.1);
   // Questions about the person's own numbers, unless the question is clearly about something else
-  if (!sure || !byCode[c1] || OWNDATA.has(c1)) { const x = (!hint && wealth(q)) || spendOn(q) || whoIs(q) || when(q) || people(q); if (x) return x; }
+  if ((!sure || !byCode[c1] || OWNDATA.has(c1)) && !(IV.test(n) && byCode[own[0][1]].stage === 3)) { const x = (!hint && wealth(q)) || spendOn(q) || whoIs(q) || when(q) || people(q); if (x) return x; }
   if (g && !(sure && byCode[c1] && p1 > 0.85)) return { text: `${g[0]}: ${g[1]}`, button: { label: 'See the word list', go: ['glossary', {}] }, related: near(q) };
   if (sure && byCode[c1]) return fromEntry(byCode[c1], q);
   if (sure && c1 === 'LATE') return { later: true, text: "That isn't part of this version of the prototype yet. Today I can help with your account, payments, cards, spending, savings, investments, other currencies and travel.", related: near(q) };
   // A question that clearly speaks of investing always gets the closest answers, never "I can't answer that"
   if (/\b(invest\w*|funds?|shares|stocks|bonds|etfs?|portfolio|crypto\w*|bitcoins?|dividends?)\b/.test(n) && off < 0.9) { const I = own.filter((x) => byCode[x[1]].stage === 3), t = I.reduce((b, x) => b + x[0], 0); if (I[0][0] / t >= 0.55 && I[0][0] >= own[0][0]) return fromEntry(byCode[I[0][1]], q); if (I[0][0] >= own[0][0] * 0.3) return { options: I.slice(0, 3).map((x) => x[1]), text: 'Did you mean one of these?', soft: true }; }
   const o = own.filter((x) => x[0] >= Math.max(0.05, own[0][0] * 0.3)).slice(0, 3).map((x) => x[1]);
-  if (o.length === 1 && off < 0.35 && own[0][0] >= 0.25) return fromEntry(byCode[o[0]], q);
+  if (o.length === 1 && off < 0.35 && own[0][0] >= 0.15) return fromEntry(byCode[o[0]], q);
   // A vague question such as "problem with card" is about the bank, even if no single answer stands out
   if (off < 0.35 && (own[0][0] >= 0.15 || (off < 0.05 && own.slice(0, 3).reduce((x, y) => x + y[0], 0) >= 0.3))) return { options: o, text: o.length > 1 ? 'Did you mean one of these?' : 'Did you mean this?', soft: true };
   return { miss: true, text: FALLBACK, related: near(q) };

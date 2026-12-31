@@ -6233,5 +6233,2153 @@
    "can you sing a song",
    "what's the plural of mouse"
   ]
+ },
+ "set18": {
+  "tuned": true,
+  "questions": [
+   [
+    "My colleagues talk about investing at lunch and I nod along. What is it really?",
+    [
+     "QA-57"
+    ]
+   ],
+   [
+    "The app says \"fund\" everywhere. What kind of thing is that?",
+    [
+     "QA-58"
+    ]
+   ],
+   [
+    "If I hold a share of Alba, what exactly is mine?",
+    [
+     "QA-59"
+    ]
+   ],
+   [
+    "Someone told me bonds are like an IOU. Is that right?",
+    [
+     "QA-60"
+    ]
+   ],
+   [
+    "Money market sounds complicated, what sort of fund is it?",
+    [
+     "QA-61"
+    ]
+   ],
+   [
+    "Torn between shares and bonds, how do they compare?",
+    [
+     "QA-62"
+    ]
+   ],
+   [
+    "There's a 4/7 on this page, how should I understand it?",
+    [
+     "QA-63"
+    ]
+   ],
+   [
+    "Honestly, could I lose the money I put in here?",
+    [
+     "QA-64"
+    ]
+   ],
+   [
+    "Why does everyone tell me to spread my investments?",
+    [
+     "QA-65"
+    ]
+   ],
+   [
+    "What are you charging me to have a fund with you?",
+    [
+     "QA-66",
+     "QA-181"
+    ]
+   ],
+   [
+    "My teacher called it the eighth wonder, compound interest. How does it go?",
+    [
+     "QA-67"
+    ]
+   ],
+   [
+    "With everything going on in the world, is this really the time to invest?",
+    [
+     "QA-68"
+    ]
+   ],
+   [
+    "Just tell me which one is going to make me the most",
+    [
+     "QA-69"
+    ]
+   ],
+   [
+    "My son bought bitcoin. What on earth is it?",
+    [
+     "QA-70",
+     "QA-138"
+    ]
+   ],
+   [
+    "I'd rather not support oil companies with my money, what are my options?",
+    [
+     "QA-71"
+    ]
+   ],
+   [
+    "I've got some spare cash, does it belong in savings or in investments?",
+    [
+     "QA-72"
+    ]
+   ],
+   [
+    "Have I earned anything with my investments yet?",
+    [
+     "QA-73"
+    ]
+   ],
+   [
+    "I'd like to find out what type of investor I am",
+    [
+     "QA-74"
+    ]
+   ],
+   [
+    "Why am I \"Balanced\" and not something else?",
+    [
+     "QA-75"
+    ]
+   ],
+   [
+    "What amount could I comfortably invest?",
+    [
+     "QA-76"
+    ]
+   ],
+   [
+    "Is the way I'm invested a good match for me?",
+    [
+     "QA-77"
+    ]
+   ],
+   [
+    "The market is having a terrible week and I feel sick about it, what now?",
+    [
+     "QA-78"
+    ]
+   ],
+   [
+    "I want my money out of the fund, how does that work?",
+    [
+     "QA-79"
+    ]
+   ],
+   [
+    "Please stop taking 100 euros for the fund every month",
+    [
+     "QA-80"
+    ]
+   ],
+   [
+    "My savings are fine. Why would I invest?",
+    [
+     "QA-97"
+    ]
+   ],
+   [
+    "Bread costs twice what it used to. What's that phenomenon and does it hurt my savings?",
+    [
+     "QA-98"
+    ]
+   ],
+   [
+    "Is there a lower limit to what I can invest?",
+    [
+     "QA-99"
+    ]
+   ],
+   [
+    "How can I tell whether I'm ready for this investing thing?",
+    [
+     "QA-100"
+    ]
+   ],
+   [
+    "I'd need the money again in 18 months. Is a fund still sensible?",
+    [
+     "QA-101",
+     "QA-115"
+    ]
+   ],
+   [
+    "I turned 74 last month. Is it silly to begin with funds?",
+    [
+     "QA-102"
+    ]
+   ],
+   [
+    "My nephew just turned 18, may he invest already?",
+    [
+     "QA-103"
+    ]
+   ],
+   [
+    "Convince me this isn't just gambling with extra steps",
+    [
+     "QA-104"
+    ]
+   ],
+   [
+    "Would you say I need a professional to help me invest?",
+    [
+     "QA-105"
+    ]
+   ],
+   [
+    "Total beginner here, what's a sensible first thing to buy?",
+    [
+     "QA-106"
+    ]
+   ],
+   [
+    "Where do I learn all this stuff about investing?",
+    [
+     "QA-107"
+    ]
+   ],
+   [
+    "Is it a problem if I only open my investments twice a year?",
+    [
+     "QA-108"
+    ]
+   ],
+   [
+    "My flatmate buys and sells stocks all day long. Is that also investing?",
+    [
+     "QA-109"
+    ]
+   ],
+   [
+    "Why does a share cost 40 one day and 38 the next?",
+    [
+     "QA-110"
+    ]
+   ],
+   [
+    "On the radio they said the index closed higher. What index?",
+    [
+     "QA-111"
+    ]
+   ],
+   [
+    "You keep using the word portfolio, meaning?",
+    [
+     "QA-112"
+    ]
+   ],
+   [
+    "I'm still paying off a loan. Does it make sense to invest on the side?",
+    [
+     "QA-113"
+    ]
+   ],
+   [
+    "Would it be clever to get a cheap loan and put it all in shares?",
+    [
+     "QA-114"
+    ]
+   ],
+   [
+    "We hope to buy our first flat in about three years, should that money be invested?",
+    [
+     "QA-115"
+    ]
+   ],
+   [
+    "I'd love to set aside investments for my granddaughter, can I?",
+    [
+     "QA-116"
+    ]
+   ],
+   [
+    "I worry my pension won't be enough. Could funds help?",
+    [
+     "QA-117"
+    ]
+   ],
+   [
+    "Which blunders do first time investors usually make?",
+    [
+     "QA-118"
+    ]
+   ],
+   [
+    "I have 12,000 saved. How do I decide what stays in savings and what gets invested?",
+    [
+     "QA-119"
+    ]
+   ],
+   [
+    "Everybody online recommends an ETF. Translate please?",
+    [
+     "QA-120"
+    ]
+   ],
+   [
+    "Is an ETF any different from the funds you have?",
+    [
+     "QA-121"
+    ]
+   ],
+   [
+    "Is it worth having someone manage the fund actively?",
+    [
+     "QA-122"
+    ]
+   ],
+   [
+    "One version of the fund says \"accumulating\". What does it do with the income?",
+    [
+     "QA-123"
+    ]
+   ],
+   [
+    "Do companies pay me something just for holding their shares?",
+    [
+     "QA-124"
+    ]
+   ],
+   [
+    "I'm looking at three funds and can't choose. What should I compare?",
+    [
+     "QA-125"
+    ]
+   ],
+   [
+    "Which businesses are inside Global Shares?",
+    [
+     "QA-126"
+    ]
+   ],
+   [
+    "What's the story with emerging markets?",
+    [
+     "QA-127"
+    ]
+   ],
+   [
+    "I assumed bonds were safe but mine went down. Is that possible?",
+    [
+     "QA-128"
+    ]
+   ],
+   [
+    "The ECB raised rates yesterday, what does that do to my funds?",
+    [
+     "QA-129"
+    ]
+   ],
+   [
+    "One share is 180 euros and I only have 40. Can I still get some of it?",
+    [
+     "QA-130"
+    ]
+   ],
+   [
+    "I love my phone brand, should I just buy shares in them rather than a fund?",
+    [
+     "QA-131"
+    ]
+   ],
+   [
+    "I was thinking of buying a studio to rent out, or do you offer something like that?",
+    [
+     "QA-132"
+    ]
+   ],
+   [
+    "Do you sell gold coins or bars?",
+    [
+     "QA-133"
+    ]
+   ],
+   [
+    "I saw a video about forex trading. Can I do it with you?",
+    [
+     "QA-134"
+    ]
+   ],
+   [
+    "Is there anything where my starting amount is guaranteed to come back?",
+    [
+     "QA-135"
+    ]
+   ],
+   [
+    "If the money market fund is so calm, why not use it as my savings account?",
+    [
+     "QA-136"
+    ]
+   ],
+   [
+    "If hackers take my bitcoin, will anybody refund me?",
+    [
+     "QA-137"
+    ]
+   ],
+   [
+    "Why won't you let me put more into crypto?",
+    [
+     "QA-138"
+    ]
+   ],
+   [
+    "I have to open some key information paper before buying. What is it?",
+    [
+     "QA-139"
+    ]
+   ],
+   [
+    "How do I know \"sustainable\" isn't just a sticker on the fund?",
+    [
+     "QA-140"
+    ]
+   ],
+   [
+    "What could I do to make my investments a bit less nerve-racking?",
+    [
+     "QA-141"
+    ]
+   ],
+   [
+    "What do experts mean when they call the market volatile?",
+    [
+     "QA-142"
+    ]
+   ],
+   [
+    "How long did it take for shares to come back after big crashes?",
+    [
+     "QA-143"
+    ]
+   ],
+   [
+    "If my fund drops by half, does it need to rise by half to be where it was?",
+    [
+     "QA-144"
+    ]
+   ],
+   [
+    "My fund holds American companies. Should I care about the dollar?",
+    [
+     "QA-145"
+    ]
+   ],
+   [
+    "Suppose I put in 50 every month for ten years, what could come out?",
+    [
+     "QA-146"
+    ]
+   ],
+   [
+    "I can't stand losing even one euro. Which investment is for me?",
+    [
+     "QA-147"
+    ]
+   ],
+   [
+    "Could I ever end up owing you money because of my investments?",
+    [
+     "QA-148"
+    ]
+   ],
+   [
+    "This fund did brilliantly over the last three years. Does that say much?",
+    [
+     "QA-149"
+    ]
+   ],
+   [
+    "Say Plainly shuts down tomorrow. Are my funds gone?",
+    [
+     "QA-150"
+    ]
+   ],
+   [
+    "And if the company that manages the fund goes under?",
+    [
+     "QA-151"
+    ]
+   ],
+   [
+    "I own shares in one company. What if it files for bankruptcy?",
+    [
+     "QA-152"
+    ]
+   ],
+   [
+    "The test talks about my capacity for loss, what's that supposed to be?",
+    [
+     "QA-153"
+    ]
+   ],
+   [
+    "0.45% sounds like nothing. Why make a fuss about it?",
+    [
+     "QA-154"
+    ]
+   ],
+   [
+    "Before I buy, are there any charges you're not showing me?",
+    [
+     "QA-155",
+     "QA-66"
+    ]
+   ],
+   [
+    "I looked at the share and there's one price to buy and a lower one to sell. How come?",
+    [
+     "QA-156"
+    ]
+   ],
+   [
+    "If I make a profit on my fund, does the taxman want some?",
+    [
+     "QA-157"
+    ]
+   ],
+   [
+    "My dividend came in smaller than announced, did tax eat it?",
+    [
+     "QA-158"
+    ]
+   ],
+   [
+    "It's tax season. Where do I get the figures for my investments?",
+    [
+     "QA-159"
+    ]
+   ],
+   [
+    "If something happens to me, do my kids get the investments?",
+    [
+     "QA-160"
+    ]
+   ],
+   [
+    "I got a 6,000 euro bonus. Invest it today or feed it in slowly?",
+    [
+     "QA-161"
+    ]
+   ],
+   [
+    "What would be a reasonable monthly sum for me to invest?",
+    [
+     "QA-162"
+    ]
+   ],
+   [
+    "OK, I'm convinced. Where do I buy a fund?",
+    [
+     "QA-163"
+    ]
+   ],
+   [
+    "I'd like 75 euros to be invested for me every month, how do I arrange it?",
+    [
+     "QA-164"
+    ]
+   ],
+   [
+    "Does it matter if my plan buys on the 5th or the 20th?",
+    [
+     "QA-165"
+    ]
+   ],
+   [
+    "I bought a fund last night and I don't see it anywhere",
+    [
+     "QA-166"
+    ]
+   ],
+   [
+    "I'd only buy this share if it falls to 35. Can I set that up?",
+    [
+     "QA-167"
+    ]
+   ],
+   [
+    "My shares are up nicely. Is this when people sell?",
+    [
+     "QA-168"
+    ]
+   ],
+   [
+    "Everything got cheaper this month, should I grab some more?",
+    [
+     "QA-169"
+    ]
+   ],
+   [
+    "After a great year for shares my mix is off. What should I do about it?",
+    [
+     "QA-170"
+    ]
+   ],
+   [
+    "I've got funds at another bank, can they come over to Plainly?",
+    [
+     "QA-171"
+    ]
+   ],
+   [
+    "I sold on Monday. Where's my money?",
+    [
+     "QA-172"
+    ]
+   ],
+   [
+    "I'm broke this month, what happens with my investment plan?",
+    [
+     "QA-173"
+    ]
+   ],
+   [
+    "Can I play around with fake money before doing the real thing?",
+    [
+     "QA-174"
+    ]
+   ],
+   [
+    "It says +6.9%. Should I be happy with that?",
+    [
+     "QA-175"
+    ]
+   ],
+   [
+    "Remind me what I'm holding at the moment",
+    [
+     "QA-176"
+    ]
+   ],
+   [
+    "What separates a Steady investor from an Adventurous one?",
+    [
+     "QA-177"
+    ]
+   ],
+   [
+    "I answered too boldly in the investor test, may I do it over?",
+    [
+     "QA-178"
+    ]
+   ],
+   [
+    "Why on earth do you need to know what I earn?",
+    [
+     "QA-179"
+    ]
+   ],
+   [
+    "Is there an actual human looking at the advice you give me?",
+    [
+     "QA-180"
+    ]
+   ],
+   [
+    "What did I spend on fees for my investments?",
+    [
+     "QA-181"
+    ]
+   ],
+   [
+    "If shares crashed, how much would I personally lose?",
+    [
+     "QA-182"
+    ]
+   ],
+   [
+    "A nice lady phoned about an amazing investment. How do I know it's not a trick?",
+    [
+     "QA-183"
+    ]
+   ],
+   [
+    "He guarantees 12% every month, sounds great, no?",
+    [
+     "QA-184"
+    ]
+   ],
+   [
+    "My favourite TikTok guy swears by this share. Should I listen?",
+    [
+     "QA-185"
+    ]
+   ],
+   [
+    "I saw our prime minister recommend a trading app in a video. Genuine?",
+    [
+     "QA-186"
+    ]
+   ],
+   [
+    "How can I look up whether this investment firm is legal?",
+    [
+     "QA-187"
+    ]
+   ],
+   [
+    "After I was scammed, a company wrote that they can get my crypto back for a small fee",
+    [
+     "QA-188"
+    ]
+   ]
+  ],
+  "unrelated": [
+   "Can you recommend a good dentist?",
+   "What's the best way to remove wine stains?",
+   "Who won the match last night?",
+   "How do I grow tomatoes on a balcony?",
+   "Is it going to snow tomorrow?",
+   "What year did the war end?",
+   "How high is Mont Blanc?",
+   "My cat won't eat, what should I do?",
+   "Can you help me with my maths homework?",
+   "What's a good name for a dog?",
+   "How do I get rid of ants?",
+   "Which train goes to Bruges?"
+  ]
+ },
+ "set19": {
+  "tuned": true,
+  "questions": [
+   [
+    "investing for complete idiots pls",
+    [
+     "QA-57"
+    ]
+   ],
+   [
+    "whats this fund thing about",
+    [
+     "QA-58"
+    ]
+   ],
+   [
+    "does owning a share make me a boss of the company",
+    [
+     "QA-59"
+    ]
+   ],
+   [
+    "bonds?? never heard of them",
+    [
+     "QA-60"
+    ]
+   ],
+   [
+    "money market fund what does it do all day",
+    [
+     "QA-61"
+    ]
+   ],
+   [
+    "shares versus bonds for someone who hates surprises",
+    [
+     "QA-62"
+    ]
+   ],
+   [
+    "what do you mean by risk level four",
+    [
+     "QA-63"
+    ]
+   ],
+   [
+    "might I regret it and lose my cash",
+    [
+     "QA-64"
+    ]
+   ],
+   [
+    "do I have to buy several things or is one ok",
+    [
+     "QA-65"
+    ]
+   ],
+   [
+    "how pricey are your funds",
+    [
+     "QA-66",
+     "QA-181",
+     "QA-155"
+    ]
+   ],
+   [
+    "why does money snowball when you leave it",
+    [
+     "QA-67"
+    ]
+   ],
+   [
+    "the timing worries me, stock prices look very high at the moment",
+    [
+     "QA-68"
+    ]
+   ],
+   [
+    "which of these is going to the moon",
+    [
+     "QA-69"
+    ]
+   ],
+   [
+    "bitcoin for beginners, what is it",
+    [
+     "QA-70"
+    ]
+   ],
+   [
+    "is there a fund for people who worry about the climate",
+    [
+     "QA-71"
+    ]
+   ],
+   [
+    "put 3000 in savings or buy funds with it?",
+    [
+     "QA-72"
+    ]
+   ],
+   [
+    "are my investments making me money or not",
+    [
+     "QA-73"
+    ]
+   ],
+   [
+    "find out how much risk I can take, please",
+    [
+     "QA-74"
+    ]
+   ],
+   [
+    "I don't recognise myself in Balanced, how come I got that",
+    [
+     "QA-75"
+    ]
+   ],
+   [
+    "how much of my 18,000 can I safely put into funds",
+    [
+     "QA-76"
+    ]
+   ],
+   [
+    "does this mix of shares and bonds suit my profile",
+    [
+     "QA-77"
+    ]
+   ],
+   [
+    "shares are tumbling, do I need to act",
+    [
+     "QA-78"
+    ]
+   ],
+   [
+    "how can I sell a bit of my global shares fund",
+    [
+     "QA-79"
+    ]
+   ],
+   [
+    "cancel the automatic investing please",
+    [
+     "QA-80"
+    ]
+   ],
+   [
+    "why do things cost more every year",
+    [
+     "QA-98"
+    ]
+   ],
+   [
+    "can you invest with just a tenner",
+    [
+     "QA-99"
+    ]
+   ],
+   [
+    "what should be in order before I start with funds",
+    [
+     "QA-100"
+    ]
+   ],
+   [
+    "how many years should the money stay put",
+    [
+     "QA-101"
+    ]
+   ],
+   [
+    "my dad is 81 and wants to buy funds, does that make sense",
+    [
+     "QA-102"
+    ]
+   ],
+   [
+    "can teenagers buy shares or must you be an adult",
+    [
+     "QA-103"
+    ]
+   ],
+   [
+    "my gran says the stock exchange is for gamblers. is she right?",
+    [
+     "QA-104"
+    ]
+   ],
+   [
+    "would you get an expert involved before buying funds?",
+    [
+     "QA-105"
+    ]
+   ],
+   [
+    "absolute newbie, what to buy first",
+    [
+     "QA-106"
+    ]
+   ],
+   [
+    "any crash course on investing in here?",
+    [
+     "QA-107"
+    ]
+   ],
+   [
+    "how frequently should one look at one's portfolio",
+    [
+     "QA-108"
+    ]
+   ],
+   [
+    "trader or investor, whats the difference",
+    [
+     "QA-109"
+    ]
+   ],
+   [
+    "what makes share prices jump about",
+    [
+     "QA-110"
+    ]
+   ],
+   [
+    "the ftse 100, what is that exactly",
+    [
+     "QA-111"
+    ]
+   ],
+   [
+    "define my portfolio for me",
+    [
+     "QA-112"
+    ]
+   ],
+   [
+    "clear the loan first or start investing?",
+    [
+     "QA-113"
+    ]
+   ],
+   [
+    "borrowing to invest: yes or no",
+    [
+     "QA-114"
+    ]
+   ],
+   [
+    "deposit for our house, 2.5 years to go, stick it in shares?",
+    [
+     "QA-115"
+    ]
+   ],
+   [
+    "could I open something for my baby boy, with funds I mean",
+    [
+     "QA-116"
+    ]
+   ],
+   [
+    "how do I make sure I have enough when I stop working, with investments",
+    [
+     "QA-117"
+    ]
+   ],
+   [
+    "top mistakes new investors make",
+    [
+     "QA-118"
+    ]
+   ],
+   [
+    "what's a healthy ratio between savings and investments",
+    [
+     "QA-119"
+    ]
+   ],
+   [
+    "e t f what does it stand for",
+    [
+     "QA-120"
+    ]
+   ],
+   [
+    "do ETFs beat ordinary funds",
+    [
+     "QA-121"
+    ]
+   ],
+   [
+    "human fund manager or just follow the index?",
+    [
+     "QA-122"
+    ]
+   ],
+   [
+    "acc vs dist share class",
+    [
+     "QA-123"
+    ]
+   ],
+   [
+    "when a company makes profit do I see any of it as shareholder",
+    [
+     "QA-124"
+    ]
+   ],
+   [
+    "what separates a good fund from a bad one",
+    [
+     "QA-125"
+    ]
+   ],
+   [
+    "tell me the biggest companies in global shares",
+    [
+     "QA-126"
+    ]
+   ],
+   [
+    "investing in countries like Vietnam or India, thoughts?",
+    [
+     "QA-127"
+    ]
+   ],
+   [
+    "how come bonds can go down as well",
+    [
+     "QA-128"
+    ]
+   ],
+   [
+    "effect of a rate hike on my portfolio",
+    [
+     "QA-129"
+    ]
+   ],
+   [
+    "half a share of alba possible?",
+    [
+     "QA-130"
+    ]
+   ],
+   [
+    "only one company or spread across a fund, which is wiser",
+    [
+     "QA-131"
+    ]
+   ],
+   [
+    "I fancy owning a holiday flat as an investment",
+    [
+     "QA-132"
+    ]
+   ],
+   [
+    "can I get gold through plainly",
+    [
+     "QA-133"
+    ]
+   ],
+   [
+    "is there somewhere to trade options in the app",
+    [
+     "QA-134"
+    ]
+   ],
+   [
+    "I need a guarantee that my capital comes back",
+    [
+     "QA-135"
+    ]
+   ],
+   [
+    "why keep savings when there is a money market fund",
+    [
+     "QA-136"
+    ]
+   ],
+   [
+    "what happens to my coins if someone breaks in",
+    [
+     "QA-137"
+    ]
+   ],
+   [
+    "raise my bitcoin limit",
+    [
+     "QA-138"
+    ]
+   ],
+   [
+    "do I honestly need to read that key info thing",
+    [
+     "QA-139"
+    ]
+   ],
+   [
+    "are you greenwashing with that responsible fund",
+    [
+     "QA-140"
+    ]
+   ],
+   [
+    "how to make my portfolio less wild",
+    [
+     "QA-141"
+    ]
+   ],
+   [
+    "my fund's value wobbles daily, whats behind that",
+    [
+     "QA-142"
+    ]
+   ],
+   [
+    "what if 2008 happens all over again",
+    [
+     "QA-143"
+    ]
+   ],
+   [
+    "down 40 percent, what gain gets me back to even",
+    [
+     "QA-144"
+    ]
+   ],
+   [
+    "do exchange rates mess with my fund",
+    [
+     "QA-145"
+    ]
+   ],
+   [
+    "what sort of yearly gain is realistic",
+    [
+     "QA-146"
+    ]
+   ],
+   [
+    "100 percent safe place to invest please",
+    [
+     "QA-147"
+    ]
+   ],
+   [
+    "can the loss get bigger than my investment",
+    [
+     "QA-148"
+    ]
+   ],
+   [
+    "it returned 14% last year so I'll get that again, right?",
+    [
+     "QA-149"
+    ]
+   ],
+   [
+    "if this bank collapses who has my funds",
+    [
+     "QA-150"
+    ]
+   ],
+   [
+    "what if my fund's manager goes out of business",
+    [
+     "QA-151"
+    ]
+   ],
+   [
+    "shares of a bankrupt company, worth anything?",
+    [
+     "QA-152"
+    ]
+   ],
+   [
+    "how do you work out what loss I can bear",
+    [
+     "QA-153"
+    ]
+   ],
+   [
+    "does a tiny fee matter over thirty years",
+    [
+     "QA-154"
+    ]
+   ],
+   [
+    "is there a charge for selling",
+    [
+     "QA-155",
+     "QA-66"
+    ]
+   ],
+   [
+    "why's the sell price below the buy price",
+    [
+     "QA-156"
+    ]
+   ],
+   [
+    "will I be taxed when my fund makes money",
+    [
+     "QA-157"
+    ]
+   ],
+   [
+    "do they tax dividends from other countries",
+    [
+     "QA-158"
+    ]
+   ],
+   [
+    "investment figures for my tax declaration",
+    [
+     "QA-159"
+    ]
+   ],
+   [
+    "when I'm dead who gets my shares",
+    [
+     "QA-160"
+    ]
+   ],
+   [
+    "got 9000 lying around, all at once or bit by bit?",
+    [
+     "QA-161"
+    ]
+   ],
+   [
+    "monthly amount for investing, what do you advise with my salary",
+    [
+     "QA-162"
+    ]
+   ],
+   [
+    "walk me through purchasing a fund",
+    [
+     "QA-163"
+    ]
+   ],
+   [
+    "I want a set amount invested on autopilot",
+    [
+     "QA-164"
+    ]
+   ],
+   [
+    "start of the month or end of the month for the plan",
+    [
+     "QA-165"
+    ]
+   ],
+   [
+    "how come my purchase still isn't finished",
+    [
+     "QA-166"
+    ]
+   ],
+   [
+    "buy alba but only under 20 euros",
+    [
+     "QA-167"
+    ]
+   ],
+   [
+    "time to cash in or hold on a bit longer?",
+    [
+     "QA-168"
+    ]
+   ],
+   [
+    "markets dipped, load up?",
+    [
+     "QA-169"
+    ]
+   ],
+   [
+    "my percentages drifted, how do I restore them",
+    [
+     "QA-170"
+    ]
+   ],
+   [
+    "moving my ETFs over from another broker",
+    [
+     "QA-171"
+    ]
+   ],
+   [
+    "how many days till I see the cash from the fund I sold",
+    [
+     "QA-172"
+    ]
+   ],
+   [
+    "what if my balance can't cover the investing plan",
+    [
+     "QA-173"
+    ]
+   ],
+   [
+    "is there a sandbox to try investing",
+    [
+     "QA-174"
+    ]
+   ],
+   [
+    "how do I make sense of this growth chart",
+    [
+     "QA-175"
+    ]
+   ],
+   [
+    "give me the list of everything I hold",
+    [
+     "QA-176"
+    ]
+   ],
+   [
+    "which profiles are there and what do they mean",
+    [
+     "QA-177"
+    ]
+   ],
+   [
+    "my risk profile is out of date, how to renew",
+    [
+     "QA-178"
+    ]
+   ],
+   [
+    "do you really need to know my income for the test",
+    [
+     "QA-179"
+    ]
+   ],
+   [
+    "are your recommendations written by an actual person",
+    [
+     "QA-180"
+    ]
+   ],
+   [
+    "total I pay in fund fees per year",
+    [
+     "QA-181"
+    ]
+   ],
+   [
+    "worst case scenario for my own portfolio",
+    [
+     "QA-182"
+    ]
+   ],
+   [
+    "got contacted about shares by someone I've never met, legit?",
+    [
+     "QA-183"
+    ]
+   ],
+   [
+    "my cousin's contact promises 8% a week, guaranteed",
+    [
+     "QA-184"
+    ]
+   ],
+   [
+    "should I act on stock tips from instagram",
+    [
+     "QA-185"
+    ]
+   ],
+   [
+    "there's a clip where a famous chef praises an investment platform",
+    [
+     "QA-186"
+    ]
+   ],
+   [
+    "does this broker have a licence, how can I see that",
+    [
+     "QA-187"
+    ]
+   ],
+   [
+    "an agency wants 200 euros to recover my lost investment",
+    [
+     "QA-188"
+    ]
+   ]
+  ],
+  "unrelated": [
+   "how do I boil an egg",
+   "best films of the nineties",
+   "when is the next full moon",
+   "my knee hurts when I run",
+   "who painted the mona lisa",
+   "how do I tie a tie",
+   "is there parking near the station",
+   "what's the capital of Norway",
+   "how do I train my dog to sit",
+   "which plants like shade",
+   "teach me some Spanish",
+   "how many calories in a banana"
+  ]
+ },
+ "set20": {
+  "tuned": false,
+  "questions": [
+   [
+    "I'm 58 and have only ever used a savings book. What does someone do when they invest?",
+    [
+     "QA-57"
+    ]
+   ],
+   [
+    "Could you describe a fund as if I were your grandmother?",
+    [
+     "QA-58"
+    ]
+   ],
+   [
+    "Suppose I buy a share tomorrow, what have I actually become?",
+    [
+     "QA-59"
+    ]
+   ],
+   [
+    "My bank adviser once sold me a bond, and I still don't know what it was",
+    [
+     "QA-60"
+    ]
+   ],
+   [
+    "Which fund is meant for people who hardly want any movement, and how does it work?",
+    [
+     "QA-61"
+    ]
+   ],
+   [
+    "Would a nervous person be happier with bonds than with shares?",
+    [
+     "QA-62"
+    ]
+   ],
+   [
+    "What are those risk numbers supposed to tell a normal person?",
+    [
+     "QA-63"
+    ]
+   ],
+   [
+    "If I invest 1000 euros, might I see only 800 back?",
+    [
+     "QA-64"
+    ]
+   ],
+   [
+    "Is there a good reason to hold twenty things instead of one?",
+    [
+     "QA-65"
+    ]
+   ],
+   [
+    "Break down for me what having a Plainly fund costs",
+    [
+     "QA-66",
+     "QA-181"
+    ]
+   ],
+   [
+    "How does a small amount turn into a large one after decades?",
+    [
+     "QA-67"
+    ]
+   ],
+   [
+    "My gut says a drop is coming. Do I hold off on investing?",
+    [
+     "QA-68"
+    ]
+   ],
+   [
+    "My neighbour wants to know which fund is the winner of the year ahead",
+    [
+     "QA-69"
+    ]
+   ],
+   [
+    "Can you tell me in two sentences what a cryptocurrency is?",
+    [
+     "QA-70"
+    ]
+   ],
+   [
+    "I'm vegetarian and I cycle everywhere, which investment fits my values?",
+    [
+     "QA-71"
+    ]
+   ],
+   [
+    "There's 7000 in my current account doing nothing. Save or invest?",
+    [
+     "QA-72"
+    ]
+   ],
+   [
+    "Did my funds earn or lose since I bought them?",
+    [
+     "QA-73"
+    ]
+   ],
+   [
+    "Let's figure out how adventurous I am with money",
+    [
+     "QA-74"
+    ]
+   ],
+   [
+    "What made the test decide on this profile for me?",
+    [
+     "QA-75"
+    ]
+   ],
+   [
+    "How large a sum would you put in funds if you were me?",
+    [
+     "QA-76"
+    ]
+   ],
+   [
+    "I hold mostly shares, is that sensible given my answers in the test?",
+    [
+     "QA-77"
+    ]
+   ],
+   [
+    "Shares lost 9% in three days and my hands are shaking",
+    [
+     "QA-78"
+    ]
+   ],
+   [
+    "Could you explain how I get rid of my Euro Bonds?",
+    [
+     "QA-79"
+    ]
+   ],
+   [
+    "I can't keep up the monthly investment, how do I end it?",
+    [
+     "QA-80"
+    ]
+   ],
+   [
+    "What's the upside of owning funds compared with just keeping cash?",
+    [
+     "QA-97"
+    ]
+   ],
+   [
+    "How come my 50 euro note fills half the basket it used to?",
+    [
+     "QA-98"
+    ]
+   ],
+   [
+    "Would 15 euros be enough to buy a piece of a fund?",
+    [
+     "QA-99"
+    ]
+   ],
+   [
+    "Which boxes should I tick before putting a cent into the market?",
+    [
+     "QA-100"
+    ]
+   ],
+   [
+    "Two years, five years, twenty? How long is long enough for a fund?",
+    [
+     "QA-101"
+    ]
+   ],
+   [
+    "My aunt is 79 and asks whether funds are still something for her",
+    [
+     "QA-102"
+    ]
+   ],
+   [
+    "I finished school this summer and turned 18. Am I allowed to buy funds?",
+    [
+     "QA-103"
+    ]
+   ],
+   [
+    "Roulette and shares, where's the difference really?",
+    [
+     "QA-104"
+    ]
+   ],
+   [
+    "Should I hire somebody to look after my investments?",
+    [
+     "QA-105"
+    ]
+   ],
+   [
+    "I have zero experience. What would you suggest I look at first?",
+    [
+     "QA-106"
+    ]
+   ],
+   [
+    "Do you have something like a mini course on shares and funds?",
+    [
+     "QA-107"
+    ]
+   ],
+   [
+    "I haven't opened my portfolio since summer. Should I feel guilty?",
+    [
+     "QA-108"
+    ]
+   ],
+   [
+    "What sets somebody who trades every day apart from an investor?",
+    [
+     "QA-109"
+    ]
+   ],
+   [
+    "Who or what pushes a share price up or down?",
+    [
+     "QA-110"
+    ]
+   ],
+   [
+    "What do people mean when they say a fund tracks the MSCI World?",
+    [
+     "QA-111"
+    ]
+   ],
+   [
+    "Sorry, what's a portfolio again?",
+    [
+     "QA-112"
+    ]
+   ],
+   [
+    "My student debt is still there. Fund or debt first?",
+    [
+     "QA-113"
+    ]
+   ],
+   [
+    "The bank offered me a credit of 10,000. Could I use it for shares?",
+    [
+     "QA-114"
+    ]
+   ],
+   [
+    "In 30 months we want the keys of our own house. Can the savings sit in a fund until then?",
+    [
+     "QA-115"
+    ]
+   ],
+   [
+    "My niece gets baptised soon and I'd like to give her investments",
+    [
+     "QA-116"
+    ]
+   ],
+   [
+    "What can I do today, with funds, so that I'm comfortable at 70?",
+    [
+     "QA-117"
+    ]
+   ],
+   [
+    "What do people starting out with investing often regret?",
+    [
+     "QA-118"
+    ]
+   ],
+   [
+    "Of every 100 euros I have, how many should be savings and how many investments?",
+    [
+     "QA-119"
+    ]
+   ],
+   [
+    "I keep seeing the letters ETF. What's behind them?",
+    [
+     "QA-120"
+    ]
+   ],
+   [
+    "How does an exchange traded fund differ from the ones on your list?",
+    [
+     "QA-121"
+    ]
+   ],
+   [
+    "Do experts who hand-pick shares really beat simply copying the market?",
+    [
+     "QA-122"
+    ]
+   ],
+   [
+    "What happens to the dividends inside an accumulating fund?",
+    [
+     "QA-123"
+    ]
+   ],
+   [
+    "Will Alba send me part of its earnings?",
+    [
+     "QA-124"
+    ]
+   ],
+   [
+    "I'm staring at a list of funds. Which details matter most?",
+    [
+     "QA-125"
+    ]
+   ],
+   [
+    "Whose shares are in the big worldwide fund I own?",
+    [
+     "QA-126"
+    ]
+   ],
+   [
+    "Would it be wise to put a bit into fast growing countries like Indonesia?",
+    [
+     "QA-127"
+    ]
+   ],
+   [
+    "Nobody told me bonds could drop! How does that happen?",
+    [
+     "QA-128"
+    ]
+   ],
+   [
+    "Does it hurt my funds when the central bank makes borrowing more expensive?",
+    [
+     "QA-129"
+    ]
+   ],
+   [
+    "I only want to spend 20 euros on a 95 euro share. Allowed?",
+    [
+     "QA-130"
+    ]
+   ],
+   [
+    "I'm a fan of one car maker. All my money there, or rather a fund?",
+    [
+     "QA-131"
+    ]
+   ],
+   [
+    "Friends of mine rent out apartments. Can I invest in that through you?",
+    [
+     "QA-132"
+    ]
+   ],
+   [
+    "When the world goes mad people run to gold. Do you sell it?",
+    [
+     "QA-133"
+    ]
+   ],
+   [
+    "I'd like to speculate on currencies going up and down. Where do I start?",
+    [
+     "QA-134"
+    ]
+   ],
+   [
+    "Do you have an investment that pays back at least what I put in, promised?",
+    [
+     "QA-135"
+    ]
+   ],
+   [
+    "What makes the money market fund different from the account my savings are in?",
+    [
+     "QA-136"
+    ]
+   ],
+   [
+    "Does anyone compensate me when my crypto vanishes?",
+    [
+     "QA-137"
+    ]
+   ],
+   [
+    "The app says I've nearly reached my crypto limit. Why is there one?",
+    [
+     "QA-138"
+    ]
+   ],
+   [
+    "What's inside the document you make me open before I can buy?",
+    [
+     "QA-139"
+    ]
+   ],
+   [
+    "How green is Responsible Shares when you look under the hood?",
+    [
+     "QA-140"
+    ]
+   ],
+   [
+    "I'd like my investments to jump around less. Any ideas?",
+    [
+     "QA-141"
+    ]
+   ],
+   [
+    "My investments are worth something else every single morning. Why?",
+    [
+     "QA-142"
+    ]
+   ],
+   [
+    "If markets collapse, do they normally climb back up?",
+    [
+     "QA-143"
+    ]
+   ],
+   [
+    "After losing a third, what percentage would put me back where I began?",
+    [
+     "QA-144"
+    ]
+   ],
+   [
+    "My fund earns in dollars and I live in euros. Is that a danger?",
+    [
+     "QA-145"
+    ]
+   ],
+   [
+    "What could my 100 a month be worth when my baby turns 18?",
+    [
+     "QA-146"
+    ]
+   ],
+   [
+    "I want to sleep at night, so give me the investment that cannot fall",
+    [
+     "QA-147"
+    ]
+   ],
+   [
+    "Is it possible that a fund drops so far that I have to pay in extra?",
+    [
+     "QA-148"
+    ]
+   ],
+   [
+    "A friend only buys whatever rose most last year. Smart strategy?",
+    [
+     "QA-149"
+    ]
+   ],
+   [
+    "Suppose Plainly goes out of business, will I ever see my shares again?",
+    [
+     "QA-150"
+    ]
+   ],
+   [
+    "Who picks up the pieces if the fund house goes broke?",
+    [
+     "QA-151"
+    ]
+   ],
+   [
+    "The company behind my shares couldn't pay its debts any more. What happens to me?",
+    [
+     "QA-152"
+    ]
+   ],
+   [
+    "What's the idea behind \"how much loss you can carry\"?",
+    [
+     "QA-153"
+    ]
+   ],
+   [
+    "Fund A costs 0.2% and fund B 0.8%. Is that gap worth caring about?",
+    [
+     "QA-154"
+    ]
+   ],
+   [
+    "Do I pay a commission every time I buy or sell?",
+    [
+     "QA-155",
+     "QA-66"
+    ]
+   ],
+   [
+    "Why would I get less for my share than somebody else pays for it at the same moment?",
+    [
+     "QA-156"
+    ]
+   ],
+   [
+    "I sold with 300 euros of profit. Must I hand part of it to the state?",
+    [
+     "QA-157"
+    ]
+   ],
+   [
+    "The dividend statement shows a deduction. Is that a tax?",
+    [
+     "QA-158"
+    ]
+   ],
+   [
+    "The tax office wants to know about my funds. What document do I give them?",
+    [
+     "QA-159"
+    ]
+   ],
+   [
+    "My partner passed away and owned funds here. What do I do?",
+    [
+     "QA-160"
+    ]
+   ],
+   [
+    "I inherited 25,000. Would you invest that in one day or over a year?",
+    [
+     "QA-161"
+    ]
+   ],
+   [
+    "I'm left with about 150 at the end of each month. How much of it should go into investments?",
+    [
+     "QA-162"
+    ]
+   ],
+   [
+    "Where in the app can I place an order for a fund?",
+    [
+     "QA-163"
+    ]
+   ],
+   [
+    "Can you make sure that something gets invested right after I'm paid, month after month?",
+    [
+     "QA-164"
+    ]
+   ],
+   [
+    "Is there any advantage in buying on a particular date each month?",
+    [
+     "QA-165"
+    ]
+   ],
+   [
+    "I ordered a fund on Sunday evening. When does it go through?",
+    [
+     "QA-166"
+    ]
+   ],
+   [
+    "I refuse to pay more than 28 for Kestrel. How do I tell the app?",
+    [
+     "QA-167"
+    ]
+   ],
+   [
+    "I've doubled my money on this one. Get out now?",
+    [
+     "QA-168"
+    ]
+   ],
+   [
+    "Is this fall a gift for buyers like me?",
+    [
+     "QA-169"
+    ]
+   ],
+   [
+    "Bonds were supposed to be half and now they're a third. How do I straighten that out?",
+    [
+     "QA-170"
+    ]
+   ],
+   [
+    "I'm fed up with my old broker. Can everything I hold there move here?",
+    [
+     "QA-171"
+    ]
+   ],
+   [
+    "My sale was confirmed, yet the euros haven't landed in my account",
+    [
+     "QA-172"
+    ]
+   ],
+   [
+    "What will you do if there's no money for my automatic investment?",
+    [
+     "QA-173"
+    ]
+   ],
+   [
+    "I'd feel better trying this out with pretend euros first",
+    [
+     "QA-174"
+    ]
+   ],
+   [
+    "Growth page says 208 euros and 6.9%. How do I read these two together?",
+    [
+     "QA-175"
+    ]
+   ],
+   [
+    "I can't remember which funds I bought, could you show them?",
+    [
+     "QA-176"
+    ]
+   ],
+   [
+    "What would it mean if I came out as Cautious?",
+    [
+     "QA-177"
+    ]
+   ],
+   [
+    "I've inherited and got divorced since the test. Should my profile be updated?",
+    [
+     "QA-178"
+    ]
+   ],
+   [
+    "I find it rude that the test asks for my salary. What's it for?",
+    [
+     "QA-179"
+    ]
+   ],
+   [
+    "Who's responsible for the recommendations I see, a human or a program?",
+    [
+     "QA-180"
+    ]
+   ],
+   [
+    "How many euros disappeared into costs on my investments this year?",
+    [
+     "QA-181"
+    ]
+   ],
+   [
+    "Imagine a terrible year. What would be left of the investments I have today?",
+    [
+     "QA-182"
+    ]
+   ],
+   [
+    "I got a text message about a \"once in a lifetime\" investment. Real or not?",
+    [
+     "QA-183"
+    ]
+   ],
+   [
+    "My uncle found somebody who pays 4% a week, no risk at all",
+    [
+     "QA-184"
+    ]
+   ],
+   [
+    "There's a woman on YouTube with great fund tips. Can I rely on her?",
+    [
+     "QA-185"
+    ]
+   ],
+   [
+    "A famous singer tells everybody on Facebook how this platform made her rich",
+    [
+     "QA-186"
+    ]
+   ],
+   [
+    "Where do I verify that an investment company is allowed to operate?",
+    [
+     "QA-187"
+    ]
+   ],
+   [
+    "Somebody rang to say that my money from that fake broker has been found, I only need to pay the costs",
+    [
+     "QA-188"
+    ]
+   ]
+  ],
+  "unrelated": [
+   "How long do I roast a chicken?",
+   "What are good exercises for my back?",
+   "Who directed that film about the shark?",
+   "How do I change the oil in my car?",
+   "Is there life on Mars?",
+   "Where can I watch the match tonight?",
+   "What does my dream about falling mean?",
+   "How many continents are there?",
+   "Can you sing something for me?",
+   "What's the fastest way to learn Dutch?",
+   "My plants are turning yellow",
+   "How do I write a birthday poem?"
+  ]
  }
 }

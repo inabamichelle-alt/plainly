@@ -5,6 +5,7 @@ import { Btn, LinkBtn, Icon, TopBar, Screen, Rows, Row, H2, Field, plain, pickOn
 import { TestChat, testReply, questionNo } from './advice.jsx';
 import { ALL, STAGE, byCode, answer, suggestions, dynamic } from '../assistant.js';
 import { uid, plural } from '../lib.js';
+import { prepare } from '../match.js';
 
 // Where each prepared answer's button leads
 export const TARGET = { card: ['cards'], transactions: ['transactions'], bills: ['bills'], send: ['send'], 'scam-help': ['scam-help'], 'account-details': ['account-details'], security: ['security'], documents: ['documents'], 'personal-details': ['personal-details'], request: ['request'], home: ['home'], spending: ['spending'], 'life-changes': ['life-changes'], devices: ['devices'], 'card-pin': ['card-pin'], display: ['display'], prices: ['prices'], budget: ['budget'], 'my-account': ['my-account'], 'add-money': ['add-money'], help: ['help'], questions: ['questions'], reset: ['reset'], limits: ['limits'], complaint: ['complaint'], 'close-account': ['close-account'], 'open-account': ['prototype'], alerts: ['alerts'], privacy: ['privacy'], accessibility: ['accessibility'], 'send-abroad': ['abroad'], travel: ['trip-new'], pots: ['grow'], savings: ['savings'], 'fixed-savings': ['grow'], shared: ['shared'], young: ['young'], convert: ['convert'], decide: ['decide'], explain: ['explain'], lessons: ['lessons'], products: ['products'], 'profile-test': ['profile-test'], investments: ['invest'], recommendation: ['recommendation'], practice: ['practice'] };
@@ -20,6 +21,7 @@ export const say = (q, from) => {
 const pickCode = (code, from) => say(byCode[code].question.replace('[category]', 'groceries').replace('[shop]', 'Marché Vert'), from);
 export function Ask({ from = 'home', q, pushed }) {
   const s = S(), f = useF({ t: '', asked: '' }), chat = s.chat, test = s.invest.test, end = useRef(), input = useRef(), last = chat[chat.length - 1], hello = `Hi ${s.first}, I can help you use Plainly, understand your money and learn about investing. In this prototype my answers are prepared in advance.`;
+  useEffect(() => { const t = setTimeout(prepare, 400); return () => clearTimeout(t); }, []);
   useEffect(() => { if (q && f.asked !== q) { f.set({ asked: q }); say(q, from); } }, [q]);
   useEffect(() => { const m = document.getElementById('main'); if (chat.length && m) { const b = end.current?.previousElementSibling, me = [...(end.current?.parentElement?.querySelectorAll('.bub.me') || [])].pop(); m.scrollTop = last?.me || !me ? m.scrollHeight : Math.min(m.scrollHeight, me.offsetTop - 90); } }, [chat.length]);
   const send = (e) => { e.preventDefault(); const t = f.t.trim(); if (!t) return; if (t.length > 500) return toast('Please ask a shorter question, up to 500 characters.'); f.set({ t: '' }); if (test?.on) testReply(t, (x) => say(x, from)); else say(t, from); input.current?.focus(); };
