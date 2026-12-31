@@ -24,14 +24,14 @@ header .step{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:c
 .topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 4px}
 .pill{min-height:calc(48px*var(--tap));border-radius:30px;background:var(--lilac);padding:4px 14px 4px 5px;display:inline-flex;align-items:center;gap:8px;font-weight:700}
 .pill.back{padding-left:12px}
-.hero .pill{background:var(--white)}
+.hero .pill{background:var(--white);color:var(--ink)}
 .tools{display:flex;flex-wrap:wrap;gap:2px;margin-left:auto}
 .tool{min-width:48px;min-height:calc(52px*var(--tap));padding:4px 3px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:calc(14px*var(--fs));font-weight:600;line-height:1.2}
 .bell{position:relative;display:inline-grid}.bell i{position:absolute;top:-7px;right:-10px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--petrol);color:#fff;font:700 13px/20px "Plainly Sans",sans-serif;text-align:center}
 .ic{flex:none}
 .disc{flex:none;width:44px;height:44px;border-radius:50%;background:var(--lilac);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:16px;overflow:hidden}
 .disc.me{width:38px;height:38px;background:var(--petrol);color:#fff;font-size:15px}.disc.big{width:64px;height:64px;font-size:24px}.face svg{width:100%;height:100%}
-.hero{background:var(--lilac);margin:0 -20px;padding:16px 20px 24px;border-radius:0 0 32px 32px;display:flex;flex-direction:column;gap:18px}
+.hero{background:var(--petrol);color:#fff;margin:0 -20px;padding:16px 20px 54px;display:flex;flex-direction:column;gap:18px}
 .hero .say{font-size:calc(19px*var(--fs));font-weight:500;letter-spacing:0;line-height:1.35}
 .sum{font-size:min(calc(var(--big,50px)*(.55 + .45*var(--fs))),calc((100cqi - 82px)/(var(--n,9)*.57)));line-height:1.06;font-weight:800;letter-spacing:-1.3px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sumline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
@@ -162,3 +162,17 @@ header .step{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:c
 .otherbank{background:#fff;border:2px solid #6F7F8E;border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:8px;font-family:Georgia,"Times New Roman",serif}
 .mini-line strong,.lead strong,.amt strong{white-space:normal;overflow-wrap:anywhere}.mini-line>*,.amt{min-width:0;max-width:100%}
 .row .txt strong{hyphens:auto}
+
+/* A petrol top, and the page as a sheet over it. One number for each card, shortcuts as round buttons */
+.app .screen.hero-top{gap:0}.body{flex:1;position:relative;margin:-32px -20px -28px;padding:26px 20px 28px;border-radius:32px 32px 0 0;background:var(--ground);display:flex;flex-direction:column;gap:22px}
+.hero .hello .link{color:#fff}.hello{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px}.hello .say{flex:1 1 auto}.budgets{width:100%;text-align:left;gap:8px}.budgets .cue{color:var(--petrol);font-weight:700;text-decoration:underline;text-underline-offset:4px}.hero .card{color:var(--ink)}.hero .bell i{background:var(--coral);color:var(--ink)}.hero button:focus-visible{outline-color:#fff;box-shadow:0 0 0 2px var(--ink)}.hero .card button:focus-visible,.hero .pill:focus-visible{outline-color:var(--coral)}
+.rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(62px*var(--fs)),1fr));gap:16px 6px}.rounds.three{grid-template-columns:repeat(auto-fit,minmax(calc(86px*var(--fs)),1fr))}
+.round{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-weight:600;font-size:calc(16px*var(--fs));line-height:1.2;border-radius:16px;hyphens:auto;overflow-wrap:break-word;min-height:calc(92px*var(--tap))}.round>span:last-child{max-width:100%}
+.ball,.round .disc{flex:none;width:calc(60px*var(--tap));height:calc(60px*var(--tap));border-radius:50%;background:var(--lilac);color:var(--ink);display:grid;place-items:center;font-size:20px}.round.main .ball{background:var(--petrol);color:#fff}
+.cap,h2.cap{font-size:calc(17px*var(--fs));font-weight:500;color:var(--muted)}.num{font-size:calc(26px*(.4 + .6*var(--fs)));font-weight:800;letter-spacing:-.5px;display:block;line-height:1.2;font-variant-numeric:tabular-nums}
+.money{padding:0;gap:0;overflow:hidden}.money .head{display:flex;align-items:flex-start;gap:12px;padding:18px 18px 14px;width:100%}.money .head .txt{gap:4px;flex:1}.money .head:focus-visible,.inset:focus-visible{outline-offset:-3px}
+.inset{margin:0 10px 10px;border:1px solid var(--line);border-radius:18px;padding:12px 36px 12px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-height:64px;background:var(--ground);position:relative}.inset .txt{flex:1 1 calc(140px*var(--fs))}.inset .txt b{white-space:nowrap;font-weight:inherit;font-size:min(1em,calc((100cqi - 124px)/(var(--n,9)*.6)))}.inset>.ic{color:var(--petrol);position:absolute;right:10px;top:50%;transform:translateY(-50%)}.inset.warn{background:var(--warn);color:var(--warnink)}.inset.warn .note{color:var(--warnink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(130px*var(--fs)),1fr));gap:12px}
+.tile{container-type:inline-size;padding:16px 14px;gap:4px;text-align:left;min-height:152px;overflow:hidden;justify-content:flex-start}.tile .tl{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;overflow-wrap:break-word;min-height:40px}.tile .tl .disc{width:36px;height:36px}.tile>strong{font-size:min(calc(22px*var(--fs)),calc(100cqi/(var(--n,9)*.58)));font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}.tile>.bar{margin:6px 0 2px}
+.tile>.note{overflow-wrap:break-word}.tile .art{margin-top:auto;padding-top:10px;display:flex;gap:4px}.hero .who .disc.me{background:var(--lilac);color:var(--ink)}.tile .art .potpic,.tl .potpic{flex:0 1 46px;min-width:0;width:46px;height:auto}.minicard{width:100%;max-width:200px;height:auto;margin-bottom:-18px;display:block}
+.att{display:flex;gap:12px;padding:14px 0 4px;border-bottom:1px solid var(--line)}.att:last-child{border:0}.att.warn strong{color:var(--warnink)}.att .link{align-self:flex-start}

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import * as Ic from './icons.js';
-import { S, root, session, go, back, helpGo, m, catInfo, openModal, closeModal, copy, refresh, act, top } from './store.js';
+import { S, root, session, go, back, helpGo, m, catInfo, openModal, closeModal, copy, refresh, act, top, signOut } from './store.js';
 import { eur, day, groups, showIban, plain, localTime } from './lib.js';
 
 export const Icon = ({ n, s = 24, w = 2.1 }) => <svg aria-hidden="true" class="ic" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={w} stroke-linecap="round" stroke-linejoin="round">{(Ic[n] || Ic.Circle).map(([T, a], i) => <T key={i} {...a} />)}</svg>;
@@ -16,7 +16,7 @@ export const LinkBtn = ({ children, onClick, icon, ...p }) => <button type="butt
 export const Avatar = ({ name, big }) => <span aria-hidden="true" class={cx('disc', big && 'big')}>{name.split(/\s+/).slice(0, 2).map((x) => x[0]).join('').toUpperCase()}</span>;
 export const Me = ({ big }) => { const s = S(); return s.photo ? <span aria-hidden="true" class={cx('disc me face', big && 'big')}><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#FF836B" /><circle cx="24" cy="19" r="9" fill="#FAF8FE" /><path d="M6 48c0-12 8-18 18-18s18 6 18 18" fill="#0B4A5C" /></svg></span> : <span aria-hidden="true" class={cx('disc me', big && 'big')}>{s.initials}</span>; };
 
-export function TopBar({ tab, home, backLabel = 'Back', noHelp }) {
+export function TopBar({ tab, home, out, backLabel = 'Back', noHelp }) {
   const s = S(), unread = s.notifs.filter((n) => !n.read && !n.done).length;
   return <div class="topbar">
     {tab ? <button type="button" class="pill" onClick={() => go('my-account')}><Me /><span>My account</span></button> : <button type="button" class="pill back" onClick={back}><Icon n="ChevronLeft" w={2.6} /><span>{backLabel}</span></button>}
@@ -24,6 +24,7 @@ export function TopBar({ tab, home, backLabel = 'Back', noHelp }) {
       {home && <button type="button" class="tool" onClick={() => go('search')}><Icon n="Search" /><span>Search</span></button>}
       {home && <button type="button" class="tool" onClick={() => go('messages')} aria-label={unread ? `Messages, ${unread} new` : 'Messages'}><span class="bell"><Icon n="Bell" />{unread > 0 && <i>{unread}</i>}</span><span>Messages</span></button>}
       {!noHelp && top().r !== 'ask' && <button type="button" class="tool" onClick={() => helpGo()}><Icon n="CircleQuestionMark" /><span>Help</span></button>}
+      {out && <button type="button" class="tool" onClick={signOut}><Icon n="LogOut" /><span>Sign out</span></button>}
     </div>
   </div>;
 }
@@ -33,6 +34,11 @@ export const Screen = ({ title, sub, tab, children, step, foot, noHelp, backLabe
   {children}
   {foot && <div class="foot">{foot}</div>}
 </div>;
+
+// Round shortcuts: a picture with its name under it, never a picture alone. `main` is the one people need most
+export const Rounds = ({ items, three }) => <div class={cx('rounds', three && 'three')}>{items.filter(Boolean).map(([l, i, fn, main]) => <button type="button" key={l} class={cx('round', main && 'main')} onClick={fn}><span class="ball" aria-hidden="true"><Icon n={i} s={26} /></span><span>{l}</span></button>)}</div>;
+// One subject, one number. Two next to each other, or one under the other when the text is large
+export const Tile = ({ label, value, note, art, icon, pic, onClick, children }) => <button type="button" class="card tile" onClick={onClick}><span class="tl"><span class="note">{label}</span>{icon && <span class="disc" aria-hidden="true"><Icon n={icon} s={20} /></span>}{pic}</span>{value && <strong style={{ '--n': Math.max(String(value).length, 7) }}>{value}</strong>}{note && <span class="note">{note}</span>}{children}{art && <span class="art">{art}</span>}</button>;
 
 export const Card = ({ children, tone, class: c, ...p }) => <div class={cx('card', tone, c)} {...p}>{children}</div>;
 export const H2 = ({ children, action, onAction }) => <div class="h2"><h2>{children}</h2>{action && <LinkBtn onClick={onAction}>{action}</LinkBtn>}</div>;

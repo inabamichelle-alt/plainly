@@ -19,7 +19,7 @@ import * as J from './screens/together.jsx';
 import * as Y from './screens/young.jsx';
 import * as L from './screens/link.jsx';
 import { Ask, Questions } from './screens/ask.jsx';
-import { Welcome, SignIn, RecoverIn, Brand } from './screens/sign.jsx';
+import { Welcome, SignIn, LogIn, RecoverIn, Brand } from './screens/sign.jsx';
 import { Ping } from './codes.jsx';
 import { OpenAccount } from './screens/open.jsx';
 import './styles.css';
@@ -46,7 +46,7 @@ const TABS = [['home', 'House', 'Home'], ['payments', 'ArrowLeftRight', 'Payment
 function App() {
   useStore();
   const p = root.prefs, inside = root.entered && root.signed && !root.open?.on, t = top(), R = ROUTES[t.r] || Home, tab = root.nav.length > 1 ? root.nav[1].r : 'home';
-  const fs = p.size * (p.simple ? 1.12 : 1), body = root.open?.on ? <OpenAccount /> : !root.entered ? <Welcome /> : !root.signed ? <SignIn key={root.newPhone ? 'n' : 'o'} /> : <R {...t.p} key={t.r + root.nav.length + (t.p.id || t.p.cat || t.p.c || t.p.bill || '')} />;
+  const fs = p.size * (p.simple ? 1.12 : 1), body = root.open?.on ? <OpenAccount /> : !root.entered ? (root.login?.on ? <LogIn /> : <Welcome />) : !root.signed ? <SignIn key={root.newPhone ? 'n' : 'o'} /> : <R {...t.p} key={t.r + root.nav.length + (t.p.id || t.p.cat || t.p.c || t.p.bill || '')} />;
   useEffect(() => {
     // Locks after 5 minutes without activity, with a 60-second warning. Forms are kept (page 2)
     let last = Date.now(), warned = false; const hit = () => { last = Date.now(); if (warned) { warned = false; closeModal(false); } };
@@ -65,7 +65,7 @@ function App() {
 }
 const Side = ({ inside }) => <aside class="side" aria-label="About the prototype"><div><Brand /><p>A fictitious bank. Everything you see is invented, and nothing is sent anywhere.</p></div>
   {inside ? <div class="card"><h2>Try a situation</h2><p class="note">See how Plainly reacts when something happens.</p><div>{H.situations().map((x) => <button key={x.id} class="sit" onClick={() => H.runSituation(x)}><Icon n={x.icon} s={22} /><span>{x.title}</span></button>)}<button class="sit" onClick={H.reset}><Icon n="RotateCcw" s={22} /><span>Reset everything</span></button></div></div>
-    : <div class="card"><h2>What to try first</h2><ul class="list"><li>Send money to someone new</li><li>Freeze the card</li><li>Ask Plainly a question</li></ul><p class="note">Sign in with any 6 digits. Then this panel lets you trigger situations, such as a fraud alert.</p></div>}</aside>;
+    : <div class="card"><h2>What to try first</h2><ul class="list"><li>Send money to someone new</li><li>Freeze the card</li><li>Ask Plainly a question</li></ul><p class="note">Explore as Nina for the quickest look: any 6 digits work as the passcode. Then this panel lets you trigger situations, such as a fraud alert.</p></div>}</aside>;
 setRoutes(ROUTES); load();
 const link = location.hash.slice(1);
 if (link && !link.includes('/') && root.signed) { if (ROUTES[link]) go(link); else setTimeout(() => { go('home'); toast("We couldn't find that page."); }, 0); }

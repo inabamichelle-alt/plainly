@@ -3536,7 +3536,7 @@
     "exit",
     "app"
    ],
-   "answer": "Open My account and choose Sign out, near the end of the list.",
+   "answer": "Open My account and press Sign out, at the top. You find it at the end of the page too.",
    "button": {
     "label": "Open My account",
     "target": "my-account"

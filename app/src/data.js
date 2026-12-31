@@ -131,7 +131,7 @@ const savingsLog = () => {
 const base = () => ({
   people: [], scheduled: [], held: [], requests: [], links: [], group: null, mandates: [], cards: [], disputes: [], notifs: [], budgets: {}, customCats: {}, shopRules: {}, monthStart: 'first', limitChanges: [], limits: { transfer: 500000, card: 250000, cash: 50000, contactless: 5000, fresh: 100000 },
   cur: {}, fx: {}, pots: [], save: { bal: 0, rate: 2, log: [], open: false }, fixed: [], trips: [], sims: [], wires: [], autos: [], rateAlerts: [], roundFloor: 5000, joint: { split: 'half', mine: 50, dual: false, alerts: { in: true, out: false, big: true } }, invite: null, approvals: [], young: null, banks: [], fxSent: 0,
-  hidden: false, homeOrder: ['attention', 'bills', 'latest', 'spending'], homeHide: [], alerts: { in: 'app', out: 'app', bills: 'app', tips: 'off', min: 0, preview: false }, consent: { marketing: false, stats: false }, trustedPerson: null, street: false, biometrics: true, passcodeSet: true,
+  hidden: false, homeOrder: ['attention', 'latest', 'spending'], homeHide: [], alerts: { in: 'app', out: 'app', bills: 'app', tips: 'off', min: 0, preview: false }, consent: { marketing: false, stats: false }, trustedPerson: null, street: false, biometrics: true, passcodeSet: true,
   devices: [{ id: 'this', name: 'This phone', where: 'Brussels', last: 'Now' }], docs: [], complaints: [], reports: [], quick: { sum: 0, n: 0 }, situations: {}, chat: [], frozenAll: null, life: [], recovered: false,
 });
 

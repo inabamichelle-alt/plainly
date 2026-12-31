@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { potsTotal, fxTotal, S, root, hid, act, go, back, m, toast, ask, confirmYou, copy, useF, LIMITS, applyLimits, sentToday, cardToday, notify, openModal, closeModal, enterNina, leave, done } from '../store.js';
+import { potsTotal, fxTotal, S, root, hid, act, go, back, m, toast, ask, confirmYou, copy, useF, LIMITS, applyLimits, sentToday, cardToday, notify, openModal, closeModal, enterNina, leave, done, signOut } from '../store.js';
 import { Screen, Card, Row, Rows, H2, Btn, LinkBtn, Note, Icon, Field, Chips, Choices, KV, Proto, Switch, Done, eur, Me, TopBar, Iban, promptFor, pickOne, Empty, plain, NoReal, Why, view } from '../ui.jsx';
 import { day, longDay, TODAY, addDays, showIban, parseAmount, plural } from '../lib.js';
 import { PRICES } from '../data.js';
@@ -15,16 +15,16 @@ const MENU = [
   ['You', 'UserRound', 'Personal details', 'Name, address, phone, email', 'personal-details', 'birth date tax identity document preferred name photo moved'], ['You', 'Heart', 'Changes in my life', 'New job, move, separation, birth, death', 'life-changes', 'baby married family'],
   ['Your account', 'FileText', 'Account details and documents', 'IBAN, statements, contracts', 'account-docs', 'bic proof download pdf'], ['Your account', 'SlidersHorizontal', 'Limits and prices', 'How much you can send, and what it costs', 'limits', 'fees maximum raise'],
   ['Settings', 'Lock', 'Security', 'Passcode, face, devices, street mode', 'security', 'fingerprint trusted person password code'], ['Settings', 'Bell', 'Alerts', 'What we tell you, and how', 'alerts', 'notifications email messages'], ['Settings', 'Type', 'Display', 'Text size, Simple view, contrast', 'display', 'bigger letters larger font big movement animation read'], ['Settings', 'Eye', 'Privacy and data', 'What we keep, download, consent', 'privacy', 'gdpr marketing delete'],
-  ['Help', 'LifeBuoy', 'Help and complaints', 'Answers, tours, word list, phone lines', 'help', 'contact support'], ['Help', 'FileText', 'Licenses', 'Free materials used in the app', 'licenses', 'credits legal notices open source'], ['Prototype', 'Play', 'Prototype options', 'Try a situation, open an account, reset', 'prototype', 'start again demo'],
+  ['Help', 'LifeBuoy', 'Help and complaints', 'Answers, tours, word list, phone lines', 'help', 'contact support'], ['Help', 'FileText', 'Licenses', 'Free materials used in the app', 'licenses', 'credits legal notices open source'], ['Prototype', 'Play', 'Prototype options', 'Try a situation, create an account, reset', 'prototype', 'start again demo'],
 ];
 export function MyAccount() {
   const s = S(), a = s.accounts.main, f = useF({ q: '' }), q = plain(f.q.trim()), l = MENU.filter((x) => !q || q.split(/\s+/).every((w) => plain(x[2] + ' ' + x[3] + ' ' + x[5]).includes(w))), gs = [...new Set(l.map((x) => x[0]))];
-  return <div class="screen hero-top"><div class="hero"><TopBar />
+  return <div class="screen hero-top"><div class="hero"><TopBar out />
     <div class="who"><Me big /><div><h1 tabIndex={-1}>{s.details.name}</h1><p>Customer number {s.number}</p></div></div>
-    <div class="card"><p class="note">{a.name}, IBAN</p><strong class="bigiban"><Iban iban={a.iban} /></strong><div class="two"><Btn small icon="Copy" onClick={() => copy(showIban(a.iban), 'IBAN')}>Copy</Btn><Btn small kind="second" icon="Share2" onClick={() => shareAccount(a)}>Share</Btn></div>{Object.keys(s.accounts).length > 1 && <LinkBtn onClick={() => go('account-details')}>See all accounts</LinkBtn>}</div></div>
+    <div class="card"><p class="note">{a.name}, IBAN</p><strong class="bigiban"><Iban iban={a.iban} /></strong><div class="two"><Btn small icon="Copy" onClick={() => copy(showIban(a.iban), 'IBAN')}>Copy</Btn><Btn small kind="second" icon="Share2" onClick={() => shareAccount(a)}>Share</Btn></div>{Object.keys(s.accounts).length > 1 && <LinkBtn onClick={() => go('account-details')}>See all accounts</LinkBtn>}</div></div><div class="body">
     <Field label="Search settings" type="search" value={f.q} onInput={(v) => f.set({ q: v })} />
     {gs.length ? gs.map((g) => <section class="sec" key={g}><H2>{g}</H2><Rows>{l.filter((x) => x[0] === g).map((x) => <Row key={x[2]} icon={x[1]} name={x[2]} note={x[3]} onClick={() => go(x[4])} />)}</Rows></section>) : <Empty text="No setting matches."><Btn onClick={() => go('ask', { q: f.q })}>Ask Plainly</Btn></Empty>}
-    {!q && <Rows><Row icon="LogOut" name="Sign out" onClick={() => ask({ title: 'Sign out?', text: 'You need your passcode to come back.', ok: 'Sign out', cancel: 'Stay' }).then((y) => y && act((x, r) => { r.signed = false; r.nav = [{ r: 'home', p: {}, f: {} }]; toast('You are signed out.'); }))} /><Row icon="Trash2" name="Close my account" onClick={() => go('close-account')} /></Rows>}</div>;
+    {!q && <><Rows><Row icon="Trash2" name="Close my account" onClick={() => go('close-account')} /></Rows><Btn kind="second" icon="LogOut" onClick={signOut}>Sign out</Btn></>}</div></div>;
 }
 export const AccountDocs = () => <Screen title="Account details and documents"><Rows><Row icon="IdCard" name="Account details" note="IBAN and BIC of each account" onClick={() => go('account-details')} /><Row icon="FileText" name="Statements" note="By month or period" onClick={() => go('documents')} /><Row icon="IdCard" name="Proof of account" note="For an employer or a landlord" onClick={() => go('proof')} /><Row icon="FileText" name="Contracts and price changes" onClick={() => go('documents')} /></Rows></Screen>;
 
