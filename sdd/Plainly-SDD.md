@@ -3,7 +3,7 @@
 This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
 
 **Tagline:** Banking for all  
-**Status:** official, version 1.16, 30 December 2026  
+**Status:** official, version 1.17, 31 December 2026  
 **Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
 
 ## How to read it
@@ -24,7 +24,7 @@ This is the master specification for **Plainly**, a fictitious European digital 
 | Who must find it easy | Anyone from 20 to 75, on their own phone, without help |
 | Depth | Full product: everyday banking, international, savings, investments, credit and insurance |
 | My account | Personal details, account information and settings in one place, as easy to find as in Wise or Nubank |
-| Assistant | Prepared questions and answers, not a real AI. 297 answers on investing, common bank questions and Nina's own money. Unknown questions get an honest message |
+| Assistant | Prepared questions and answers, not a real AI. 298 answers on investing, common bank questions and Nina's own money. Unknown questions get an honest message |
 | First view | A ready-made customer with months of transactions, plus an optional account opening |
 | Build order | Four stages. The assistant grows with each one |
 | Cost | Zero. No paid services, plans or data |
@@ -80,6 +80,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | 2026-12-30 | Version 1.14: the assistant weighs every word in a question instead of counting shared keywords, and the measured results are stated (page 8). Two more free sources are credited (pages 4 and 10). No answer changed |
 | 2026-12-30 | Version 1.15: every Share button offers email, SMS, WhatsApp or copying the text, and the prototype simulates the message (new section "Sharing" on page 2). WhatsApp is now also named as a way to share (this page and page 10) |
 | 2026-12-30 | Version 1.16: bills, budgets and categories are easier to find and set up, from Home, Payments and My account. New HOME-7, BILL-8 and BILL-E9, and changes to HOME-2, HOME-5, BUDG-2, BUDG-4 and My account (page 4), Back (page 2), a sample bill (page 3), ASK-E3 and the measured results (page 8). Two new answers, QA-296 and QA-297, and a new wording for QA-256 bring the total to 297 (page 9) |
+| 2026-12-31 | Version 1.17: money moves between any two of the customer's own accounts, savings and pots, with one list for From and one for To. Changes to SEND-7 (page 4), SAVE-2 and SHAR-E3 (page 5), ASK-5 and the measured results (page 8). One new answer, QA-298, brings the total to 298 (page 9) |
 
 ## The pages
 
@@ -773,7 +774,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | SEND-4 | Know that the name is right | "Name matches" appears before the review. See the name check below |
 | SEND-5 | Choose when it goes | Now (usually under 10 seconds, no fee), on a date, or repeating |
 | SEND-6 | Set up a repeating payment | Weekly, monthly or yearly, with a first date and an optional end. The next three dates are shown |
-| SEND-7 | Move money between their own accounts | One review screen, immediate |
+| SEND-7 | Move money between their own accounts | They choose the account the money leaves (From) and the one it goes to (To), each from a list that shows the balances. Then the amount and one review screen. It moves at once, with no fee. See the rules below |
 | SEND-8 | Add a message | Up to 140 characters, sent to the other person |
 | SEND-9 | Prove they paid | A confirmation to share or download |
 | SEND-10 | Change or cancel a future payment | Possible until 23:59 the day before |
@@ -787,6 +788,16 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | Close match | "This account belongs to Jonas Weber. You typed Jon Weber." | Use Jonas Weber |
 | No match | "The name you typed doesn't belong to this account. If you send it, you may not get your money back." | Stop and check. Continuing is a smaller, second choice and leads to the scam check |
 | Can't check | "Marta's bank can't confirm the name right now. Check the IBAN with Marta before sending." | Continue anyway, or Wait |
+
+**Moving between own accounts (SEND-7)**
+
+- The lists hold the main and shared accounts and, from Stage 2, savings and pots. They start with main to savings.
+- The same account can't be on both sides. Choosing the To account under From swaps the two, and so does "Switch From and To".
+- It opens from the top of Payments, each account, Grow, Send and search. When adding to savings or a pot, "Use money from another account" opens it too.
+- Moving money to savings for the first time opens the savings account. The review screen says so.
+- A locked pot can receive money but isn't in the From list. In a pot shared with someone, only the customer's own part can be moved.
+- In Street mode, the page says that the other accounts are hidden.
+- Other currencies are moved in Convert, and fixed savings on their own page.
 
 | Code | Situation | What the app does |
 | --- | --- | --- |
@@ -1172,7 +1183,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
 | SAVE-1 | See what savings earn | €12,400.00 at 2.00%, about €20.67 a month before tax |
-| SAVE-2 | Add or take out money | Immediate, no fee |
+| SAVE-2 | Add or take out money | Immediate, no fee. The money can also come from, or go to, another account or a pot (SEND-7) |
 | SAVE-3 | Choose between easy access and fixed | A comparison on one screen: rate, access to the money, example in euros |
 | SAVE-4 | Open fixed savings | Amount and length, then the exact interest: €1,000.00 for 12 months gives €26.00 before tax |
 | SAVE-5 | Decide what happens at the end | Return to the main account (default) or renew. An alert is sent 14 days before |
@@ -1213,7 +1224,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | --- | --- | --- |
 | SHAR-E1 | The invitation isn't accepted | It ends after 14 days. It can be sent again or cancelled |
 | SHAR-E2 | The other person isn't a customer | They open their own account first, then return to the invitation |
-| SHAR-E3 | The two disagree or separate | Either can ask that both must approve each payment. It starts at once and both must agree to remove it |
+| SHAR-E3 | The two disagree or separate | Either can ask that both must approve each payment, including money moved to one person's own accounts, savings or pots. It starts at once and both must agree to remove it |
 | SHAR-E4 | One wants to close and the other doesn't | It can't close without both. The app explains the options, including leaving when the balance isn't negative |
 | SHAR-E5 | One of them dies | The app explains what the other person can still do and which documents are needed |
 | SHAR-E6 | Someone feels unsafe with the other person | A discreet page explains how to open a private account, change alerts and get help. It is never listed in shared alerts |
@@ -1771,12 +1782,12 @@ This runs in the visitor's browser and costs nothing.
 
 Each answer needs at least five other phrasings, including short ones ("iban?"), long ones, and ones with a typing error. The database on page 9 already has five or more for every answer. More are added when testing shows a gap. The example questions come from this database, from questions written for Plainly and from two free public collections (page 10).
 
-**Measured on 30 December 2026, for Stages 1 and 2.** The goal is 9 out of 10 (page 10).
+**Measured on 31 December 2026, for Stages 1 and 2.** The goal is 9 out of 10 (page 10).
 
 | Test questions | Right answer at once | At once or among the choices |
 | --- | --- | --- |
-| 98 everyday questions, written after the matching was first finished | 93% | 95% |
-| 2,240 customer service questions from a public collection, kept apart from the learning | 87% | 92% |
+| 98 everyday questions, written after the matching was first finished | 94% | 97% |
+| 2,240 customer service questions from a public collection, kept apart from the learning | 86% | 92% |
 
 The honest message appeared for 29 of 30 newly written unrelated questions, and for 92% of 3,550 from a public collection.
 
@@ -1788,7 +1799,7 @@ The honest message appeared for 29 of 30 newly written unrelated questions, and 
 | ASK-2 | Ask by typing | The matching steps above. The answer appears after a short, natural pause of under 1 second |
 | ASK-3 | Go straight to a screen | "Where is my IBAN?" gives the answer and a button to that exact place |
 | ASK-4 | Ask about their money | The figure, the period it covers and a link to see the details |
-| ASK-5 | Start an action | The assistant prepares it, for example a transfer to Tomas. The customer reviews and confirms on the normal screen. It never moves money itself |
+| ASK-5 | Start an action | The assistant prepares it, for example a transfer to Tomas. "Move 50 from savings to the shared account" fills in both accounts and the amount. The customer reviews and confirms on the normal screen. It never moves money itself |
 | ASK-6 | Learn a word or an idea | A short explanation, an example in euros, and "Explain it more simply" |
 | ASK-7 | Take the investor profile test | See INVP. All ten questions appear in the conversation |
 | ASK-8 | Get a recommendation | See INVR. If there is no profile, it offers the test first |
@@ -1847,7 +1858,7 @@ The honest message appeared for 29 of 30 newly written unrelated questions, and 
 
 # 9. Prepared answers
 
-These are all the answers the assistant can give: **297 questions**, in one database. Each row holds the question, other ways to ask it, the answer, its button and the stage in which it first appears. To change what the assistant says, change the row.
+These are all the answers the assistant can give: **298 questions**, in one database. Each row holds the question, other ways to ask it, the answer, its button and the stage in which it first appears. To change what the assistant says, change the row.
 
 - **The number in the QA column is the code.** 14 means QA-14.
 - **Figures are Nina's on the demo day.** Where "Nina's figures" is ticked, the app works them out from the current data, so they change when the visitor uses the prototype.
@@ -1861,11 +1872,11 @@ These are all the answers the assistant can give: **297 questions**, in one data
 | Subject | Topics | Answers |
 | --- | --- | --- |
 | Investing | Investing basics, Investment products, Risk and returns, Costs and tax, How to invest, My investments, Investment scams | 116 |
-| Everyday banking | Payments, Cards, Account and security, My money, Life changes, Banking words | 100 |
+| Everyday banking | Payments, Cards, Account and security, My money, Life changes, Banking words | 101 |
 | Saving, travel and currencies | Saving, Travel and currencies | 27 |
 | Credit and insurance | Credit, Insurance | 24 |
 | Help and the prototype | Urgent help, Using the app, About the prototype, Small talk | 30 |
-| **Total** |  | **297** |
+| **Total** |  | **298** |
 
 ## What it leaves out on purpose
 
@@ -1928,6 +1939,7 @@ Anything else gets the honest message on page 8.
 | 208 | Why is my payment being held for checks? | Something looked like a common scam, such as a new person or an unusual amount. The pause gives you time to check. Nothing has left your account. | payment paused; why do I have to wait; security check on transfer; 30 minute wait; transfer blocked | What to check | 1 |  |  |
 | 295 | How do I split costs with a group? | Create a group in Request. Add each expense, and I show the fewest payments needed to settle. | group expenses; holiday costs with friends; share expenses; who owes what; settle up | Create a group | 1 |  |  |
 | 296 | How do I set up a bill? | In Payments, choose Set up a bill. The company can take the money each time, or you send the same amount regularly. You can also pay a single bill. | add a bill; set up a direct debit; let a company take money; pay a company automatically; where do I set up my bills | Set up a bill | 1 |  |  |
+| 298 | How do I move money between my accounts? | In Payments, choose Move between your accounts. Pick the account the money comes from, the one it goes to, and the amount. It moves at once, with no fee. | transfer between my own accounts; move money to savings; take money out of savings; internal transfer; checking to savings | Move money | 1 |  |  |
 
 ### Cards
 
@@ -2325,7 +2337,7 @@ This page explains how the spec turns into the app, how each stage is checked, a
 | 8. Assistant | 1 | 11 | 21 |
 | **Total** | **36** | **237** | **300** |
 
-Page 9 adds 297 prepared answers, plus the glossary.
+Page 9 adds 298 prepared answers, plus the glossary.
 
 **If time is short,** these features carry the portfolio story best and should be polished first: opening an account, Home, sending money with the name check, the pause and check for scams, card controls, the investor profile in the chat, and the recommendation with its reasoning.
 

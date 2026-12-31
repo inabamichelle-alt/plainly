@@ -145,7 +145,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | SEND-4 | Know that the name is right | "Name matches" appears before the review. See the name check below |
 | SEND-5 | Choose when it goes | Now (usually under 10 seconds, no fee), on a date, or repeating |
 | SEND-6 | Set up a repeating payment | Weekly, monthly or yearly, with a first date and an optional end. The next three dates are shown |
-| SEND-7 | Move money between their own accounts | One review screen, immediate |
+| SEND-7 | Move money between their own accounts | They choose the account the money leaves (From) and the one it goes to (To), each from a list that shows the balances. Then the amount and one review screen. It moves at once, with no fee. See the rules below |
 | SEND-8 | Add a message | Up to 140 characters, sent to the other person |
 | SEND-9 | Prove they paid | A confirmation to share or download |
 | SEND-10 | Change or cancel a future payment | Possible until 23:59 the day before |
@@ -159,6 +159,16 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | Close match | "This account belongs to Jonas Weber. You typed Jon Weber." | Use Jonas Weber |
 | No match | "The name you typed doesn't belong to this account. If you send it, you may not get your money back." | Stop and check. Continuing is a smaller, second choice and leads to the scam check |
 | Can't check | "Marta's bank can't confirm the name right now. Check the IBAN with Marta before sending." | Continue anyway, or Wait |
+
+**Moving between own accounts (SEND-7)**
+
+- The lists hold the main and shared accounts and, from Stage 2, savings and pots. They start with main to savings.
+- The same account can't be on both sides. Choosing the To account under From swaps the two, and so does "Switch From and To".
+- It opens from the top of Payments, each account, Grow, Send and search. When adding to savings or a pot, "Use money from another account" opens it too.
+- Moving money to savings for the first time opens the savings account. The review screen says so.
+- A locked pot can receive money but isn't in the From list. In a pot shared with someone, only the customer's own part can be moved.
+- In Street mode, the page says that the other accounts are hidden.
+- Other currencies are moved in Convert, and fixed savings on their own page.
 
 | Code | Situation | What the app does |
 | --- | --- | --- |

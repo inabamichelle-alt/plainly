@@ -44,12 +44,12 @@ This runs in the visitor's browser and costs nothing.
 
 Each answer needs at least five other phrasings, including short ones ("iban?"), long ones, and ones with a typing error. The database on page 9 already has five or more for every answer. More are added when testing shows a gap. The example questions come from this database, from questions written for Plainly and from two free public collections (page 10).
 
-**Measured on 30 December 2026, for Stages 1 and 2.** The goal is 9 out of 10 (page 10).
+**Measured on 31 December 2026, for Stages 1 and 2.** The goal is 9 out of 10 (page 10).
 
 | Test questions | Right answer at once | At once or among the choices |
 | --- | --- | --- |
-| 98 everyday questions, written after the matching was first finished | 93% | 95% |
-| 2,240 customer service questions from a public collection, kept apart from the learning | 87% | 92% |
+| 98 everyday questions, written after the matching was first finished | 94% | 97% |
+| 2,240 customer service questions from a public collection, kept apart from the learning | 86% | 92% |
 
 The honest message appeared for 29 of 30 newly written unrelated questions, and for 92% of 3,550 from a public collection.
 
@@ -61,7 +61,7 @@ The honest message appeared for 29 of 30 newly written unrelated questions, and 
 | ASK-2 | Ask by typing | The matching steps above. The answer appears after a short, natural pause of under 1 second |
 | ASK-3 | Go straight to a screen | "Where is my IBAN?" gives the answer and a button to that exact place |
 | ASK-4 | Ask about their money | The figure, the period it covers and a link to see the details |
-| ASK-5 | Start an action | The assistant prepares it, for example a transfer to Tomas. The customer reviews and confirms on the normal screen. It never moves money itself |
+| ASK-5 | Start an action | The assistant prepares it, for example a transfer to Tomas. "Move 50 from savings to the shared account" fills in both accounts and the amount. The customer reviews and confirms on the normal screen. It never moves money itself |
 | ASK-6 | Learn a word or an idea | A short explanation, an example in euros, and "Explain it more simply" |
 | ASK-7 | Take the investor profile test | See INVP. All ten questions appear in the conversation |
 | ASK-8 | Get a recommendation | See INVR. If there is no profile, it offers the test first |

@@ -3,7 +3,7 @@
 This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
 
 **Tagline:** Banking for all  
-**Status:** official, version 1.16, 30 December 2026  
+**Status:** official, version 1.17, 31 December 2026  
 **Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
 
 ## How to read it
@@ -24,7 +24,7 @@ This is the master specification for **Plainly**, a fictitious European digital 
 | Who must find it easy | Anyone from 20 to 75, on their own phone, without help |
 | Depth | Full product: everyday banking, international, savings, investments, credit and insurance |
 | My account | Personal details, account information and settings in one place, as easy to find as in Wise or Nubank |
-| Assistant | Prepared questions and answers, not a real AI. 297 answers on investing, common bank questions and Nina's own money. Unknown questions get an honest message |
+| Assistant | Prepared questions and answers, not a real AI. 298 answers on investing, common bank questions and Nina's own money. Unknown questions get an honest message |
 | First view | A ready-made customer with months of transactions, plus an optional account opening |
 | Build order | Four stages. The assistant grows with each one |
 | Cost | Zero. No paid services, plans or data |
@@ -80,6 +80,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | 2026-12-30 | Version 1.14: the assistant weighs every word in a question instead of counting shared keywords, and the measured results are stated (page 8). Two more free sources are credited (pages 4 and 10). No answer changed |
 | 2026-12-30 | Version 1.15: every Share button offers email, SMS, WhatsApp or copying the text, and the prototype simulates the message (new section "Sharing" on page 2). WhatsApp is now also named as a way to share (this page and page 10) |
 | 2026-12-30 | Version 1.16: bills, budgets and categories are easier to find and set up, from Home, Payments and My account. New HOME-7, BILL-8 and BILL-E9, and changes to HOME-2, HOME-5, BUDG-2, BUDG-4 and My account (page 4), Back (page 2), a sample bill (page 3), ASK-E3 and the measured results (page 8). Two new answers, QA-296 and QA-297, and a new wording for QA-256 bring the total to 297 (page 9) |
+| 2026-12-31 | Version 1.17: money moves between any two of the customer's own accounts, savings and pots, with one list for From and one for To. Changes to SEND-7 (page 4), SAVE-2 and SHAR-E3 (page 5), ASK-5 and the measured results (page 8). One new answer, QA-298, brings the total to 298 (page 9) |
 
 ## The pages
 

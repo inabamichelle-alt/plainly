@@ -1,6 +1,6 @@
 # 9. Prepared answers
 
-These are all the answers the assistant can give: **297 questions**, in one database. Each row holds the question, other ways to ask it, the answer, its button and the stage in which it first appears. To change what the assistant says, change the row.
+These are all the answers the assistant can give: **298 questions**, in one database. Each row holds the question, other ways to ask it, the answer, its button and the stage in which it first appears. To change what the assistant says, change the row.
 
 - **The number in the QA column is the code.** 14 means QA-14.
 - **Figures are Nina's on the demo day.** Where "Nina's figures" is ticked, the app works them out from the current data, so they change when the visitor uses the prototype.
@@ -14,11 +14,11 @@ These are all the answers the assistant can give: **297 questions**, in one data
 | Subject | Topics | Answers |
 | --- | --- | --- |
 | Investing | Investing basics, Investment products, Risk and returns, Costs and tax, How to invest, My investments, Investment scams | 116 |
-| Everyday banking | Payments, Cards, Account and security, My money, Life changes, Banking words | 100 |
+| Everyday banking | Payments, Cards, Account and security, My money, Life changes, Banking words | 101 |
 | Saving, travel and currencies | Saving, Travel and currencies | 27 |
 | Credit and insurance | Credit, Insurance | 24 |
 | Help and the prototype | Urgent help, Using the app, About the prototype, Small talk | 30 |
-| **Total** |  | **297** |
+| **Total** |  | **298** |
 
 ## What it leaves out on purpose
 
@@ -81,6 +81,7 @@ Anything else gets the honest message on page 8.
 | 208 | Why is my payment being held for checks? | Something looked like a common scam, such as a new person or an unusual amount. The pause gives you time to check. Nothing has left your account. | payment paused; why do I have to wait; security check on transfer; 30 minute wait; transfer blocked | What to check | 1 |  |  |
 | 295 | How do I split costs with a group? | Create a group in Request. Add each expense, and I show the fewest payments needed to settle. | group expenses; holiday costs with friends; share expenses; who owes what; settle up | Create a group | 1 |  |  |
 | 296 | How do I set up a bill? | In Payments, choose Set up a bill. The company can take the money each time, or you send the same amount regularly. You can also pay a single bill. | add a bill; set up a direct debit; let a company take money; pay a company automatically; where do I set up my bills | Set up a bill | 1 |  |  |
+| 298 | How do I move money between my accounts? | In Payments, choose Move between your accounts. Pick the account the money comes from, the one it goes to, and the amount. It moves at once, with no fee. | transfer between my own accounts; move money to savings; take money out of savings; internal transfer; checking to savings | Move money | 1 |  |  |
 
 ### Cards
 

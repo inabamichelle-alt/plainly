@@ -126,7 +126,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
 | SAVE-1 | See what savings earn | €12,400.00 at 2.00%, about €20.67 a month before tax |
-| SAVE-2 | Add or take out money | Immediate, no fee |
+| SAVE-2 | Add or take out money | Immediate, no fee. The money can also come from, or go to, another account or a pot (SEND-7) |
 | SAVE-3 | Choose between easy access and fixed | A comparison on one screen: rate, access to the money, example in euros |
 | SAVE-4 | Open fixed savings | Amount and length, then the exact interest: €1,000.00 for 12 months gives €26.00 before tax |
 | SAVE-5 | Decide what happens at the end | Return to the main account (default) or renew. An alert is sent 14 days before |
@@ -167,7 +167,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | --- | --- | --- |
 | SHAR-E1 | The invitation isn't accepted | It ends after 14 days. It can be sent again or cancelled |
 | SHAR-E2 | The other person isn't a customer | They open their own account first, then return to the invitation |
-| SHAR-E3 | The two disagree or separate | Either can ask that both must approve each payment. It starts at once and both must agree to remove it |
+| SHAR-E3 | The two disagree or separate | Either can ask that both must approve each payment, including money moved to one person's own accounts, savings or pots. It starts at once and both must agree to remove it |
 | SHAR-E4 | One wants to close and the other doesn't | It can't close without both. The app explains the options, including leaving when the balance isn't negative |
 | SHAR-E5 | One of them dies | The app explains what the other person can still do and which documents are needed |
 | SHAR-E6 | Someone feels unsafe with the other person | A discreet page explains how to open a private account, change alerts and get help. It is never listed in shared alerts |

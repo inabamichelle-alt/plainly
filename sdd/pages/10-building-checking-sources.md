@@ -37,7 +37,7 @@ This page explains how the spec turns into the app, how each stage is checked, a
 | 8. Assistant | 1 | 11 | 21 |
 | **Total** | **36** | **237** | **300** |
 
-Page 9 adds 297 prepared answers, plus the glossary.
+Page 9 adds 298 prepared answers, plus the glossary.
 
 **If time is short,** these features carry the portfolio story best and should be polished first: opening an account, Home, sending money with the name check, the pause and check for scams, card controls, the investor profile in the chat, and the recommendation with its reasoning.
 
