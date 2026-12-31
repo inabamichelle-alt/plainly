@@ -3,7 +3,7 @@
 This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
 
 **Tagline:** Banking for all  
-**Status:** official, version 1.22, 31 December 2026  
+**Status:** official, version 1.23, 31 December 2026  
 **Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
 
 ## How to read it
@@ -87,6 +87,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | 2026-12-31 | Version 1.20: the assistant understands the two newest topics better, and the measured results are new (page 8). QA-298 uses the button's new name, "Move money", and QA-35 and QA-302 have one more way to ask (page 9) |
 | 2026-12-31 | Version 1.21: the button that starts reading aloud also stops it, on every screen (page 2). Changes to LETT-1 (page 5) and ASK-11 (page 8) |
 | 2026-12-31 | Version 1.22: the savings account shows how the money grows and its full history. New SAVE-8, SAVE-9 and SAVE-E8 (page 5), the history behind them (page 3), and the shortcuts of the savings page (page 2). No earlier figure changed |
+| 2026-12-31 | Version 1.23, details added after building Stage 3: investments are inside Grow, with a growth page and a history. New INVM-8 and INVM-9 (page 6), prices and results of every product (page 3), and more detail on the test, the suggestion, orders and costs (page 6). My account is now on Home only, and the other main tabs have Back, which leads to Home (pages 2 and 4). Changes to HELP-5 (page 4), SEE-3 (page 5), the assistant and its measured results (page 8). No earlier figure changed |
 
 ## The pages
 
@@ -219,7 +220,7 @@ These rules apply everywhere, so the feature pages don't repeat them. If a featu
 
 - Grow holds pots and savings (Stage 2), investments (Stage 3), and borrowing and insurance (Stage 4). In Stage 1 this tab is not shown, so there are four.
 - Ask opens the assistant. It is also available from the help button at the top right of every screen, always in the same place.
-- **My account** is at the top left of every main tab, as initials or a photo with the words "My account". It opens personal details, account information and settings in one tap (see PROF on page 4).
+- **My account** is at the top left of Home, as initials or a photo with the words "My account". It opens personal details, account information and settings in one tap (see PROF on page 4). On the other main tabs, the same place holds Back, which leads to Home.
 - Messages and search sit at the top of Home.
 - Every screen opened from a main tab has a title and a visible Back button at the top left. Closing a half-finished task asks "Leave without finishing?" only if something would be lost. One press of Back goes back one screen, also on a slow phone.
 - Any task takes no more than one decision per screen. Long tasks show the step, for example "Step 2 of 4".
@@ -320,7 +321,7 @@ The colors are **petrol, lilac and coral**, chosen on 29 December 2026 from thre
 | Icons: simple rounded lines in one thickness, drawn for Plainly or from a free set | Easy to recognise, and always next to a word |
 | Illustrations: simple shapes built from the brand shape, in petrol, lilac and coral. No stock photos | Free, and they look like one family |
 | Home and My account open with a petrol area at the top, and the rest of the page is a light sheet with rounded corners over it | The most important information comes first and stands out |
-| Main actions are round shortcuts, always with their name under the picture. Home: Send, Request, Add money, Move money. Payments: Send, Request, Move money, Send abroad, Pay a bill, Set up a bill. Cards: Freeze card, See the number, PIN, Limits. Grow: Create a pot, Move money, Savings account, Fixed savings. Savings account: Add money, Take out money, Growth, History | Quick to find, and a picture alone doesn't say what a button does |
+| Main actions are round shortcuts, always with their name under the picture. Home: Send, Request, Add money, Move money. Payments: Send, Request, Move money, Send abroad, Pay a bill, Set up a bill. Cards: Freeze card, See the number, PIN, Limits. Grow: Create a pot, Move money, Savings account, Fixed savings. Savings account: Add money, Take out money, Growth, History. Investments: Invest, Sell, Growth, History | Quick to find, and a picture alone doesn't say what a button does |
 | Each card shows one subject and one main number | Easy to read at a glance |
 | Accounts, cards and pots are tiles in two columns, or one column when the text is large | Less scrolling, and nothing is cut off |
 
@@ -414,7 +415,7 @@ Lowering a limit works at once. Raising one needs level 2 and starts after 4 hou
 6. Payday arrives
 7. A bill is higher than usual
 8. The phone is lost
-9. Markets fall by 12% (Stage 3)
+9. Share prices fall by 12% (Stage 3)
 10. A loan payment fails (Stage 4)
 11. Reset everything
 
@@ -585,6 +586,10 @@ All invented and all fixed. The app calls them "example rates".
 | Replacement card | No fee by post, €8.00 express |
 | Savings account | 2.00% a year, paid monthly |
 | Fixed savings | 6 months 2.30%, 12 months 2.60%, 24 months 2.70% |
+| Funds (Stage 3) | No order fee. 0.25% a year for Plainly, plus the yearly cost of the fund (page 6) |
+| Shares and bonds (Stage 3) | €1.00 per order |
+| Crypto (Stage 3) | 1% per order |
+| Moving investments from another bank (Stage 3) | No fee |
 
 | €1.00 equals | Rate |
 | --- | --- |
@@ -656,6 +661,45 @@ These were needed to build currencies, travel and savings. No earlier figure cha
 | **Total** | **€3,208.00** |  |
 
 Nina put in €3,000.00: €1,800.00 on 10 March 2026, then €100.00 a month for 12 months. She is up €208.00, or 6.9% on what she put in.
+
+- **What she paid:** €1,980.00 for Global Shares and €1,020.00 for Euro Bonds.
+- **Monthly plan:** €100.00 on the 5th, from the main account. 65% goes to Global Shares and 35% to Euro Bonds. The next one is on Monday 5 April.
+- **Yearly cost at today's value:** €13.91, already taken from the value. That is €9.68 for Global Shares and €4.23 for Euro Bonds.
+- **Growth by period:** €90.30 in 3 months, €197.90 in 6 months, €220.40 in 12 months, and €208.00 since the start.
+
+**How the value moved each month.** It adds up to €208.00.
+
+| Month | Up or down | Value at the end |
+| --- | --- | --- |
+| March 2026 | −€12.40 | €1,787.60 |
+| April 2026 | +€21.30 | €1,908.90 |
+| May 2026 | +€28.90 | €2,037.80 |
+| June 2026 | −€34.60 | €2,103.20 |
+| July 2026 | +€41.20 | €2,244.40 |
+| August 2026 | +€17.80 | €2,362.20 |
+| September 2026 | −€52.10 | €2,410.10 |
+| October 2026 | +€38.40 | €2,548.50 |
+| November 2026 | +€46.70 | €2,695.20 |
+| December 2026 | +€22.50 | €2,817.70 |
+| January 2027 | +€61.30 | €2,979.00 |
+| February 2027 | −€8.60 | €3,070.40 |
+| March 2027, so far | +€37.60 | €3,208.00 |
+
+**Prices and results of every product.** All invented, also for Bitcoin and Ether. Results are for each full year from 2017 to 2026, unless a later start is given. The last column but one shows what €1,000 became in the worst year.
+
+| Product | Price of one | Result of each year | Worst year | Keep at least |
+| --- | --- | --- | --- | --- |
+| Plainly Money Market | €10.24 | −0.4%, −0.5%, −0.4%, −0.6%, −1%, +0.1%, +3.1%, +3.7%, +2.4%, +2.1% | 2021: €990 | 1 year |
+| Plainly Euro Bonds | €10.58 | +0.6%, +0.9%, +5.2%, +3.8%, −2.9%, −12%, +6.1%, +3.4%, +2.6%, +3.2% | 2022: €880 | 3 years |
+| Plainly Global Shares | €21.50 | +9.2%, −6.1%, +21.4%, −38%, +27.3%, +18.9%, −9.4%, +16.2%, +12.7%, +8.3% | 2020: €620 | 5 years |
+| Plainly Global Shares Responsible | €11.60 | From 2025: +7.5%, +7.9% | Too new to judge | 5 years |
+| Plainly Emerging Markets | €14.72 | +14.8%, −12.3%, +17.9%, −48%, +41.2%, +6.4%, −17.7%, +9.1%, +15.3%, +4.2% | 2020: €520 | 7 years |
+| Norrvik Energy | €46.20 | +12.4%, +3.1%, +28.7%, −41%, +55.2%, +9.8%, −31.5%, −70%, +38.4%, +11.6% | 2024: €300 | 7 years |
+| Alba Foods | €28.75 | +4.4%, −2.2%, +9.3%, −22%, +11.7%, +6%, −4.8%, −35%, +12.2%, +5.9% | 2024: €650 | 7 years |
+| Kestrel Systems | €112.40 | From 2021: +64.1%, −18.3%, +22.6%, −58%, +47.9%, +19.2% | 2024: €420 | 7 years |
+| City of Aldenburg 2031 | €100.35 | From 2023: −9%, +4.1%, +3%, +2.8% | 2023: €910 | Until 30 June 2031 |
+| Bitcoin | €80,000.00 | +310%, −73%, +88%, +240%, +55%, −64%, +130%, +95%, −28%, +12% | 2018: €270 | No safe period |
+| Ether | €2,800.00 | +420%, −82%, +5%, +390%, +310%, −68%, +80%, +45%, −39%, +8% | 2018: €180 | No safe period |
 
 ## A second customer for account opening
 
@@ -748,7 +792,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 
 **What it is for:** answering "How am I doing?" in five seconds.
 
-**What it shows, in order:** the My account button (top left), search, messages and help, the total, four shortcuts (Send, Request, Add money, Move money), the main account with what is left after bills, "Your budgets", "Before you say yes" (from Stage 2), "Your money" (tiles for the other accounts, savings and cards), "Set up a bill", "Add an account", what needs attention, latest transactions, spending this month.
+**What it shows, in order:** the My account button (top left), search, messages and help, the total, four shortcuts (Send, Request, Add money, Move money), the main account with what is left after bills, "Your budgets", "Before you say yes" (from Stage 2), "Your money" (tiles for the other accounts, savings, investments and cards), "Set up a bill", "Add an account", what needs attention, latest transactions, spending this month.
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
@@ -1023,7 +1067,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 
 **What it is for:** one obvious place for personal details, account information and settings. Nobody should have to search for it.
 
-**How to get there:** a round button with the customer's initials or photo and the words "My account", at the top left of Home, Payments, Cards, Grow and Ask. It takes one tap. Wise and Nubank both open the profile from the top left of their Home screen, so it is where many people will look first. Plainly adds the words, because initials alone don't say what the button does.
+**How to get there:** a round button with the customer's initials or photo and the words "My account", at the top left of Home. It takes one tap. On Payments, Cards, Grow and Ask, the same place holds Back, which leads to Home, so it takes two. Wise and Nubank both open the profile from the top left of their Home screen, so it is where many people will look first. Plainly adds the words, because initials alone don't say what the button does.
 
 **What the customer sees first:** name, customer number, and the main account's IBAN with Copy and Share. Sign out is at the top of the page. Then a short list, where each line says what is inside.
 
@@ -1055,7 +1099,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | PROF-5 | Manage data and consent | See what is stored, download it, withdraw consent |
 | PROF-6 | Close the account | A checklist: move the money, stop payments, download documents. Then a final confirmation |
 | PROF-7 | Tell Plainly about a change in life | New job, move, separation, birth or death in the family. Each gives a short list of what to update |
-| PROF-8 | Open My account from any main tab | One tap on the button at the top left. Back returns to the same place |
+| PROF-8 | Open My account from any main tab | One tap on the button at the top left of Home. From another main tab, Back leads to Home first |
 | PROF-9 | Find their account information | The IBAN is at the top of My account, without scrolling, with Copy and Share |
 | PROF-10 | See their personal details | Every detail on one screen, with an Edit button next to each one that can be changed |
 | PROF-11 | Choose how the app addresses them | A preferred name, and a sample photo or initials. The legal name stays on documents |
@@ -1087,7 +1131,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | HELP-2 | Learn by doing | Short guided tours of 3 to 5 steps, such as "Send money for the first time", with practice amounts |
 | HELP-3 | Reach a person in an emergency | The spec includes a phone line for lost cards and fraud. The prototype shows the number as an example and doesn't call |
 | HELP-4 | Make a complaint | A form, a reference number, an answer within 15 working days, and the independent body to contact next |
-| HELP-5 | Understand a word | A glossary of about 60 banking words in one sentence each |
+| HELP-5 | Understand a word | A glossary of banking words in one sentence each. With the investing words from Stage 3, it has 101 |
 | HELP-6 | Know how accessible the app is | An accessibility page in plain words, with a way to report a problem |
 
 | Code | Situation | What the app does |
@@ -1240,7 +1284,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 
 **Rules**
 
-- The guarantee counts the main account, half of the shared account, pots, savings and other currencies. For Nina that is €29,232.41.
+- The guarantee counts the main account, half of the shared account, pots, savings and other currencies. For Nina that is €29,232.41. Investments aren't part of it, and from Stage 3 the page says so.
 - **Worked example for SAVE-E5:** €1,000.00 saved today for 12 months ends on Saturday 18 March 2028. It is paid on Monday 20 March 2028, with €26.14 of interest: €26.00, plus €0.14 for the two extra days.
 
 | Code | Situation | What the app does |
@@ -1334,7 +1378,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | --- | --- | --- |
 | SEE-1 | Ask about a choice in their own words | They type, for example, "a sofa for €900". The answer comes first: "Yes, this fits". Then the reason and the numbers, here a lowest point of €2,052.34 on 24 March. Nothing moves |
 | SEE-2 | Start from an example | Five examples: buy something, a new monthly cost, my rent goes up, earn more or less, spend less. A cost can be shared, half each with Tomas |
-| SEE-3 | Make it work when it doesn't fit | It suggests only what would fit: waiting until a date, taking it from savings, or a lower amount. It also offers to try it without a subscription. One tap shows the new answer. A loan is never suggested |
+| SEE-3 | Make it work when it doesn't fit | It suggests only what would fit: waiting until a date, taking it from savings, or a lower amount. It also offers to try it without the monthly investment, which can be paused at any time (Stage 3), or without a subscription. One tap shows the new answer. A loan is never suggested |
 | SEE-4 | Decide what "tight" means | It starts at less than €500.00 in the main account. They can change the amount |
 | SEE-5 | Look at several changes together | Up to five at once, with one answer for all of them |
 | SEE-6 | Correct a change | They can change the amount, name, kind, date and length, or remove it. Dates go up to 11 months ahead |
@@ -1410,7 +1454,9 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 
 This stage takes someone from "I've never invested" to a decision they understand, without a human adviser. It has the strictest wording rules, because mistakes here cost people money.
 
-All funds, companies, prices and results are invented. Nothing here is financial advice, and the app says so.
+All funds, companies, prices and results are invented. Nothing here is financial advice, and the app says so. Prices and results are on page 3.
+
+**Where it is:** inside Grow. For someone who invests, the tab is titled "Saved and invested". It shows one total, €27,958.00 for Nina, and a large Investments card. Home has an Investments tile. Someone who doesn't invest yet sees a line in Grow: "Learn, practise, or start small".
 
 ## Rules for this whole stage
 
@@ -1434,7 +1480,7 @@ All funds, companies, prices and results are invented. Nothing here is financial
 | INVP-4 | Change an answer | Any earlier answer can be edited. Later ones are kept unless they no longer fit |
 | INVP-5 | Get a result they understand | The profile in one sentence, the three reasons behind it, and what it could mean in a bad year |
 | INVP-6 | Disagree | They can review answers or choose a more careful profile. They can't choose a riskier one |
-| INVP-7 | Pause | It is kept for 30 days |
+| INVP-7 | Pause | "Stop for now" keeps the answers for 30 days. They go on from the same question |
 | INVP-8 | Update it | At any time. The app asks every 12 months, or after a change such as a new job |
 
 ### The ten questions
@@ -1473,7 +1519,7 @@ Before question 1, the app shows the facts it already knows (income, regular cos
 | Growth | You can wait through difficult years | 0% | 25% | 65% | 10% | €740 |
 | Adventurous | You accept large falls for possible higher growth | 0% | 10% | 75% | 15% | €680 |
 
-Before the result is saved, the app checks it with the customer: "In a bad year, €1,000 could become €820. Is that all right?" If they say no, it offers the next more careful profile.
+Before the result is saved, the app checks it with the customer: "In a bad year, €1,000 could become €820. Is that all right?" Each time they say no, it offers the next more careful profile. If even Cautious is too much, it says that saving fits better.
 
 | Code | Situation | What the app does |
 | --- | --- | --- |
@@ -1527,6 +1573,8 @@ Nina's loan costs 5.4% a year, so check 4 applies and she sees both options. The
 | Repay €1,000.00 of the loan now | Saves €120.75 of interest for certain, and ends the loan 6 months earlier. No early repayment fee |
 | Invest up to €4,300.00 | May grow more over 5 years or longer, but can also lose money |
 
+"Repay part of your loan" opens from here. It accepts any amount below what is owed, from the main account, savings or a pot. The monthly payment stays the same, so the loan ends earlier. A rest under €5.00 is paid together with the last payment.
+
 If she invests, her current mix is 67% shares and 33% bonds, which is riskier than Balanced. The suggestion corrects this with new money, without selling:
 
 | Fund | Has now | Buy | After | Share |
@@ -1538,11 +1586,11 @@ If she invests, her current mix is 67% shares and 33% bonds, which is riskier th
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
-| INVR-1 | Get a recommendation | In the assistant or in Grow: the suggestion, why it fits, what could go wrong, and the cost |
+| INVR-1 | Get a recommendation | In the assistant or in Grow: the suggestion, why it fits, what could go wrong, and the cost. If they accept a higher monthly amount, the plan also takes the mix of their profile |
 | INVR-2 | See the reasoning | "How we worked this out" shows the tables above in plain words |
 | INVR-3 | Change the amount | They can lower or raise it. Above the suggestion, the app explains what they'd be giving up |
 | INVR-4 | See what might happen | Three outcomes after 10 years for €4,300.00 plus €50.00 a month (€10,300.00 paid in): weak €9,600, middle €12,750, good €15,260. Marked "Examples, not a forecast" |
-| INVR-5 | Keep it for later | They can save it, or get the written summary as a sample PDF |
+| INVR-5 | Keep it for later | They can save it, or get the written summary as a sample PDF. A saved suggestion shows its end date, 14 days later |
 | INVR-6 | Say no | "No, thanks" is as visible as "Continue". It isn't suggested again for 90 days |
 
 | Code | Situation | What the app does |
@@ -1586,9 +1634,9 @@ Plainly also charges 0.25% a year for investing in funds. It is added to the fun
 | Code | Situation | What the app does |
 | --- | --- | --- |
 | INVE-E1 | A product is above the customer's profile | It says so before the purchase and shows a closer match. They can continue if they pass the check |
-| INVE-E2 | They fail the knowledge check | It explains the answers. They can try again after 24 hours |
+| INVE-E2 | They fail the knowledge check, which has two questions, or four for crypto | It explains the answers. They can try again after 24 hours |
 | INVE-E3 | A product has little history | The chart shows what exists and says it isn't enough to judge |
-| INVE-E4 | The customer wants crypto | It is available with a full check, a "You could lose everything" warning and a limit of 5% of total savings and investments. It is never recommended |
+| INVE-E4 | The customer wants crypto | It is available with a full check, a "You could lose everything" warning and a limit of 5% of total savings and investments, which is €1,397.90 for Nina. It is never recommended |
 | INVE-E5 | They ask "Which one will go up most?" | It answers that nobody knows and offers to compare risk and cost |
 
 ## Buying and selling (INVB)
@@ -1600,7 +1648,7 @@ Plainly also charges 0.25% a year for investing in funds. It is added to the fun
 | INVB-1 | Buy a fund | Amount from €1.00, cost in euros, document to read, review, level 2 |
 | INVB-2 | Invest every month | Amount, day, mix. Can be paused or changed at any time without a fee |
 | INVB-3 | Buy a share | By amount or number, including parts of a share. "Now" or "Only at this price or lower" |
-| INVB-4 | Sell | All or part. It shows the estimated amount, gain or loss, possible tax, and the date the money arrives |
+| INVB-4 | Sell | All or part. It shows the estimated amount, gain or loss, possible tax, and the date the money arrives, 2 working days later |
 | INVB-5 | Cancel an order | Possible until it is carried out |
 | INVB-6 | Follow an order | Received, being carried out, done, with the final price |
 
@@ -1608,35 +1656,39 @@ Plainly also charges 0.25% a year for investing in funds. It is added to the fun
 | --- | --- | --- |
 | INVB-E1 | The market is closed | The order waits until the next opening, with the date and a way to cancel |
 | INVB-E2 | The final price differs from the estimate | It shows both. The amount spent is never more than what was approved |
-| INVB-E3 | An order at a chosen price is never reached | It ends after 30 days with a message |
+| INVB-E3 | An order at a chosen price is never reached | It ends after 30 days with a message, on 17 April for an order made on the demo day. The money comes back, without a fee |
 | INVB-E4 | Only part of an order is carried out | It shows both parts and what happens to the rest |
 | INVB-E5 | Selling after a big drop | One calm screen: "Before you sell", with the loss in euros and the original plan. The Sell button stays available |
 | INVB-E6 | Not enough money on the plan day | That month is skipped without a fee, and an alert is sent |
 | INVB-E7 | They sell everything while a monthly plan is active | It asks whether to stop the plan too |
 | INVB-E8 | Trading in a share is suspended | It explains why it can't be sold now, and will tell them when it can |
 | INVB-E9 | They want to use safety money | It shows how many months of costs would be left |
-| INVB-E10 | Someone told them to invest | The pause and check from SAFE-3 opens for large first purchases |
+| INVB-E10 | Someone told them to invest | The pause and check from SAFE-3 opens the first time a product is bought for €1,500.00 or more. Its last question asks if they were promised a sure gain. With one "yes" they can still go on after a warning. With two or more, the order stops until the next day |
 
 ## Following investments (INVM)
 
 **What it is for:** understanding how things are going without worry or temptation.
+
+**What the investments page shows:** the value and what was put in, four shortcuts (Invest, Sell, Growth, History), orders on their way, a small growth chart, what they own, their profile and suggestion, the monthly plan, lessons and practice, costs and documents.
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
 | INVM-1 | See how they're doing | "You put in €3,000.00. It's worth €3,208.00." The difference and percentage follow. No daily change by default |
 | INVM-2 | See the mix | A chart with a table: €2,150.00 in shares (67%) and €1,058.00 in bonds (33%) |
 | INVM-3 | Compare with their profile | "More risk than your Balanced profile", with what to do |
-| INVM-4 | Rebalance | The purchases and sales needed, with cost and tax notes, then one confirmation |
-| INVM-5 | See costs | The year's total in euros |
+| INVM-4 | Rebalance | The purchases and sales needed, with cost and tax notes, then one confirmation. For Nina: sell €546.00 of Global Shares, then buy €225.20 of Euro Bonds and €320.80 of Money Market |
+| INVM-5 | See costs | The year's total in euros, €13.91 for Nina, and what each fund costs |
 | INVM-6 | Get documents | Yearly summary, tax document and order confirmations as sample PDFs |
-| INVM-7 | Move investments from another bank | What is needed, how long it takes, and what can't be moved |
+| INVM-7 | Move investments from another bank | What is needed, how long it takes (usually 2 to 6 weeks), and what can't be moved |
+| INVM-8 | See how their investments grow | "Growth" covers 3, 6 or 12 months, or all the time since the start. It shows how much they are up or down, the value next to what they put in, which months went up or down, the same figures as a table, and what changed. It says that the past doesn't show what comes next |
+| INVM-9 | See the full history | "History" lists every purchase and sale by month, with filters for invested and sold |
 
 | Code | Situation | What the app does |
 | --- | --- | --- |
 | INVM-E1 | Markets fall by 12% (from the situation panel) | Shares lose €258.00. The total is €2,950.00, which is €50.00 less than was put in. A calm note explains falls in general and doesn't tell them what to do |
 | INVM-E2 | There are no investments yet | It offers the lessons or the profile, and says that saving first is fine |
 | INVM-E3 | A price is missing or late | It shows the last price with its date |
-| INVM-E4 | A company pays out part of its profit | It appears as money in, with the tax withheld |
+| INVM-E4 | A company pays out part of its profit | It appears as money in, with the tax withheld. The example uses 30% |
 | INVM-E5 | A fund closes or merges | An alert 30 days before, with the options and dates |
 | INVM-E6 | A holding falls by 10% or more since the last summary | One message, on the same day, without urgency |
 | INVM-E7 | The customer dies or loses capacity | The plan stops. The page for relatives explains the next steps |
@@ -1905,23 +1957,24 @@ This runs in the visitor's browser and costs nothing.
 
 1. **Tidy the text.** Ignore capitals, accents, punctuation and small words. Correct common typing errors.
 2. **Check for urgent words first:** stolen, lost, scam, someone called, didn't make this payment, can't pay, and similar. These always win.
-3. **Weigh every word.** Each word, and each pair of words, speaks for or against each answer. These weights were learned beforehand from about 25,300 example questions, and the app holds only the resulting table. Written rules for common patterns, such as "what if I lose my card", add to these weights. Words that mean the same count as equal: "block", "freeze", "lock", "stop" a card.
+3. **Weigh every word.** Each word, and each pair of words, speaks for or against each answer. These weights were learned beforehand from more than 25,000 example questions, and the app holds only the resulting table. Written rules for common patterns, such as "what if I lose my card", add to these weights. Words that mean the same count as equal: "block", "freeze", "lock", "stop" a card.
 4. **Pick out details** such as a shop, category, month, person or amount: "How much did I spend on groceries in February?"
 5. **Decide:** a clear match is answered. If two or three are close, it asks "Did you mean one of these?". If nothing fits, it shows the honest message.
 
 Each answer needs at least five other phrasings, including short ones ("iban?"), long ones, and ones with a typing error. The database on page 9 already has five or more for every answer. More are added when testing shows a gap. The example questions come from this database, from questions written for Plainly and from two free public collections (page 10).
 
-**Measured on 31 December 2026, for Stages 1 and 2.** The goal is 9 out of 10 (page 10).
+**Measured on 31 December 2026.** The goal is 9 out of 10 (page 10). Investing is still below it, so that part is being improved. The public collections were measured before Stage 3 was added, and everything else after.
 
 | Test questions | Right answer at once | At once or among the choices |
 | --- | --- | --- |
 | 98 everyday questions, written after the matching was first finished | 92% | 96% |
 | 2,240 customer service questions from a public collection, kept apart from the learning | 87% | 92% |
-| 50 questions on the two newest topics (SEE and LETT), written before the changes they measure | 90% | 90% |
+| 50 questions on "Before you say yes" (SEE and LETT), written before the changes they measure | 90% | 90% |
+| 52 questions on investing (Stage 3), asked once before any change was made for them | 71% | 81% |
 
 After a miss in the first set, one word was removed from a rule. Apart from that, these questions were not used to improve the matching.
 
-The honest message appeared for 38 of 40 newly written unrelated questions, and for 92% of 3,550 from a public collection.
+The honest message appeared for 36 of 40 newly written unrelated questions, and for 92% of 3,550 from a public collection.
 
 ## Use cases
 
@@ -1930,8 +1983,8 @@ The honest message appeared for 38 of 40 newly written unrelated questions, and 
 | ASK-1 | Ask by tapping | Suggested questions and the full list by topic |
 | ASK-2 | Ask by typing | The matching steps above. The answer appears after a short, natural pause of under 1 second |
 | ASK-3 | Go straight to a screen | "Where is my IBAN?" gives the answer and a button to that exact place |
-| ASK-4 | Ask about their money | The figure, the period it covers and a link to see the details |
-| ASK-5 | Start an action | The assistant prepares it, for example a transfer to Tomas. "Move 50 from savings to the shared account" fills in both accounts and the amount. The customer reviews and confirms on the normal screen. It never moves money itself |
+| ASK-4 | Ask about their money | The figure, the period it covers and a link to see the details. If balances are hidden, their own amounts are hidden here too, also in earlier answers |
+| ASK-5 | Start an action | The assistant prepares it, for example a transfer to Tomas. "Move 50 from savings to the shared account" fills in both accounts and the amount. "Invest €100 in Global Shares" prepares the purchase. The customer reviews and confirms on the normal screen. It never moves money, buys or sells itself |
 | ASK-6 | Learn a word or an idea | A short explanation, an example in euros, and "Explain it more simply" |
 | ASK-7 | Take the investor profile test | See INVP. All ten questions appear in the conversation |
 | ASK-8 | Get a recommendation | See INVR. If there is no profile, it offers the test first |
@@ -1948,7 +2001,7 @@ The honest message appeared for 38 of 40 newly written unrelated questions, and 
 - It doesn't pretend to have feelings or to be a person.
 - Answers have at most 60 words before "Tell me more".
 - Figures always come from the current demo data. If the visitor has spent money, the answer changes too.
-- Each stage only suggests questions about features that exist in the app at that moment. Answers don't mention later features either. Until Stage 3, the first message leaves out investing. Page 9 has the two answers that need a shorter wording at first.
+- Each stage only suggests questions about features that exist in the app at that moment. Answers don't mention later features either.
 
 ## Edge cases
 
@@ -1956,7 +2009,7 @@ The honest message appeared for 38 of 40 newly written unrelated questions, and 
 | --- | --- | --- |
 | ASK-E1 | Nothing matches | The honest message and three suggestions |
 | ASK-E2 | Nothing matches twice in a row | The honest message, the topic list, and other ways to get help |
-| ASK-E3 | Several answers are close, or the question is vague, such as "problem with card" | "Did you mean one of these?" with up to three choices and "None of these" |
+| ASK-E3 | Several answers are close, or the question is vague, such as "problem with card" | "Did you mean one of these?" with up to three choices and "None of these". If the question is clearly about investing, the choices are investing answers |
 | ASK-E4 | Two questions in one message | It answers the first and offers the second as a button |
 | ASK-E5 | Another language | "In this prototype I only understand English", in English, French, Spanish, Portuguese or German when it recognises the language |
 | ASK-E6 | Only an emoji, a number, a greeting or "thanks" | A short, friendly reply and suggestions |
@@ -1984,7 +2037,9 @@ The honest message appeared for 38 of 40 newly written unrelated questions, and 
 | Payments | How do I send money? · I sent money to the wrong person · What does "name doesn't match" mean? · How do I stop a direct debit? |
 | Cards | Freeze my card · Why was my payment declined? · I don't recognise a payment · Change my limits |
 | Grow, from Stage 2 | How much do my savings earn? · How do I create a pot? · Easy access or fixed savings? · Is my money protected? |
-| Grow, from Stage 3 | What is a fund? · What kind of investor am I? · How much could I invest? · Can I lose money? |
+| Investments, from Stage 3 | How are my investments doing? · How much could I invest? · Can I lose money? · What is a fund? |
+| Products and lessons, from Stage 3 | What is a fund? · How do I choose a fund? · Which investment will go up most? · What does investing cost? |
+| Investor profile and suggestion, from Stage 3 | What kind of investor am I? · What do the five profiles mean? · Why do you ask about my income and savings? · Saving or investing? |
 | Grow, from Stage 4 | What is my credit card bill? · Should I repay my loan early? · Can I afford a new loan? · What does my phone insurance cover? |
 
 ---
@@ -1998,7 +2053,6 @@ These are all the answers the assistant can give: **302 questions**, in one data
 - **[category] and [shop]** in a question stand for any category or shop. The row shows an example.
 - **Source** links to where a general banking or investing fact was checked. Rows without a link follow the rules of this spec or explain widely known ideas, and were not checked one by one against a source.
 - Hello, Goodbye and similar replies are followed by suggested questions.
-- **One answer has a shorter wording at first,** because the database wording mentions later features. Until Stage 3, QA-3 says: "I can explain the app, find things, and answer questions about your money."
 
 ## What is covered
 
@@ -2474,10 +2528,10 @@ This page explains how the spec turns into the app, how each stage is checked, a
 | 2. The prototype itself | 1 |  | 10 |
 | 4. Stage 1 | 13 | 106 | 120 |
 | 5. Stage 2 | 10 | 68 | 68 |
-| 6. Stage 3 | 5 | 33 | 43 |
+| 6. Stage 3 | 5 | 35 | 43 |
 | 7. Stage 4 | 8 | 42 | 52 |
 | 8. Assistant | 1 | 12 | 21 |
-| **Total** | **38** | **261** | **314** |
+| **Total** | **38** | **263** | **314** |
 
 Page 9 adds 302 prepared answers, plus the glossary.
 

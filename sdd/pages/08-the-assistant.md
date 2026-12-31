@@ -38,23 +38,24 @@ This runs in the visitor's browser and costs nothing.
 
 1. **Tidy the text.** Ignore capitals, accents, punctuation and small words. Correct common typing errors.
 2. **Check for urgent words first:** stolen, lost, scam, someone called, didn't make this payment, can't pay, and similar. These always win.
-3. **Weigh every word.** Each word, and each pair of words, speaks for or against each answer. These weights were learned beforehand from about 25,300 example questions, and the app holds only the resulting table. Written rules for common patterns, such as "what if I lose my card", add to these weights. Words that mean the same count as equal: "block", "freeze", "lock", "stop" a card.
+3. **Weigh every word.** Each word, and each pair of words, speaks for or against each answer. These weights were learned beforehand from more than 25,000 example questions, and the app holds only the resulting table. Written rules for common patterns, such as "what if I lose my card", add to these weights. Words that mean the same count as equal: "block", "freeze", "lock", "stop" a card.
 4. **Pick out details** such as a shop, category, month, person or amount: "How much did I spend on groceries in February?"
 5. **Decide:** a clear match is answered. If two or three are close, it asks "Did you mean one of these?". If nothing fits, it shows the honest message.
 
 Each answer needs at least five other phrasings, including short ones ("iban?"), long ones, and ones with a typing error. The database on page 9 already has five or more for every answer. More are added when testing shows a gap. The example questions come from this database, from questions written for Plainly and from two free public collections (page 10).
 
-**Measured on 31 December 2026, for Stages 1 and 2.** The goal is 9 out of 10 (page 10).
+**Measured on 31 December 2026.** The goal is 9 out of 10 (page 10). Investing is still below it, so that part is being improved. The public collections were measured before Stage 3 was added, and everything else after.
 
 | Test questions | Right answer at once | At once or among the choices |
 | --- | --- | --- |
 | 98 everyday questions, written after the matching was first finished | 92% | 96% |
 | 2,240 customer service questions from a public collection, kept apart from the learning | 87% | 92% |
-| 50 questions on the two newest topics (SEE and LETT), written before the changes they measure | 90% | 90% |
+| 50 questions on "Before you say yes" (SEE and LETT), written before the changes they measure | 90% | 90% |
+| 52 questions on investing (Stage 3), asked once before any change was made for them | 71% | 81% |
 
 After a miss in the first set, one word was removed from a rule. Apart from that, these questions were not used to improve the matching.
 
-The honest message appeared for 38 of 40 newly written unrelated questions, and for 92% of 3,550 from a public collection.
+The honest message appeared for 36 of 40 newly written unrelated questions, and for 92% of 3,550 from a public collection.
 
 ## Use cases
 
@@ -63,8 +64,8 @@ The honest message appeared for 38 of 40 newly written unrelated questions, and 
 | ASK-1 | Ask by tapping | Suggested questions and the full list by topic |
 | ASK-2 | Ask by typing | The matching steps above. The answer appears after a short, natural pause of under 1 second |
 | ASK-3 | Go straight to a screen | "Where is my IBAN?" gives the answer and a button to that exact place |
-| ASK-4 | Ask about their money | The figure, the period it covers and a link to see the details |
-| ASK-5 | Start an action | The assistant prepares it, for example a transfer to Tomas. "Move 50 from savings to the shared account" fills in both accounts and the amount. The customer reviews and confirms on the normal screen. It never moves money itself |
+| ASK-4 | Ask about their money | The figure, the period it covers and a link to see the details. If balances are hidden, their own amounts are hidden here too, also in earlier answers |
+| ASK-5 | Start an action | The assistant prepares it, for example a transfer to Tomas. "Move 50 from savings to the shared account" fills in both accounts and the amount. "Invest €100 in Global Shares" prepares the purchase. The customer reviews and confirms on the normal screen. It never moves money, buys or sells itself |
 | ASK-6 | Learn a word or an idea | A short explanation, an example in euros, and "Explain it more simply" |
 | ASK-7 | Take the investor profile test | See INVP. All ten questions appear in the conversation |
 | ASK-8 | Get a recommendation | See INVR. If there is no profile, it offers the test first |
@@ -81,7 +82,7 @@ The honest message appeared for 38 of 40 newly written unrelated questions, and 
 - It doesn't pretend to have feelings or to be a person.
 - Answers have at most 60 words before "Tell me more".
 - Figures always come from the current demo data. If the visitor has spent money, the answer changes too.
-- Each stage only suggests questions about features that exist in the app at that moment. Answers don't mention later features either. Until Stage 3, the first message leaves out investing. Page 9 has the two answers that need a shorter wording at first.
+- Each stage only suggests questions about features that exist in the app at that moment. Answers don't mention later features either.
 
 ## Edge cases
 
@@ -89,7 +90,7 @@ The honest message appeared for 38 of 40 newly written unrelated questions, and 
 | --- | --- | --- |
 | ASK-E1 | Nothing matches | The honest message and three suggestions |
 | ASK-E2 | Nothing matches twice in a row | The honest message, the topic list, and other ways to get help |
-| ASK-E3 | Several answers are close, or the question is vague, such as "problem with card" | "Did you mean one of these?" with up to three choices and "None of these" |
+| ASK-E3 | Several answers are close, or the question is vague, such as "problem with card" | "Did you mean one of these?" with up to three choices and "None of these". If the question is clearly about investing, the choices are investing answers |
 | ASK-E4 | Two questions in one message | It answers the first and offers the second as a button |
 | ASK-E5 | Another language | "In this prototype I only understand English", in English, French, Spanish, Portuguese or German when it recognises the language |
 | ASK-E6 | Only an emoji, a number, a greeting or "thanks" | A short, friendly reply and suggestions |
@@ -117,5 +118,7 @@ The honest message appeared for 38 of 40 newly written unrelated questions, and 
 | Payments | How do I send money? · I sent money to the wrong person · What does "name doesn't match" mean? · How do I stop a direct debit? |
 | Cards | Freeze my card · Why was my payment declined? · I don't recognise a payment · Change my limits |
 | Grow, from Stage 2 | How much do my savings earn? · How do I create a pot? · Easy access or fixed savings? · Is my money protected? |
-| Grow, from Stage 3 | What is a fund? · What kind of investor am I? · How much could I invest? · Can I lose money? |
+| Investments, from Stage 3 | How are my investments doing? · How much could I invest? · Can I lose money? · What is a fund? |
+| Products and lessons, from Stage 3 | What is a fund? · How do I choose a fund? · Which investment will go up most? · What does investing cost? |
+| Investor profile and suggestion, from Stage 3 | What kind of investor am I? · What do the five profiles mean? · Why do you ask about my income and savings? · Saving or investing? |
 | Grow, from Stage 4 | What is my credit card bill? · Should I repay my loan early? · Can I afford a new loan? · What does my phone insurance cover? |

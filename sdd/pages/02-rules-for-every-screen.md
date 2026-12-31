@@ -8,7 +8,7 @@ These rules apply everywhere, so the feature pages don't repeat them. If a featu
 
 - Grow holds pots and savings (Stage 2), investments (Stage 3), and borrowing and insurance (Stage 4). In Stage 1 this tab is not shown, so there are four.
 - Ask opens the assistant. It is also available from the help button at the top right of every screen, always in the same place.
-- **My account** is at the top left of every main tab, as initials or a photo with the words "My account". It opens personal details, account information and settings in one tap (see PROF on page 4).
+- **My account** is at the top left of Home, as initials or a photo with the words "My account". It opens personal details, account information and settings in one tap (see PROF on page 4). On the other main tabs, the same place holds Back, which leads to Home.
 - Messages and search sit at the top of Home.
 - Every screen opened from a main tab has a title and a visible Back button at the top left. Closing a half-finished task asks "Leave without finishing?" only if something would be lost. One press of Back goes back one screen, also on a slow phone.
 - Any task takes no more than one decision per screen. Long tasks show the step, for example "Step 2 of 4".
@@ -109,7 +109,7 @@ The colors are **petrol, lilac and coral**, chosen on 29 December 2026 from thre
 | Icons: simple rounded lines in one thickness, drawn for Plainly or from a free set | Easy to recognise, and always next to a word |
 | Illustrations: simple shapes built from the brand shape, in petrol, lilac and coral. No stock photos | Free, and they look like one family |
 | Home and My account open with a petrol area at the top, and the rest of the page is a light sheet with rounded corners over it | The most important information comes first and stands out |
-| Main actions are round shortcuts, always with their name under the picture. Home: Send, Request, Add money, Move money. Payments: Send, Request, Move money, Send abroad, Pay a bill, Set up a bill. Cards: Freeze card, See the number, PIN, Limits. Grow: Create a pot, Move money, Savings account, Fixed savings. Savings account: Add money, Take out money, Growth, History | Quick to find, and a picture alone doesn't say what a button does |
+| Main actions are round shortcuts, always with their name under the picture. Home: Send, Request, Add money, Move money. Payments: Send, Request, Move money, Send abroad, Pay a bill, Set up a bill. Cards: Freeze card, See the number, PIN, Limits. Grow: Create a pot, Move money, Savings account, Fixed savings. Savings account: Add money, Take out money, Growth, History. Investments: Invest, Sell, Growth, History | Quick to find, and a picture alone doesn't say what a button does |
 | Each card shows one subject and one main number | Easy to read at a glance |
 | Accounts, cards and pots are tiles in two columns, or one column when the text is large | Less scrolling, and nothing is cut off |
 
@@ -203,7 +203,7 @@ Lowering a limit works at once. Raising one needs level 2 and starts after 4 hou
 6. Payday arrives
 7. A bill is higher than usual
 8. The phone is lost
-9. Markets fall by 12% (Stage 3)
+9. Share prices fall by 12% (Stage 3)
 10. A loan payment fails (Stage 4)
 11. Reset everything
 

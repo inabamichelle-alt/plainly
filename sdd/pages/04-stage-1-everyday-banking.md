@@ -83,7 +83,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 
 **What it is for:** answering "How am I doing?" in five seconds.
 
-**What it shows, in order:** the My account button (top left), search, messages and help, the total, four shortcuts (Send, Request, Add money, Move money), the main account with what is left after bills, "Your budgets", "Before you say yes" (from Stage 2), "Your money" (tiles for the other accounts, savings and cards), "Set up a bill", "Add an account", what needs attention, latest transactions, spending this month.
+**What it shows, in order:** the My account button (top left), search, messages and help, the total, four shortcuts (Send, Request, Add money, Move money), the main account with what is left after bills, "Your budgets", "Before you say yes" (from Stage 2), "Your money" (tiles for the other accounts, savings, investments and cards), "Set up a bill", "Add an account", what needs attention, latest transactions, spending this month.
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
@@ -358,7 +358,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 
 **What it is for:** one obvious place for personal details, account information and settings. Nobody should have to search for it.
 
-**How to get there:** a round button with the customer's initials or photo and the words "My account", at the top left of Home, Payments, Cards, Grow and Ask. It takes one tap. Wise and Nubank both open the profile from the top left of their Home screen, so it is where many people will look first. Plainly adds the words, because initials alone don't say what the button does.
+**How to get there:** a round button with the customer's initials or photo and the words "My account", at the top left of Home. It takes one tap. On Payments, Cards, Grow and Ask, the same place holds Back, which leads to Home, so it takes two. Wise and Nubank both open the profile from the top left of their Home screen, so it is where many people will look first. Plainly adds the words, because initials alone don't say what the button does.
 
 **What the customer sees first:** name, customer number, and the main account's IBAN with Copy and Share. Sign out is at the top of the page. Then a short list, where each line says what is inside.
 
@@ -390,7 +390,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | PROF-5 | Manage data and consent | See what is stored, download it, withdraw consent |
 | PROF-6 | Close the account | A checklist: move the money, stop payments, download documents. Then a final confirmation |
 | PROF-7 | Tell Plainly about a change in life | New job, move, separation, birth or death in the family. Each gives a short list of what to update |
-| PROF-8 | Open My account from any main tab | One tap on the button at the top left. Back returns to the same place |
+| PROF-8 | Open My account from any main tab | One tap on the button at the top left of Home. From another main tab, Back leads to Home first |
 | PROF-9 | Find their account information | The IBAN is at the top of My account, without scrolling, with Copy and Share |
 | PROF-10 | See their personal details | Every detail on one screen, with an Edit button next to each one that can be changed |
 | PROF-11 | Choose how the app addresses them | A preferred name, and a sample photo or initials. The legal name stays on documents |
@@ -422,7 +422,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | HELP-2 | Learn by doing | Short guided tours of 3 to 5 steps, such as "Send money for the first time", with practice amounts |
 | HELP-3 | Reach a person in an emergency | The spec includes a phone line for lost cards and fraud. The prototype shows the number as an example and doesn't call |
 | HELP-4 | Make a complaint | A form, a reference number, an answer within 15 working days, and the independent body to contact next |
-| HELP-5 | Understand a word | A glossary of about 60 banking words in one sentence each |
+| HELP-5 | Understand a word | A glossary of banking words in one sentence each. With the investing words from Stage 3, it has 101 |
 | HELP-6 | Know how accessible the app is | An accessibility page in plain words, with a way to report a problem |
 
 | Code | Situation | What the app does |

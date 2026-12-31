@@ -32,10 +32,10 @@ This page explains how the spec turns into the app, how each stage is checked, a
 | 2. The prototype itself | 1 |  | 10 |
 | 4. Stage 1 | 13 | 106 | 120 |
 | 5. Stage 2 | 10 | 68 | 68 |
-| 6. Stage 3 | 5 | 33 | 43 |
+| 6. Stage 3 | 5 | 35 | 43 |
 | 7. Stage 4 | 8 | 42 | 52 |
 | 8. Assistant | 1 | 12 | 21 |
-| **Total** | **38** | **261** | **314** |
+| **Total** | **38** | **263** | **314** |
 
 Page 9 adds 302 prepared answers, plus the glossary.
 

@@ -148,6 +148,10 @@ All invented and all fixed. The app calls them "example rates".
 | Replacement card | No fee by post, €8.00 express |
 | Savings account | 2.00% a year, paid monthly |
 | Fixed savings | 6 months 2.30%, 12 months 2.60%, 24 months 2.70% |
+| Funds (Stage 3) | No order fee. 0.25% a year for Plainly, plus the yearly cost of the fund (page 6) |
+| Shares and bonds (Stage 3) | €1.00 per order |
+| Crypto (Stage 3) | 1% per order |
+| Moving investments from another bank (Stage 3) | No fee |
 
 | €1.00 equals | Rate |
 | --- | --- |
@@ -219,6 +223,45 @@ These were needed to build currencies, travel and savings. No earlier figure cha
 | **Total** | **€3,208.00** |  |
 
 Nina put in €3,000.00: €1,800.00 on 10 March 2026, then €100.00 a month for 12 months. She is up €208.00, or 6.9% on what she put in.
+
+- **What she paid:** €1,980.00 for Global Shares and €1,020.00 for Euro Bonds.
+- **Monthly plan:** €100.00 on the 5th, from the main account. 65% goes to Global Shares and 35% to Euro Bonds. The next one is on Monday 5 April.
+- **Yearly cost at today's value:** €13.91, already taken from the value. That is €9.68 for Global Shares and €4.23 for Euro Bonds.
+- **Growth by period:** €90.30 in 3 months, €197.90 in 6 months, €220.40 in 12 months, and €208.00 since the start.
+
+**How the value moved each month.** It adds up to €208.00.
+
+| Month | Up or down | Value at the end |
+| --- | --- | --- |
+| March 2026 | −€12.40 | €1,787.60 |
+| April 2026 | +€21.30 | €1,908.90 |
+| May 2026 | +€28.90 | €2,037.80 |
+| June 2026 | −€34.60 | €2,103.20 |
+| July 2026 | +€41.20 | €2,244.40 |
+| August 2026 | +€17.80 | €2,362.20 |
+| September 2026 | −€52.10 | €2,410.10 |
+| October 2026 | +€38.40 | €2,548.50 |
+| November 2026 | +€46.70 | €2,695.20 |
+| December 2026 | +€22.50 | €2,817.70 |
+| January 2027 | +€61.30 | €2,979.00 |
+| February 2027 | −€8.60 | €3,070.40 |
+| March 2027, so far | +€37.60 | €3,208.00 |
+
+**Prices and results of every product.** All invented, also for Bitcoin and Ether. Results are for each full year from 2017 to 2026, unless a later start is given. The last column but one shows what €1,000 became in the worst year.
+
+| Product | Price of one | Result of each year | Worst year | Keep at least |
+| --- | --- | --- | --- | --- |
+| Plainly Money Market | €10.24 | −0.4%, −0.5%, −0.4%, −0.6%, −1%, +0.1%, +3.1%, +3.7%, +2.4%, +2.1% | 2021: €990 | 1 year |
+| Plainly Euro Bonds | €10.58 | +0.6%, +0.9%, +5.2%, +3.8%, −2.9%, −12%, +6.1%, +3.4%, +2.6%, +3.2% | 2022: €880 | 3 years |
+| Plainly Global Shares | €21.50 | +9.2%, −6.1%, +21.4%, −38%, +27.3%, +18.9%, −9.4%, +16.2%, +12.7%, +8.3% | 2020: €620 | 5 years |
+| Plainly Global Shares Responsible | €11.60 | From 2025: +7.5%, +7.9% | Too new to judge | 5 years |
+| Plainly Emerging Markets | €14.72 | +14.8%, −12.3%, +17.9%, −48%, +41.2%, +6.4%, −17.7%, +9.1%, +15.3%, +4.2% | 2020: €520 | 7 years |
+| Norrvik Energy | €46.20 | +12.4%, +3.1%, +28.7%, −41%, +55.2%, +9.8%, −31.5%, −70%, +38.4%, +11.6% | 2024: €300 | 7 years |
+| Alba Foods | €28.75 | +4.4%, −2.2%, +9.3%, −22%, +11.7%, +6%, −4.8%, −35%, +12.2%, +5.9% | 2024: €650 | 7 years |
+| Kestrel Systems | €112.40 | From 2021: +64.1%, −18.3%, +22.6%, −58%, +47.9%, +19.2% | 2024: €420 | 7 years |
+| City of Aldenburg 2031 | €100.35 | From 2023: −9%, +4.1%, +3%, +2.8% | 2023: €910 | Until 30 June 2031 |
+| Bitcoin | €80,000.00 | +310%, −73%, +88%, +240%, +55%, −64%, +130%, +95%, −28%, +12% | 2018: €270 | No safe period |
+| Ether | €2,800.00 | +420%, −82%, +5%, +390%, +310%, −68%, +80%, +45%, −39%, +8% | 2018: €180 | No safe period |
 
 ## A second customer for account opening
 

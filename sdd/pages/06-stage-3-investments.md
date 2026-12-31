@@ -2,7 +2,9 @@
 
 This stage takes someone from "I've never invested" to a decision they understand, without a human adviser. It has the strictest wording rules, because mistakes here cost people money.
 
-All funds, companies, prices and results are invented. Nothing here is financial advice, and the app says so.
+All funds, companies, prices and results are invented. Nothing here is financial advice, and the app says so. Prices and results are on page 3.
+
+**Where it is:** inside Grow. For someone who invests, the tab is titled "Saved and invested". It shows one total, €27,958.00 for Nina, and a large Investments card. Home has an Investments tile. Someone who doesn't invest yet sees a line in Grow: "Learn, practise, or start small".
 
 ## Rules for this whole stage
 
@@ -26,7 +28,7 @@ All funds, companies, prices and results are invented. Nothing here is financial
 | INVP-4 | Change an answer | Any earlier answer can be edited. Later ones are kept unless they no longer fit |
 | INVP-5 | Get a result they understand | The profile in one sentence, the three reasons behind it, and what it could mean in a bad year |
 | INVP-6 | Disagree | They can review answers or choose a more careful profile. They can't choose a riskier one |
-| INVP-7 | Pause | It is kept for 30 days |
+| INVP-7 | Pause | "Stop for now" keeps the answers for 30 days. They go on from the same question |
 | INVP-8 | Update it | At any time. The app asks every 12 months, or after a change such as a new job |
 
 ### The ten questions
@@ -65,7 +67,7 @@ Before question 1, the app shows the facts it already knows (income, regular cos
 | Growth | You can wait through difficult years | 0% | 25% | 65% | 10% | €740 |
 | Adventurous | You accept large falls for possible higher growth | 0% | 10% | 75% | 15% | €680 |
 
-Before the result is saved, the app checks it with the customer: "In a bad year, €1,000 could become €820. Is that all right?" If they say no, it offers the next more careful profile.
+Before the result is saved, the app checks it with the customer: "In a bad year, €1,000 could become €820. Is that all right?" Each time they say no, it offers the next more careful profile. If even Cautious is too much, it says that saving fits better.
 
 | Code | Situation | What the app does |
 | --- | --- | --- |
@@ -119,6 +121,8 @@ Nina's loan costs 5.4% a year, so check 4 applies and she sees both options. The
 | Repay €1,000.00 of the loan now | Saves €120.75 of interest for certain, and ends the loan 6 months earlier. No early repayment fee |
 | Invest up to €4,300.00 | May grow more over 5 years or longer, but can also lose money |
 
+"Repay part of your loan" opens from here. It accepts any amount below what is owed, from the main account, savings or a pot. The monthly payment stays the same, so the loan ends earlier. A rest under €5.00 is paid together with the last payment.
+
 If she invests, her current mix is 67% shares and 33% bonds, which is riskier than Balanced. The suggestion corrects this with new money, without selling:
 
 | Fund | Has now | Buy | After | Share |
@@ -130,11 +134,11 @@ If she invests, her current mix is 67% shares and 33% bonds, which is riskier th
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
-| INVR-1 | Get a recommendation | In the assistant or in Grow: the suggestion, why it fits, what could go wrong, and the cost |
+| INVR-1 | Get a recommendation | In the assistant or in Grow: the suggestion, why it fits, what could go wrong, and the cost. If they accept a higher monthly amount, the plan also takes the mix of their profile |
 | INVR-2 | See the reasoning | "How we worked this out" shows the tables above in plain words |
 | INVR-3 | Change the amount | They can lower or raise it. Above the suggestion, the app explains what they'd be giving up |
 | INVR-4 | See what might happen | Three outcomes after 10 years for €4,300.00 plus €50.00 a month (€10,300.00 paid in): weak €9,600, middle €12,750, good €15,260. Marked "Examples, not a forecast" |
-| INVR-5 | Keep it for later | They can save it, or get the written summary as a sample PDF |
+| INVR-5 | Keep it for later | They can save it, or get the written summary as a sample PDF. A saved suggestion shows its end date, 14 days later |
 | INVR-6 | Say no | "No, thanks" is as visible as "Continue". It isn't suggested again for 90 days |
 
 | Code | Situation | What the app does |
@@ -178,9 +182,9 @@ Plainly also charges 0.25% a year for investing in funds. It is added to the fun
 | Code | Situation | What the app does |
 | --- | --- | --- |
 | INVE-E1 | A product is above the customer's profile | It says so before the purchase and shows a closer match. They can continue if they pass the check |
-| INVE-E2 | They fail the knowledge check | It explains the answers. They can try again after 24 hours |
+| INVE-E2 | They fail the knowledge check, which has two questions, or four for crypto | It explains the answers. They can try again after 24 hours |
 | INVE-E3 | A product has little history | The chart shows what exists and says it isn't enough to judge |
-| INVE-E4 | The customer wants crypto | It is available with a full check, a "You could lose everything" warning and a limit of 5% of total savings and investments. It is never recommended |
+| INVE-E4 | The customer wants crypto | It is available with a full check, a "You could lose everything" warning and a limit of 5% of total savings and investments, which is €1,397.90 for Nina. It is never recommended |
 | INVE-E5 | They ask "Which one will go up most?" | It answers that nobody knows and offers to compare risk and cost |
 
 ## Buying and selling (INVB)
@@ -192,7 +196,7 @@ Plainly also charges 0.25% a year for investing in funds. It is added to the fun
 | INVB-1 | Buy a fund | Amount from €1.00, cost in euros, document to read, review, level 2 |
 | INVB-2 | Invest every month | Amount, day, mix. Can be paused or changed at any time without a fee |
 | INVB-3 | Buy a share | By amount or number, including parts of a share. "Now" or "Only at this price or lower" |
-| INVB-4 | Sell | All or part. It shows the estimated amount, gain or loss, possible tax, and the date the money arrives |
+| INVB-4 | Sell | All or part. It shows the estimated amount, gain or loss, possible tax, and the date the money arrives, 2 working days later |
 | INVB-5 | Cancel an order | Possible until it is carried out |
 | INVB-6 | Follow an order | Received, being carried out, done, with the final price |
 
@@ -200,35 +204,39 @@ Plainly also charges 0.25% a year for investing in funds. It is added to the fun
 | --- | --- | --- |
 | INVB-E1 | The market is closed | The order waits until the next opening, with the date and a way to cancel |
 | INVB-E2 | The final price differs from the estimate | It shows both. The amount spent is never more than what was approved |
-| INVB-E3 | An order at a chosen price is never reached | It ends after 30 days with a message |
+| INVB-E3 | An order at a chosen price is never reached | It ends after 30 days with a message, on 17 April for an order made on the demo day. The money comes back, without a fee |
 | INVB-E4 | Only part of an order is carried out | It shows both parts and what happens to the rest |
 | INVB-E5 | Selling after a big drop | One calm screen: "Before you sell", with the loss in euros and the original plan. The Sell button stays available |
 | INVB-E6 | Not enough money on the plan day | That month is skipped without a fee, and an alert is sent |
 | INVB-E7 | They sell everything while a monthly plan is active | It asks whether to stop the plan too |
 | INVB-E8 | Trading in a share is suspended | It explains why it can't be sold now, and will tell them when it can |
 | INVB-E9 | They want to use safety money | It shows how many months of costs would be left |
-| INVB-E10 | Someone told them to invest | The pause and check from SAFE-3 opens for large first purchases |
+| INVB-E10 | Someone told them to invest | The pause and check from SAFE-3 opens the first time a product is bought for €1,500.00 or more. Its last question asks if they were promised a sure gain. With one "yes" they can still go on after a warning. With two or more, the order stops until the next day |
 
 ## Following investments (INVM)
 
 **What it is for:** understanding how things are going without worry or temptation.
+
+**What the investments page shows:** the value and what was put in, four shortcuts (Invest, Sell, Growth, History), orders on their way, a small growth chart, what they own, their profile and suggestion, the monthly plan, lessons and practice, costs and documents.
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
 | INVM-1 | See how they're doing | "You put in €3,000.00. It's worth €3,208.00." The difference and percentage follow. No daily change by default |
 | INVM-2 | See the mix | A chart with a table: €2,150.00 in shares (67%) and €1,058.00 in bonds (33%) |
 | INVM-3 | Compare with their profile | "More risk than your Balanced profile", with what to do |
-| INVM-4 | Rebalance | The purchases and sales needed, with cost and tax notes, then one confirmation |
-| INVM-5 | See costs | The year's total in euros |
+| INVM-4 | Rebalance | The purchases and sales needed, with cost and tax notes, then one confirmation. For Nina: sell €546.00 of Global Shares, then buy €225.20 of Euro Bonds and €320.80 of Money Market |
+| INVM-5 | See costs | The year's total in euros, €13.91 for Nina, and what each fund costs |
 | INVM-6 | Get documents | Yearly summary, tax document and order confirmations as sample PDFs |
-| INVM-7 | Move investments from another bank | What is needed, how long it takes, and what can't be moved |
+| INVM-7 | Move investments from another bank | What is needed, how long it takes (usually 2 to 6 weeks), and what can't be moved |
+| INVM-8 | See how their investments grow | "Growth" covers 3, 6 or 12 months, or all the time since the start. It shows how much they are up or down, the value next to what they put in, which months went up or down, the same figures as a table, and what changed. It says that the past doesn't show what comes next |
+| INVM-9 | See the full history | "History" lists every purchase and sale by month, with filters for invested and sold |
 
 | Code | Situation | What the app does |
 | --- | --- | --- |
 | INVM-E1 | Markets fall by 12% (from the situation panel) | Shares lose €258.00. The total is €2,950.00, which is €50.00 less than was put in. A calm note explains falls in general and doesn't tell them what to do |
 | INVM-E2 | There are no investments yet | It offers the lessons or the profile, and says that saving first is fine |
 | INVM-E3 | A price is missing or late | It shows the last price with its date |
-| INVM-E4 | A company pays out part of its profit | It appears as money in, with the tax withheld |
+| INVM-E4 | A company pays out part of its profit | It appears as money in, with the tax withheld. The example uses 30% |
 | INVM-E5 | A fund closes or merges | An alert 30 days before, with the options and dates |
 | INVM-E6 | A holding falls by 10% or more since the last summary | One message, on the same day, without urgency |
 | INVM-E7 | The customer dies or loses capacity | The plan stops. The page for relatives explains the next steps |

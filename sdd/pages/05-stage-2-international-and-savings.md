@@ -139,7 +139,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 
 **Rules**
 
-- The guarantee counts the main account, half of the shared account, pots, savings and other currencies. For Nina that is €29,232.41.
+- The guarantee counts the main account, half of the shared account, pots, savings and other currencies. For Nina that is €29,232.41. Investments aren't part of it, and from Stage 3 the page says so.
 - **Worked example for SAVE-E5:** €1,000.00 saved today for 12 months ends on Saturday 18 March 2028. It is paid on Monday 20 March 2028, with €26.14 of interest: €26.00, plus €0.14 for the two extra days.
 
 | Code | Situation | What the app does |
@@ -233,7 +233,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | --- | --- | --- |
 | SEE-1 | Ask about a choice in their own words | They type, for example, "a sofa for €900". The answer comes first: "Yes, this fits". Then the reason and the numbers, here a lowest point of €2,052.34 on 24 March. Nothing moves |
 | SEE-2 | Start from an example | Five examples: buy something, a new monthly cost, my rent goes up, earn more or less, spend less. A cost can be shared, half each with Tomas |
-| SEE-3 | Make it work when it doesn't fit | It suggests only what would fit: waiting until a date, taking it from savings, or a lower amount. It also offers to try it without a subscription. One tap shows the new answer. A loan is never suggested |
+| SEE-3 | Make it work when it doesn't fit | It suggests only what would fit: waiting until a date, taking it from savings, or a lower amount. It also offers to try it without the monthly investment, which can be paused at any time (Stage 3), or without a subscription. One tap shows the new answer. A loan is never suggested |
 | SEE-4 | Decide what "tight" means | It starts at less than €500.00 in the main account. They can change the amount |
 | SEE-5 | Look at several changes together | Up to five at once, with one answer for all of them |
 | SEE-6 | Correct a change | They can change the amount, name, kind, date and length, or remove it. Dates go up to 11 months ahead |
