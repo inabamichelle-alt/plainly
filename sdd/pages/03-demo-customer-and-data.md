@@ -168,6 +168,7 @@ These were needed to build currencies, travel and savings. No earlier figure cha
 | Where the pounds come from | £412.25 from Priya Nair on 16 March 2027, "Your part of the cottage, returned" |
 | Where the dollars come from | $154.00 from Hudson Craft Museum on 9 February 2027, "Online talk in January" |
 | Past trips to the United Kingdom | London on 12 March 2027 (€25.00), and Bath from 16 to 18 October 2026 (€110.00: Nordrail €86.00 and Priory Books €24.00) |
+| History of the savings account | Opened on 10 September 2025 with €5,835.20 from Banque Horizon. €200.00 from the main account on the 28th of each month, €3,600.00 more on 19 June 2026, and €900.00 taken out on 10 July 2026. Interest is paid on the last day of each month: €264.80 since the start, of which €192.36 since 1 April 2026 |
 | Interest earned in 2026 | €187.40 on the savings account, and €0.00 on fixed savings, which are paid at the end |
 | Tomas's salary, for splitting by income | €2,460.00 a month. Nina's part is 54% and his is 46% |
 | Example child for the Young account | Mila Keller, 12, born 4 May 2014 |

@@ -123,6 +123,8 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 
 **What it is for:** earning interest, with a clear idea of how much and when.
 
+**What the savings page shows:** the balance and rate, four shortcuts (Add money, Take out money, Growth, History), a small chart of what was earned in 12 months, links to fixed savings, the guarantee and the yearly document, and the four latest payments. The Grow tab also says how much was earned in 12 months.
+
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
 | SAVE-1 | See what savings earn | €12,400.00 at 2.00%, about €20.67 a month before tax |
@@ -132,6 +134,8 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | SAVE-5 | Decide what happens at the end | Return to the main account (default) or renew. An alert is sent 14 days before |
 | SAVE-6 | Know the money is protected | A page explains the European guarantee of €100,000 per person and per bank, and reminds visitors that Plainly is fictitious |
 | SAVE-7 | Get the yearly interest document | A sample PDF with the total interest and tax withheld |
+| SAVE-8 | See how their savings grow | "Growth" covers 3, 6 or 12 months, or all the time since the start. It shows the interest earned, a chart of the interest adding up or of the balance, the same figures as a table, and what changed: start, money in, money out, interest and today's balance. Nina earned €192.36 in 12 months and €264.80 since the start. About €11.55 more is on its way, paid on 31 March. If she leaves her money there, she earns about €248.00 in the next 12 months |
+| SAVE-9 | See the full history | "History" lists every payment by month, with filters for money in, money out and interest. The assistant also opens it, and answers "How much have my savings grown?" |
 
 **Rules**
 
@@ -147,6 +151,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | SAVE-E5 | The end date is a weekend or bank holiday | It is paid on the next working day, with interest for those days |
 | SAVE-E6 | Tax depends on the country | Amounts are always marked "before tax", with a link explaining why |
 | SAVE-E7 | The amount is under the minimum (€500.00 for fixed) | It says so while typing |
+| SAVE-E8 | The savings haven't earned anything yet | It says when the first interest is paid. If there is no money yet, it offers to add some |
 
 ## Shared account (SHAR)
 

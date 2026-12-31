@@ -3,7 +3,7 @@
 This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
 
 **Tagline:** Banking for all  
-**Status:** official, version 1.21, 31 December 2026  
+**Status:** official, version 1.22, 31 December 2026  
 **Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
 
 ## How to read it
@@ -86,6 +86,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | 2026-12-31 | Version 1.19: "Before you say yes" helps before a decision, with two new features, "See it before you decide" (SEE) and "Explain this letter" (LETT), both on page 5. New HOME-8 (page 4) and ASK-12 (page 8), five sample letters (page 3), and changes to Simple view (page 2), HOME-2 and My account (page 4), and the measured results (page 8). Four new answers, QA-299 to QA-302, bring the total to 302, and "can I afford this" moved from QA-35 to QA-299 (page 9) |
 | 2026-12-31 | Version 1.20: the assistant understands the two newest topics better, and the measured results are new (page 8). QA-298 uses the button's new name, "Move money", and QA-35 and QA-302 have one more way to ask (page 9) |
 | 2026-12-31 | Version 1.21: the button that starts reading aloud also stops it, on every screen (page 2). Changes to LETT-1 (page 5) and ASK-11 (page 8) |
+| 2026-12-31 | Version 1.22: the savings account shows how the money grows and its full history. New SAVE-8, SAVE-9 and SAVE-E8 (page 5), the history behind them (page 3), and the shortcuts of the savings page (page 2). No earlier figure changed |
 
 ## The pages
 

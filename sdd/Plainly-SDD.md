@@ -3,7 +3,7 @@
 This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
 
 **Tagline:** Banking for all  
-**Status:** official, version 1.21, 31 December 2026  
+**Status:** official, version 1.22, 31 December 2026  
 **Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
 
 ## How to read it
@@ -86,6 +86,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | 2026-12-31 | Version 1.19: "Before you say yes" helps before a decision, with two new features, "See it before you decide" (SEE) and "Explain this letter" (LETT), both on page 5. New HOME-8 (page 4) and ASK-12 (page 8), five sample letters (page 3), and changes to Simple view (page 2), HOME-2 and My account (page 4), and the measured results (page 8). Four new answers, QA-299 to QA-302, bring the total to 302, and "can I afford this" moved from QA-35 to QA-299 (page 9) |
 | 2026-12-31 | Version 1.20: the assistant understands the two newest topics better, and the measured results are new (page 8). QA-298 uses the button's new name, "Move money", and QA-35 and QA-302 have one more way to ask (page 9) |
 | 2026-12-31 | Version 1.21: the button that starts reading aloud also stops it, on every screen (page 2). Changes to LETT-1 (page 5) and ASK-11 (page 8) |
+| 2026-12-31 | Version 1.22: the savings account shows how the money grows and its full history. New SAVE-8, SAVE-9 and SAVE-E8 (page 5), the history behind them (page 3), and the shortcuts of the savings page (page 2). No earlier figure changed |
 
 ## The pages
 
@@ -319,7 +320,7 @@ The colors are **petrol, lilac and coral**, chosen on 29 December 2026 from thre
 | Icons: simple rounded lines in one thickness, drawn for Plainly or from a free set | Easy to recognise, and always next to a word |
 | Illustrations: simple shapes built from the brand shape, in petrol, lilac and coral. No stock photos | Free, and they look like one family |
 | Home and My account open with a petrol area at the top, and the rest of the page is a light sheet with rounded corners over it | The most important information comes first and stands out |
-| Main actions are round shortcuts, always with their name under the picture. Home: Send, Request, Add money, Move money. Payments: Send, Request, Move money, Send abroad, Pay a bill, Set up a bill. Cards: Freeze card, See the number, PIN, Limits. Grow: Create a pot, Move money, Savings account, Fixed savings | Quick to find, and a picture alone doesn't say what a button does |
+| Main actions are round shortcuts, always with their name under the picture. Home: Send, Request, Add money, Move money. Payments: Send, Request, Move money, Send abroad, Pay a bill, Set up a bill. Cards: Freeze card, See the number, PIN, Limits. Grow: Create a pot, Move money, Savings account, Fixed savings. Savings account: Add money, Take out money, Growth, History | Quick to find, and a picture alone doesn't say what a button does |
 | Each card shows one subject and one main number | Easy to read at a glance |
 | Accounts, cards and pots are tiles in two columns, or one column when the text is large | Less scrolling, and nothing is cut off |
 
@@ -604,6 +605,7 @@ These were needed to build currencies, travel and savings. No earlier figure cha
 | Where the pounds come from | £412.25 from Priya Nair on 16 March 2027, "Your part of the cottage, returned" |
 | Where the dollars come from | $154.00 from Hudson Craft Museum on 9 February 2027, "Online talk in January" |
 | Past trips to the United Kingdom | London on 12 March 2027 (€25.00), and Bath from 16 to 18 October 2026 (€110.00: Nordrail €86.00 and Priory Books €24.00) |
+| History of the savings account | Opened on 10 September 2025 with €5,835.20 from Banque Horizon. €200.00 from the main account on the 28th of each month, €3,600.00 more on 19 June 2026, and €900.00 taken out on 10 July 2026. Interest is paid on the last day of each month: €264.80 since the start, of which €192.36 since 1 April 2026 |
 | Interest earned in 2026 | €187.40 on the savings account, and €0.00 on fixed savings, which are paid at the end |
 | Tomas's salary, for splitting by income | €2,460.00 a month. Nina's part is 54% and his is 46% |
 | Example child for the Young account | Mila Keller, 12, born 4 May 2014 |
@@ -1222,6 +1224,8 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 
 **What it is for:** earning interest, with a clear idea of how much and when.
 
+**What the savings page shows:** the balance and rate, four shortcuts (Add money, Take out money, Growth, History), a small chart of what was earned in 12 months, links to fixed savings, the guarantee and the yearly document, and the four latest payments. The Grow tab also says how much was earned in 12 months.
+
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
 | SAVE-1 | See what savings earn | €12,400.00 at 2.00%, about €20.67 a month before tax |
@@ -1231,6 +1235,8 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | SAVE-5 | Decide what happens at the end | Return to the main account (default) or renew. An alert is sent 14 days before |
 | SAVE-6 | Know the money is protected | A page explains the European guarantee of €100,000 per person and per bank, and reminds visitors that Plainly is fictitious |
 | SAVE-7 | Get the yearly interest document | A sample PDF with the total interest and tax withheld |
+| SAVE-8 | See how their savings grow | "Growth" covers 3, 6 or 12 months, or all the time since the start. It shows the interest earned, a chart of the interest adding up or of the balance, the same figures as a table, and what changed: start, money in, money out, interest and today's balance. Nina earned €192.36 in 12 months and €264.80 since the start. About €11.55 more is on its way, paid on 31 March. If she leaves her money there, she earns about €248.00 in the next 12 months |
+| SAVE-9 | See the full history | "History" lists every payment by month, with filters for money in, money out and interest. The assistant also opens it, and answers "How much have my savings grown?" |
 
 **Rules**
 
@@ -1246,6 +1252,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | SAVE-E5 | The end date is a weekend or bank holiday | It is paid on the next working day, with interest for those days |
 | SAVE-E6 | Tax depends on the country | Amounts are always marked "before tax", with a link explaining why |
 | SAVE-E7 | The amount is under the minimum (€500.00 for fixed) | It says so while typing |
+| SAVE-E8 | The savings haven't earned anything yet | It says when the first interest is paid. If there is no money yet, it offers to add some |
 
 ## Shared account (SHAR)
 
@@ -2466,11 +2473,11 @@ This page explains how the spec turns into the app, how each stage is checked, a
 | --- | --- | --- | --- |
 | 2. The prototype itself | 1 |  | 10 |
 | 4. Stage 1 | 13 | 106 | 120 |
-| 5. Stage 2 | 10 | 66 | 67 |
+| 5. Stage 2 | 10 | 68 | 68 |
 | 6. Stage 3 | 5 | 33 | 43 |
 | 7. Stage 4 | 8 | 42 | 52 |
 | 8. Assistant | 1 | 12 | 21 |
-| **Total** | **38** | **259** | **313** |
+| **Total** | **38** | **261** | **314** |
 
 Page 9 adds 302 prepared answers, plus the glossary.
 

@@ -109,7 +109,7 @@ The colors are **petrol, lilac and coral**, chosen on 29 December 2026 from thre
 | Icons: simple rounded lines in one thickness, drawn for Plainly or from a free set | Easy to recognise, and always next to a word |
 | Illustrations: simple shapes built from the brand shape, in petrol, lilac and coral. No stock photos | Free, and they look like one family |
 | Home and My account open with a petrol area at the top, and the rest of the page is a light sheet with rounded corners over it | The most important information comes first and stands out |
-| Main actions are round shortcuts, always with their name under the picture. Home: Send, Request, Add money, Move money. Payments: Send, Request, Move money, Send abroad, Pay a bill, Set up a bill. Cards: Freeze card, See the number, PIN, Limits. Grow: Create a pot, Move money, Savings account, Fixed savings | Quick to find, and a picture alone doesn't say what a button does |
+| Main actions are round shortcuts, always with their name under the picture. Home: Send, Request, Add money, Move money. Payments: Send, Request, Move money, Send abroad, Pay a bill, Set up a bill. Cards: Freeze card, See the number, PIN, Limits. Grow: Create a pot, Move money, Savings account, Fixed savings. Savings account: Add money, Take out money, Growth, History | Quick to find, and a picture alone doesn't say what a button does |
 | Each card shows one subject and one main number | Easy to read at a glance |
 | Accounts, cards and pots are tiles in two columns, or one column when the text is large | Less scrolling, and nothing is cut off |
 
