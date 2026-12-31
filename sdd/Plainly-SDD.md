@@ -3,7 +3,7 @@
 This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
 
 **Tagline:** Banking for all  
-**Status:** official, version 1.25, 31 December 2026  
+**Status:** official, version 1.26, 31 December 2026  
 **Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
 
 ## How to read it
@@ -90,6 +90,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | 2026-12-31 | Version 1.23, details added after building Stage 3: investments are inside Grow, with a growth page and a history. New INVM-8 and INVM-9 (page 6), prices and results of every product (page 3), and more detail on the test, the suggestion, orders and costs (page 6). My account is now on Home only, and the other main tabs have Back, which leads to Home (pages 2 and 4). Changes to HELP-5 (page 4), SEE-3 (page 5), the assistant and its measured results (page 8). No earlier figure changed |
 | 2026-12-31 | Version 1.24: the place of Stage 4 is decided. The credit card is in Cards. Loans, mortgage and insurance share a page called "Loans and insurance", opened from Home and My account, and no longer in Grow (pages 2, 4, 7 and 8) |
 | 2026-12-31 | Version 1.25: a very small language model inside the app now helps the assistant choose among the prepared answers, and the measured results are new (page 8). Two more free sources are credited (pages 4 and 10). INVR-E3 says how income that varies is worked out (page 6). Cashback is in Cards, and the overdraft is on the main account's page (page 7 and QA-294 on page 9). The number of answers is the same |
+| 2026-12-31 | Version 1.26: the investor test is easier to find, from Grow, My account, Investments and the suggested questions. "Which type of investment is best for me?" now leads to the test, or to the mix that fits the profile. Changes to My account (page 4), INVP (page 6), ASK-2, ASK-8 and the suggested questions (page 8) |
 
 ## The pages
 
@@ -1083,6 +1084,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | You | Personal details | Name, birth date, phone, email, address, tax country, identity document |
 | You | Changes in my life | New job, move, separation, birth or death in the family |
 | Your account | Account details and documents | IBAN of each account, statements, contracts, proof of account |
+| Your account | Your investor profile | The test, the result and what fits the customer, from Stage 3 |
 | Your account | Limits and prices | All limits, the price list |
 | Your account | Loans and insurance | Loans, mortgage and insurance, from Stage 4 |
 | Settings | Security | Passcode, fingerprint or face, devices, trusted person, street mode |
@@ -1475,6 +1477,8 @@ All funds, companies, prices and results are invented. Nothing here is financial
 ## Investor profile (INVP)
 
 **What it is for:** finding out how much risk makes sense for this person. It happens as a conversation in the assistant, and takes about 4 minutes.
+
+**How to get there:** a line in Grow under the investments card, "Take the investor test", which becomes "Your investor profile: Balanced" after the test. My account has "Your investor profile" too. In Investments, its card is above the growth chart until there is a profile. The assistant offers it as well (ASK-7 and ASK-8).
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
@@ -1987,13 +1991,13 @@ The honest message appeared for all 52 unrelated questions written with these se
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
 | ASK-1 | Ask by tapping | Suggested questions and the full list by topic |
-| ASK-2 | Ask by typing | The matching steps above. The answer appears after a short, natural pause of under 1 second |
+| ASK-2 | Ask by typing | The matching steps above. The answer appears after a short, natural pause of under 1 second. This also works inside an embedded page that blocks forms |
 | ASK-3 | Go straight to a screen | "Where is my IBAN?" gives the answer and a button to that exact place |
 | ASK-4 | Ask about their money | The figure, the period it covers and a link to see the details. If balances are hidden, their own amounts are hidden here too, also in earlier answers |
 | ASK-5 | Start an action | The assistant prepares it, for example a transfer to Tomas. "Move 50 from savings to the shared account" fills in both accounts and the amount. "Invest €100 in Global Shares" prepares the purchase. The customer reviews and confirms on the normal screen. It never moves money, buys or sells itself |
 | ASK-6 | Learn a word or an idea | A short explanation, an example in euros, and "Explain it more simply" |
 | ASK-7 | Take the investor profile test | See INVP. All ten questions appear in the conversation |
-| ASK-8 | Get a recommendation | See INVR. If there is no profile, it offers the test first |
+| ASK-8 | Get a recommendation | See INVR. If there is no profile, it offers the test first. "Which type of investment is best for me?" works the same way. Without a profile, it says that it depends on the person, offers the test and gives a guide: savings for money needed within 2 years, and a broad fund for money that can stay 5 years or more. With a profile, it gives the mix, for example Balanced: 10% money market, 40% bonds and 50% shares. It says the mix can lose money in a bad year, and leads to the suggestion |
 | ASK-9 | Say if an answer helped | "Yes" or "No". "No" offers related questions and another way to get help |
 | ASK-10 | Start again or delete the conversation | Both in the menu, with a short confirmation |
 | ASK-11 | Listen or speak | "Read aloud" uses the browser's own voice if available, and the same button stops it. Speaking uses the phone keyboard's microphone |
@@ -2039,11 +2043,11 @@ The honest message appeared for all 52 unrelated questions written with these se
 
 | Coming from | First four suggestions |
 | --- | --- |
-| Home | Can I afford to buy something? · Can you explain a letter or a contract? · How much can I spend before payday? · Where is my IBAN? |
+| Home | Can I afford to buy something? · Can you explain a letter or a contract? · How much can I spend before payday? · What kind of investor am I? (from Stage 3) |
 | Payments | How do I send money? · I sent money to the wrong person · What does "name doesn't match" mean? · How do I stop a direct debit? |
 | Cards | Freeze my card · Why was my payment declined? · I don't recognise a payment · Change my limits |
-| Grow, from Stage 2 | How much do my savings earn? · How do I create a pot? · Easy access or fixed savings? · Is my money protected? |
-| Investments, from Stage 3 | How are my investments doing? · How much could I invest? · Can I lose money? · What is a fund? |
+| Grow, from Stage 2 | How much do my savings earn? · How do I create a pot? · Easy access or fixed savings? · What kind of investor am I? (from Stage 3) |
+| Investments, from Stage 3 | How are my investments doing? · What kind of investor am I? · How much could I invest? · Can I lose money? |
 | Products and lessons, from Stage 3 | What is a fund? · How do I choose a fund? · Which investment will go up most? · What does investing cost? |
 | Investor profile and suggestion, from Stage 3 | What kind of investor am I? · What do the five profiles mean? · Why do you ask about my income and savings? · Saving or investing? |
 | Loans and insurance, from Stage 4 | How much could I borrow for a home? · Should I repay my loan early? · Can I afford a new loan? · What does my phone insurance cover? |

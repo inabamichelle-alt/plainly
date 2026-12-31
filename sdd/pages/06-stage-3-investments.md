@@ -20,6 +20,8 @@ All funds, companies, prices and results are invented. Nothing here is financial
 
 **What it is for:** finding out how much risk makes sense for this person. It happens as a conversation in the assistant, and takes about 4 minutes.
 
+**How to get there:** a line in Grow under the investments card, "Take the investor test", which becomes "Your investor profile: Balanced" after the test. My account has "Your investor profile" too. In Investments, its card is above the growth chart until there is a profile. The assistant offers it as well (ASK-7 and ASK-8).
+
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
 | INVP-1 | Understand why it's needed | One screen: what is asked, how long it takes, how answers are used, and that honest answers matter most |

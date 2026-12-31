@@ -371,6 +371,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | You | Personal details | Name, birth date, phone, email, address, tax country, identity document |
 | You | Changes in my life | New job, move, separation, birth or death in the family |
 | Your account | Account details and documents | IBAN of each account, statements, contracts, proof of account |
+| Your account | Your investor profile | The test, the result and what fits the customer, from Stage 3 |
 | Your account | Limits and prices | All limits, the price list |
 | Your account | Loans and insurance | Loans, mortgage and insurance, from Stage 4 |
 | Settings | Security | Passcode, fingerprint or face, devices, trusted person, street mode |
