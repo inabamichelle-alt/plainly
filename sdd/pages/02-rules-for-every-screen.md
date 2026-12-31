@@ -65,6 +65,7 @@ The standard is WCAG 2.2 level AA, the international accessibility standard, plu
 | Passcodes | Pasting and password managers work. No puzzles |
 | Charts | Always with a text summary and a table view |
 | Repeated information | Never asked for twice in the same task |
+| Reading aloud | The same button starts and stops the voice. While it speaks, the button says "Stop reading" and stays in view when scrolling. The voice also stops at the end, when the screen closes, and when another text starts. Hidden amounts are read as "a hidden amount" |
 
 **Simple view** is a setting anyone can switch on, offered to everyone during account opening and in settings. It increases text and buttons by about 25% and reduces Home to the balance, four main actions, "Before you say yes", the accounts, what needs attention and the last three transactions. All features remain available. The app never suggests it because of someone's age.
 

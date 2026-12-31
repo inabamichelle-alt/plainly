@@ -275,7 +275,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
-| LETT-1 | Understand a letter quickly | They choose a sample. "In short" says it in one or two sentences, then what it costs and what to watch out for. "Read the explanation aloud" uses the browser's own voice if available |
+| LETT-1 | Understand a letter quickly | They choose a sample. "In short" says it in one or two sentences, then what it costs and what to watch out for. "Read the explanation aloud" uses the browser's own voice if available, and the same button stops it |
 | LETT-2 | Check that the explanation is right | Every point has "See the original words", which opens the exact clause it comes from |
 | LETT-3 | Remember the dates | Important dates are listed. "Remind me" sets a reminder for that day and one week before |
 | LETT-4 | Ask about the letter | Three prepared questions for each letter, such as "Can they raise the price?", with the answer and its clause |

@@ -3,7 +3,7 @@
 This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
 
 **Tagline:** Banking for all  
-**Status:** official, version 1.20, 31 December 2026  
+**Status:** official, version 1.21, 31 December 2026  
 **Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
 
 ## How to read it
@@ -85,6 +85,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | 2026-12-31 | Version 1.18: a clearer layout, with a petrol top, round shortcuts, one number per card and tiles. "Create an account" and "Sign in" have their own pages, and Sign out is at the top and the end of My account. New: SIGN-6, SIGN-7 and SIGN-E8. Changes to the look and Welcome (page 2), OPEN-1, SIGN-4, HOME, CARD and PROF-13 (page 4), Grow (page 5) and QA-96 (page 9) |
 | 2026-12-31 | Version 1.19: "Before you say yes" helps before a decision, with two new features, "See it before you decide" (SEE) and "Explain this letter" (LETT), both on page 5. New HOME-8 (page 4) and ASK-12 (page 8), five sample letters (page 3), and changes to Simple view (page 2), HOME-2 and My account (page 4), and the measured results (page 8). Four new answers, QA-299 to QA-302, bring the total to 302, and "can I afford this" moved from QA-35 to QA-299 (page 9) |
 | 2026-12-31 | Version 1.20: the assistant understands the two newest topics better, and the measured results are new (page 8). QA-298 uses the button's new name, "Move money", and QA-35 and QA-302 have one more way to ask (page 9) |
+| 2026-12-31 | Version 1.21: the button that starts reading aloud also stops it, on every screen (page 2). Changes to LETT-1 (page 5) and ASK-11 (page 8) |
 
 ## The pages
 
@@ -274,6 +275,7 @@ The standard is WCAG 2.2 level AA, the international accessibility standard, plu
 | Passcodes | Pasting and password managers work. No puzzles |
 | Charts | Always with a text summary and a table view |
 | Repeated information | Never asked for twice in the same task |
+| Reading aloud | The same button starts and stops the voice. While it speaks, the button says "Stop reading" and stays in view when scrolling. The voice also stops at the end, when the screen closes, and when another text starts. Hidden amounts are read as "a hidden amount" |
 
 **Simple view** is a setting anyone can switch on, offered to everyone during account opening and in settings. It increases text and buttons by about 25% and reduces Home to the balance, four main actions, "Before you say yes", the accounts, what needs attention and the last three transactions. All features remain available. The app never suggests it because of someone's age.
 
@@ -1372,7 +1374,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
-| LETT-1 | Understand a letter quickly | They choose a sample. "In short" says it in one or two sentences, then what it costs and what to watch out for. "Read the explanation aloud" uses the browser's own voice if available |
+| LETT-1 | Understand a letter quickly | They choose a sample. "In short" says it in one or two sentences, then what it costs and what to watch out for. "Read the explanation aloud" uses the browser's own voice if available, and the same button stops it |
 | LETT-2 | Check that the explanation is right | Every point has "See the original words", which opens the exact clause it comes from |
 | LETT-3 | Remember the dates | Important dates are listed. "Remind me" sets a reminder for that day and one week before |
 | LETT-4 | Ask about the letter | Three prepared questions for each letter, such as "Can they raise the price?", with the answer and its clause |
@@ -1928,7 +1930,7 @@ The honest message appeared for 38 of 40 newly written unrelated questions, and 
 | ASK-8 | Get a recommendation | See INVR. If there is no profile, it offers the test first |
 | ASK-9 | Say if an answer helped | "Yes" or "No". "No" offers related questions and another way to get help |
 | ASK-10 | Start again or delete the conversation | Both in the menu, with a short confirmation |
-| ASK-11 | Listen or speak | "Read aloud" uses the browser's own voice if available. Speaking uses the phone keyboard's microphone |
+| ASK-11 | Listen or speak | "Read aloud" uses the browser's own voice if available, and the same button stops it. Speaking uses the phone keyboard's microphone |
 | ASK-12 | Ask if they can afford something | "Can I afford a sofa for €900?" or "What if my rent goes up €250?" is worked out in the conversation, with the same answer as in SEE. A button shows it month by month |
 
 ## Rules

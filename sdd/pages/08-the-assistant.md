@@ -70,7 +70,7 @@ The honest message appeared for 38 of 40 newly written unrelated questions, and 
 | ASK-8 | Get a recommendation | See INVR. If there is no profile, it offers the test first |
 | ASK-9 | Say if an answer helped | "Yes" or "No". "No" offers related questions and another way to get help |
 | ASK-10 | Start again or delete the conversation | Both in the menu, with a short confirmation |
-| ASK-11 | Listen or speak | "Read aloud" uses the browser's own voice if available. Speaking uses the phone keyboard's microphone |
+| ASK-11 | Listen or speak | "Read aloud" uses the browser's own voice if available, and the same button stops it. Speaking uses the phone keyboard's microphone |
 | ASK-12 | Ask if they can afford something | "Can I afford a sofa for €900?" or "What if my rent goes up €250?" is worked out in the conversation, with the same answer as in SEE. A button shows it month by month |
 
 ## Rules
