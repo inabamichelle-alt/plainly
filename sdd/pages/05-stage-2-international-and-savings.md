@@ -231,7 +231,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
-| SEE-1 | Ask about a choice in their own words | They type, for example, "a sofa for €900". The answer comes first: "Yes, this fits". Then the reason and the numbers, here a lowest point of €2,052.34 on 24 March. Nothing moves |
+| SEE-1 | Ask about a choice in their own words | They type, for example, "a sofa for €900". The answer comes first: "Yes, this fits". Then the reason and the numbers, here a lowest point of €1,416.68 on 26 April. Nothing moves |
 | SEE-2 | Start from an example | Five examples: buy something, a new monthly cost, my rent goes up, earn more or less, spend less. A cost can be shared, half each with Tomas |
 | SEE-3 | Make it work when it doesn't fit | It suggests only what would fit: waiting until a date, taking it from savings, or a lower amount. It also offers to try it without the monthly investment, which can be paused at any time (Stage 3), or without a subscription. One tap shows the new answer. A loan is never suggested |
 | SEE-4 | Decide what "tight" means | It starts at less than €500.00 in the main account. They can change the amount |
@@ -249,7 +249,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | Yes, this fits | The main account stays above the "tight" amount for the next 12 months, and money is left over each month |
 | Yes. This leaves you more | Every change means spending less or earning more |
 | Yes, your savings can pay for this | The amount comes from savings, so the main account doesn't change |
-| You can, but March will be tight | The account goes below the "tight" amount, but not below zero. It names the month |
+| You can, but April will be tight | The account goes below the "tight" amount, but not below zero. It names the month. Example: a bike for €2,000.00, which leaves €316.68 |
 | It fits, with nothing left to save | More goes out than comes in, but the money lasts more than five years |
 | It fits now, but not for long | More goes out than comes in. It says after how many months or years the account would be empty |
 | Not yet. You would be short in March | The account goes below zero within 12 months. It gives the date and the amount |
@@ -260,7 +260,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 - It looks at the main account for the next 12 months: income, bills, planned payments, and an average for everything else. Savings and pots aren't counted.
 - It guesses nothing about future prices, interest or income, and says that it is an estimate.
 - "How we work this out" is on the same page as the answer.
-- When later stages add investments, loans or insurance, their regular payments count too.
+- The investment plan, the credit card bill, loans and insurance count too, from the stage that adds them.
 
 | Code | Situation | What the app does |
 | --- | --- | --- |

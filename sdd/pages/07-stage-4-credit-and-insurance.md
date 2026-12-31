@@ -8,11 +8,11 @@ This stage lets people borrow and protect themselves with the full cost visible.
 
 - Every place that offers credit shows this sentence clearly: "Borrowing money costs money."
 - The total to repay in euros is as visible as the monthly payment.
-- The app never offers credit when someone is short of money for groceries or bills. It offers a plan first.
+- The app never offers credit when someone is short of money for groceries or bills. It offers a plan first. Money is short when the main account is below zero, when it can't cover the bills before payday, or when a loan or card payment was missed.
 - No pre-approved credit, no limit raised without a request, and no pre-ticked insurance.
 - Every credit agreement can be cancelled within 14 days without giving a reason.
 - An automatic decision always comes with the main reasons and a way to ask for a person to review it. The spec includes that review. The prototype simulates its answer.
-- **What someone can afford:** all debt payments together stay under 35% of income, and the new payment must fit in what is usually left over each month. For a mortgage, the first estimate uses only the 35% limit. The application then checks what is left over without the rent it replaces.
+- **What someone can afford:** all debt payments together stay under 35% of income, and the new payment must fit in what is usually left over each month. For a mortgage, the first estimate uses only the 35% limit. The application then checks what is left over without the rent it replaces. For a credit card, the minimum payment of 5% of the limit must fit in what is usually left. For paying in parts, the check starts with the third plan (PART-E3).
 
 ## Credit card (CRED)
 
@@ -21,11 +21,11 @@ This stage lets people borrow and protect themselves with the full cost visible.
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
 | CRED-1 | See where they stand | Used €642.80, available €2,357.20, limit €3,000.00. Bill closes on 25 March, paid on 10 April |
-| CRED-2 | Apply for a card | Income and costs are already known and only need checking. The answer is immediate, with the reasons |
+| CRED-2 | Apply for a card | Income and costs are already known and only need checking. The answer is immediate, with the reasons. For Nina, a new card could have a limit of €2,300.00 at most |
 | CRED-3 | Choose how to pay the bill | In full (default, no interest), a chosen amount, or the minimum: 5% or €25.00, whichever is higher |
 | CRED-4 | Pay early | Any amount, at any time. The available amount updates at once |
 | CRED-5 | Understand a bill | Purchases, payments, interest and fees, each explained |
-| CRED-6 | Change the limit | Lowering is immediate. Raising needs a check of what they can afford |
+| CRED-6 | Change the limit | Lowering is immediate. Raising needs a check of what they can afford. If the answer is no, it offers the highest limit that fits |
 | CRED-7 | Use the card controls | The same as CARD-1 to CARD-11 |
 
 **What the choice of payment means.** For a €642.80 bill at 16.9% a year:
@@ -86,7 +86,7 @@ This stage lets people borrow and protect themselves with the full cost visible.
 | Code | Situation | What the app does |
 | --- | --- | --- |
 | OVER-E1 | It is off and a payment is larger than the balance | The payment is declined without a fee |
-| OVER-E2 | The account is below zero for 60 days | A suggestion to repay in smaller steps, which costs less |
+| OVER-E2 | The account is below zero for 60 days | A suggestion to repay in 6 steps at 6.4% a year, which costs less |
 | OVER-E3 | A payment made offline takes the account below zero without an overdraft | No fee for 7 days, and a clear explanation |
 | OVER-E4 | They switch it off while in use | It sets an end date and shows how to get back to zero |
 
@@ -108,9 +108,11 @@ This stage lets people borrow and protect themselves with the full cost visible.
 
 | Length | Each month | Extra cost | Can Nina afford it? |
 | --- | --- | --- | --- |
-| 24 months | €178.00 | €272.10 | No. She usually has €119.10 left |
-| 36 months | €122.41 | €406.76 | No, by a few euros |
-| 48 months | €94.68 | €544.64 | Yes |
+| 24 months | €178.00 | €272.09 | No. She usually has €119.10 left |
+| 36 months | €122.41 | €406.93 | No, by a few euros |
+| 48 months | €94.68 | €544.34 | Yes |
+
+The last payment is adjusted to the cent, so it differs a little from the others.
 
 This example is deliberate. The app has to tell Nina that the cheaper loan doesn't fit her month, and that the longer one costs twice as much. It also suggests borrowing less or using her savings, which would cost far less.
 
@@ -161,7 +163,7 @@ This example is deliberate. The app has to tell Nina that the cheaper loan doesn
 | Home | €11.50 a month | Fire, water, theft, damage to neighbours | Lack of maintenance |
 | Travel | €9.80 a trip | Medical costs, cancellation, luggage | Trips started before buying |
 | Life | €8.40 a month | A sum paid to chosen people | Undeclared health conditions |
-| Car | Quote only | Damage to others, optional damage to own car | Undeclared drivers |
+| Car | €42.00 a month, price only. It can't be bought in the app | Damage to others, optional damage to own car | Undeclared drivers |
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
@@ -218,4 +220,4 @@ This example is deliberate. The app has to tell Nina that the cheaper loan doesn
 | REWA-E1 | The purchase is returned | The cashback is cancelled, with a line explaining it |
 | REWA-E2 | It doesn't appear after a purchase | It shows the usual delay (up to 5 days), then a way to report it |
 | REWA-E3 | The offer ended before the purchase was final | The date of purchase counts |
-| REWA-E4 | The customer has set a tight budget for that category | The offer isn't promoted |
+| REWA-E4 | The budget for that category is nearly used, with less than 15% left | The offer isn't promoted. It is listed under "Not shown as offers", with the reason |

@@ -3,7 +3,7 @@
 This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
 
 **Tagline:** Banking for all  
-**Status:** official, version 1.26, 31 December 2026  
+**Status:** official, version 1.27, 31 December 2026  
 **Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
 
 ## How to read it
@@ -91,6 +91,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | 2026-12-31 | Version 1.24: the place of Stage 4 is decided. The credit card is in Cards. Loans, mortgage and insurance share a page called "Loans and insurance", opened from Home and My account, and no longer in Grow (pages 2, 4, 7 and 8) |
 | 2026-12-31 | Version 1.25: a very small language model inside the app now helps the assistant choose among the prepared answers, and the measured results are new (page 8). Two more free sources are credited (pages 4 and 10). INVR-E3 says how income that varies is worked out (page 6). Cashback is in Cards, and the overdraft is on the main account's page (page 7 and QA-294 on page 9). The number of answers is the same |
 | 2026-12-31 | Version 1.26: the investor test is easier to find, from Grow, My account, Investments and the suggested questions. "Which type of investment is best for me?" now leads to the test, or to the mix that fits the profile. Changes to My account (page 4), INVP (page 6), ASK-2, ASK-8 and the suggested questions (page 8) |
+| 2026-12-31 | Version 1.27, details added after building Stage 4, the last one. New section with the loan, card, insurance and cashback details, and the prices (page 3). The credit card bill now counts in "See it before you decide", so its examples have new figures (pages 3 and 5). The example loan is worked out to the cent, and there is more detail on card limits, paying in parts and car insurance (page 7). Changes to HOME, My account and HELP-5 (page 4), and to the suggested questions, ASK-E11, ASK-E13 and the measured results (page 8) |
 
 ## The pages
 
@@ -594,6 +595,11 @@ All invented and all fixed. The app calls them "example rates".
 | Shares and bonds (Stage 3) | €1.00 per order |
 | Crypto (Stage 3) | 1% per order |
 | Moving investments from another bank (Stage 3) | No fee |
+| Credit card (Stage 4) | No fee. No interest if the bill is paid in full, otherwise 16.9% a year |
+| Paying in parts (Stage 4) | 3 parts: no fee and no interest. 6 or 12 parts: 12.9% a year |
+| Overdraft (Stage 4) | 9.9% a year, only for the days it is used |
+| Personal loan (Stage 4) | 6.4% a year, 6.6% with everything included. Repaying early has no fee |
+| Insurance (Stage 4) | Phone from €4.80 a month, home from €9.10 a month, travel from €4.90 a trip, life from €8.40 a month, car €42.00 a month as an example |
 
 | €1.00 equals | Rate |
 | --- | --- |
@@ -644,7 +650,7 @@ These were needed to build currencies, travel and savings. No earlier figure cha
 | Planned payments: shared account, loan, investment plan and savings | €1,430.90 a month |
 | Everything else: the six-month average of €1,390.00, minus the bills | €1,318.21 a month |
 | Left over each month | €119.10 |
-| Lowest point in the next 12 months, without any change | €2,952.34 on 24 March 2027 |
+| Lowest point in the next 12 months, without any change | €2,316.68 on 26 April 2027. The credit card bill of €642.80 on 10 April is included |
 
 **The sample letters** for "Explain this letter". Halden Homes and Central Collection Office are invented names used only here.
 
@@ -704,6 +710,39 @@ Nina put in €3,000.00: €1,800.00 on 10 March 2026, then €100.00 a month fo
 | City of Aldenburg 2031 | €100.35 | From 2023: −9%, +4.1%, +3%, +2.8% | 2023: €910 | Until 30 June 2031 |
 | Bitcoin | €80,000.00 | +310%, −73%, +88%, +240%, +55%, −64%, +130%, +95%, −28%, +12% | 2018: €270 | No safe period |
 | Ether | €2,800.00 | +420%, −82%, +5%, +390%, +310%, −68%, +80%, +45%, −39%, +8% | 2018: €180 | No safe period |
+
+## Credit and insurance (Stage 4)
+
+| Detail | Value |
+| --- | --- |
+| Personal loan | €6,000.00 on 6 July 2026, at 5.4% a year, 36 payments of €180.90 on the 5th |
+| Credit card | Since 16 November 2026 |
+| New loans | From €500.00 to €25,000.00, over 12 to 84 months |
+| Phone insurance | Since 22 October 2025, with theft included. Renews on 22 October 2027 |
+| Cashback | Offers from Nordrail and Kino Palace are on. €1.18 is waiting and €3.40 is confirmed. It is paid on the 1st |
+
+**What each insurance offers.** The example price includes the options marked "on". Taking one off or adding one changes the price at once.
+
+| Insurance | Example price | Options | Excess | Pays at most |
+| --- | --- | --- | --- | --- |
+| Phone | €6.90 a month | Theft (on, €2.10) · Excess of €25.00 (€1.80) | €50.00 | €900.00 a year |
+| Home | €11.50 a month | Theft (on, €2.40) · Bicycle, also outside (€1.90) · Up to €50,000.00 (€3.10) | €150.00 | €30,000.00 |
+| Travel | €9.80 a trip | Cancelling (on, €3.20) · Luggage (on, €1.70) | €50.00 | €100,000.00 for medical costs |
+| Life | €8.40 a month | €100,000.00 instead (€7.60) | None | €50,000.00 |
+| Car, price only | €42.00 a month | Damage to your own car (€26.50) | €250.00 | No limit for people hurt |
+
+**Example claim:** a broken phone, €300.00. Accepted, it pays €250.00 after the excess. Accepted in part, it pays €190.00, because the phone is older than one year (20% less).
+
+**Cashback offers**
+
+| Shop | Cashback | Until |
+| --- | --- | --- |
+| Nordrail | 2% | 31 May 2027 |
+| Kino Palace | 5% | 11 April 2027 |
+| Osteria Nove | 3% | 30 April 2027 |
+| Vela Air | 1% | 30 June 2027 |
+| Novella | 4% | 30 April 2027 |
+| Maison Fil | 6% | 31 March 2027 |
 
 ## A second customer for account opening
 
@@ -796,7 +835,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 
 **What it is for:** answering "How am I doing?" in five seconds.
 
-**What it shows, in order:** the My account button (top left), search, messages and help, the total, four shortcuts (Send, Request, Add money, Move money), the main account with what is left after bills, "Your budgets", "Before you say yes" (from Stage 2), "Your money" (tiles for the other accounts, savings, investments and cards, and from Stage 4 "Loans and insurance"), "Set up a bill", "Add an account", what needs attention, latest transactions, spending this month.
+**What it shows, in order:** the My account button (top left), search, messages and help, the total, four shortcuts (Send, Request, Add money, Move money), the main account with what is left after bills, "Your budgets", "Before you say yes" (from Stage 2), "Your money" (tiles for the other accounts, savings, investments and cards, and from Stage 4 "Loans and insurance", with what is left to repay and the note "Not in your total"), "Set up a bill", "Add an account", what needs attention, latest transactions, spending this month.
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
@@ -1086,7 +1125,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | Your account | Account details and documents | IBAN of each account, statements, contracts, proof of account |
 | Your account | Your investor profile | The test, the result and what fits the customer, from Stage 3 |
 | Your account | Limits and prices | All limits, the price list |
-| Your account | Loans and insurance | Loans, mortgage and insurance, from Stage 4 |
+| Your account | Loans and insurance | Loans, mortgage, insurance and claims, from Stage 4 |
 | Settings | Security | Passcode, fingerprint or face, devices, trusted person, street mode |
 | Settings | Alerts | What to be told about, and how |
 | Settings | Display | Simple view, text size, contrast, less movement |
@@ -1137,7 +1176,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | HELP-2 | Learn by doing | Short guided tours of 3 to 5 steps, such as "Send money for the first time", with practice amounts |
 | HELP-3 | Reach a person in an emergency | The spec includes a phone line for lost cards and fraud. The prototype shows the number as an example and doesn't call |
 | HELP-4 | Make a complaint | A form, a reference number, an answer within 15 working days, and the independent body to contact next |
-| HELP-5 | Understand a word | A glossary of banking words in one sentence each. With the investing words from Stage 3, it has 101 |
+| HELP-5 | Understand a word | A glossary of banking words in one sentence each. With the words for investing, credit and insurance, it has 117 |
 | HELP-6 | Know how accessible the app is | An accessibility page in plain words, with a way to report a problem |
 
 | Code | Situation | What the app does |
@@ -1382,7 +1421,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
-| SEE-1 | Ask about a choice in their own words | They type, for example, "a sofa for €900". The answer comes first: "Yes, this fits". Then the reason and the numbers, here a lowest point of €2,052.34 on 24 March. Nothing moves |
+| SEE-1 | Ask about a choice in their own words | They type, for example, "a sofa for €900". The answer comes first: "Yes, this fits". Then the reason and the numbers, here a lowest point of €1,416.68 on 26 April. Nothing moves |
 | SEE-2 | Start from an example | Five examples: buy something, a new monthly cost, my rent goes up, earn more or less, spend less. A cost can be shared, half each with Tomas |
 | SEE-3 | Make it work when it doesn't fit | It suggests only what would fit: waiting until a date, taking it from savings, or a lower amount. It also offers to try it without the monthly investment, which can be paused at any time (Stage 3), or without a subscription. One tap shows the new answer. A loan is never suggested |
 | SEE-4 | Decide what "tight" means | It starts at less than €500.00 in the main account. They can change the amount |
@@ -1400,7 +1439,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | Yes, this fits | The main account stays above the "tight" amount for the next 12 months, and money is left over each month |
 | Yes. This leaves you more | Every change means spending less or earning more |
 | Yes, your savings can pay for this | The amount comes from savings, so the main account doesn't change |
-| You can, but March will be tight | The account goes below the "tight" amount, but not below zero. It names the month |
+| You can, but April will be tight | The account goes below the "tight" amount, but not below zero. It names the month. Example: a bike for €2,000.00, which leaves €316.68 |
 | It fits, with nothing left to save | More goes out than comes in, but the money lasts more than five years |
 | It fits now, but not for long | More goes out than comes in. It says after how many months or years the account would be empty |
 | Not yet. You would be short in March | The account goes below zero within 12 months. It gives the date and the amount |
@@ -1411,7 +1450,7 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 - It looks at the main account for the next 12 months: income, bills, planned payments, and an average for everything else. Savings and pots aren't counted.
 - It guesses nothing about future prices, interest or income, and says that it is an estimate.
 - "How we work this out" is on the same page as the answer.
-- When later stages add investments, loans or insurance, their regular payments count too.
+- The investment plan, the credit card bill, loans and insurance count too, from the stage that adds them.
 
 | Code | Situation | What the app does |
 | --- | --- | --- |
@@ -1574,7 +1613,7 @@ Before the result is saved, the app checks it with the customer: "In a bad year,
 | Usually left over each month | €119.10 |
 | **Extra monthly amount suggested, at most** | **€50.00** |
 
-Nina's loan costs 5.4% a year, so check 4 applies and she sees both options. The loan appears here even though its own page arrives in Stage 4:
+Nina's loan costs 5.4% a year, so check 4 applies and she sees both options. From Stage 4, the loan also has its own page:
 
 | Option | What it does |
 | --- | --- |
@@ -1713,11 +1752,11 @@ This stage lets people borrow and protect themselves with the full cost visible.
 
 - Every place that offers credit shows this sentence clearly: "Borrowing money costs money."
 - The total to repay in euros is as visible as the monthly payment.
-- The app never offers credit when someone is short of money for groceries or bills. It offers a plan first.
+- The app never offers credit when someone is short of money for groceries or bills. It offers a plan first. Money is short when the main account is below zero, when it can't cover the bills before payday, or when a loan or card payment was missed.
 - No pre-approved credit, no limit raised without a request, and no pre-ticked insurance.
 - Every credit agreement can be cancelled within 14 days without giving a reason.
 - An automatic decision always comes with the main reasons and a way to ask for a person to review it. The spec includes that review. The prototype simulates its answer.
-- **What someone can afford:** all debt payments together stay under 35% of income, and the new payment must fit in what is usually left over each month. For a mortgage, the first estimate uses only the 35% limit. The application then checks what is left over without the rent it replaces.
+- **What someone can afford:** all debt payments together stay under 35% of income, and the new payment must fit in what is usually left over each month. For a mortgage, the first estimate uses only the 35% limit. The application then checks what is left over without the rent it replaces. For a credit card, the minimum payment of 5% of the limit must fit in what is usually left. For paying in parts, the check starts with the third plan (PART-E3).
 
 ## Credit card (CRED)
 
@@ -1726,11 +1765,11 @@ This stage lets people borrow and protect themselves with the full cost visible.
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
 | CRED-1 | See where they stand | Used €642.80, available €2,357.20, limit €3,000.00. Bill closes on 25 March, paid on 10 April |
-| CRED-2 | Apply for a card | Income and costs are already known and only need checking. The answer is immediate, with the reasons |
+| CRED-2 | Apply for a card | Income and costs are already known and only need checking. The answer is immediate, with the reasons. For Nina, a new card could have a limit of €2,300.00 at most |
 | CRED-3 | Choose how to pay the bill | In full (default, no interest), a chosen amount, or the minimum: 5% or €25.00, whichever is higher |
 | CRED-4 | Pay early | Any amount, at any time. The available amount updates at once |
 | CRED-5 | Understand a bill | Purchases, payments, interest and fees, each explained |
-| CRED-6 | Change the limit | Lowering is immediate. Raising needs a check of what they can afford |
+| CRED-6 | Change the limit | Lowering is immediate. Raising needs a check of what they can afford. If the answer is no, it offers the highest limit that fits |
 | CRED-7 | Use the card controls | The same as CARD-1 to CARD-11 |
 
 **What the choice of payment means.** For a €642.80 bill at 16.9% a year:
@@ -1791,7 +1830,7 @@ This stage lets people borrow and protect themselves with the full cost visible.
 | Code | Situation | What the app does |
 | --- | --- | --- |
 | OVER-E1 | It is off and a payment is larger than the balance | The payment is declined without a fee |
-| OVER-E2 | The account is below zero for 60 days | A suggestion to repay in smaller steps, which costs less |
+| OVER-E2 | The account is below zero for 60 days | A suggestion to repay in 6 steps at 6.4% a year, which costs less |
 | OVER-E3 | A payment made offline takes the account below zero without an overdraft | No fee for 7 days, and a clear explanation |
 | OVER-E4 | They switch it off while in use | It sets an end date and shows how to get back to zero |
 
@@ -1813,9 +1852,11 @@ This stage lets people borrow and protect themselves with the full cost visible.
 
 | Length | Each month | Extra cost | Can Nina afford it? |
 | --- | --- | --- | --- |
-| 24 months | €178.00 | €272.10 | No. She usually has €119.10 left |
-| 36 months | €122.41 | €406.76 | No, by a few euros |
-| 48 months | €94.68 | €544.64 | Yes |
+| 24 months | €178.00 | €272.09 | No. She usually has €119.10 left |
+| 36 months | €122.41 | €406.93 | No, by a few euros |
+| 48 months | €94.68 | €544.34 | Yes |
+
+The last payment is adjusted to the cent, so it differs a little from the others.
 
 This example is deliberate. The app has to tell Nina that the cheaper loan doesn't fit her month, and that the longer one costs twice as much. It also suggests borrowing less or using her savings, which would cost far less.
 
@@ -1866,7 +1907,7 @@ This example is deliberate. The app has to tell Nina that the cheaper loan doesn
 | Home | €11.50 a month | Fire, water, theft, damage to neighbours | Lack of maintenance |
 | Travel | €9.80 a trip | Medical costs, cancellation, luggage | Trips started before buying |
 | Life | €8.40 a month | A sum paid to chosen people | Undeclared health conditions |
-| Car | Quote only | Damage to others, optional damage to own car | Undeclared drivers |
+| Car | €42.00 a month, price only. It can't be bought in the app | Damage to others, optional damage to own car | Undeclared drivers |
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
@@ -1923,7 +1964,7 @@ This example is deliberate. The app has to tell Nina that the cheaper loan doesn
 | REWA-E1 | The purchase is returned | The cashback is cancelled, with a line explaining it |
 | REWA-E2 | It doesn't appear after a purchase | It shows the usual delay (up to 5 days), then a way to report it |
 | REWA-E3 | The offer ended before the purchase was final | The date of purchase counts |
-| REWA-E4 | The customer has set a tight budget for that category | The offer isn't promoted |
+| REWA-E4 | The budget for that category is nearly used, with less than 15% left | The offer isn't promoted. It is listed under "Not shown as offers", with the reason |
 
 ---
 
@@ -1966,25 +2007,26 @@ Three suggested questions follow that message, chosen from the closest topic.
 This runs in the visitor's browser and costs nothing.
 
 1. **Tidy the text.** Ignore capitals, accents, punctuation and small words. Correct common typing errors.
-2. **Check for urgent words first:** stolen, lost, scam, someone called, didn't make this payment, can't pay, and similar. These always win.
+2. **Check for urgent words first:** stolen, lost, scam, someone called, didn't make this payment, can't pay, and similar. These always win. If someone says they "found" lost money and asks for a fee, the warning about that second scam comes first (QA-188).
 3. **Compare the question with every answer, in two ways.** A table says how much each word, and each pair of words, speaks for or against each answer. Words that mean the same count as equal: "block", "freeze", "lock", "stop" a card. A very small language model made for Plainly, about 1 MB with 12,000 words, compares the meaning, so wording that is in no example can still be understood. Both learned beforehand from more than 30,000 example questions, and they choose together. Written rules for common patterns, such as "what if I lose my card", help only when the result isn't clear.
 4. **Pick out details** such as a shop, category, month, person or amount: "How much did I spend on groceries in February?"
 5. **Decide:** a clear match is answered. If two or three are close, it asks "Did you mean one of these?". If nothing fits, it shows the honest message.
 
 Each answer needs at least five other phrasings, including short ones ("iban?"), long ones, and ones with a typing error. The database on page 9 already has five or more for every answer. More are added when testing shows a gap. The example questions come from this database, from questions written for Plainly and from two free public collections (page 10).
 
-**Measured on 31 December 2026.** The goal is 9 out of 10 (page 10). Investing questions asked in a roundabout way are still below it.
+**Measured on 31 December 2026.** The goal is 9 out of 10 (page 10). Questions about investing, credit and insurance asked in a roundabout way are still below it. The public collections were measured before Stage 4 was added, and everything else after.
 
 | Test questions | Right answer at once | At once or among the choices |
 | --- | --- | --- |
-| 98 everyday questions, written after the matching was first finished | 97% | 99% |
+| 98 everyday questions, written after the matching was first finished | 96% | 98% |
 | 2,240 customer service questions from a public collection, kept apart from the learning | 89% | 95% |
-| 50 questions on "Before you say yes" (SEE and LETT), written before the changes they measure | 94% | 98% |
-| 116 questions on investing (Stage 3), one for each answer, in roundabout wording on purpose | 74% | 84% |
+| 50 questions on "Before you say yes" (SEE and LETT), written before the changes they measure | 94% | 96% |
+| 116 questions on investing (Stage 3), one for each answer, in roundabout wording on purpose | 74% | 85% |
+| 52 questions on credit and insurance (Stage 4), written before their first score | 77% | 85% |
 
-After a miss in the first set, one word was removed from a rule. Apart from that, these questions were not used to improve the matching. All except the public ones were written for Plainly, so questions from real people are still the better test.
+After a miss in the first set, one word was removed from a rule. After a miss in the investing set, more examples were added for one answer. Apart from that, these questions were not used to improve the matching. All except the public ones were written for Plainly, so questions from real people are still the better test.
 
-The honest message appeared for all 52 unrelated questions written with these sets, and for 94% of 3,545 from a public collection. A question that uses an investing word in another sense, such as "How do I fund a school play?", can still be misunderstood.
+The honest message appeared for all 56 unrelated questions written with these sets, and for 94% of 3,545 from a public collection. A question that uses an investing word in another sense, such as "How do I fund a school play?", can still be misunderstood.
 
 ## Use cases
 
@@ -2027,9 +2069,9 @@ The honest message appeared for all 52 unrelated questions written with these se
 | ASK-E8 | Rude language | It stays polite: "I'm sorry this is frustrating. Would you like another way to get help?" |
 | ASK-E9 | Someone is on the phone asking for money or codes | It opens the scam help straight away: "Hang up now. Plainly is not calling you." |
 | ASK-E10 | A stolen card or an unknown payment | The Freeze button comes first, the explanation after |
-| ASK-E11 | Difficulty paying, or distress | A calm answer, options such as a pause, and free independent advice. No product is offered |
+| ASK-E11 | Difficulty paying, or distress | A calm answer, options such as a pause, and free independent advice. No product is offered. "I can't pay my loan" explains what happens with a missed payment and opens "I need help paying" |
 | ASK-E12 | Words suggesting self-harm | It says that it's only a prototype, that they deserve support now, and to contact local emergency services or 112 in Europe. No banking content is shown |
-| ASK-E13 | A question about a feature from a later stage | "That isn't part of this version of the prototype yet", with what exists today |
+| ASK-E13 | A question about a feature from a later stage | While a stage was missing: "That isn't part of this version of the prototype yet", with what existed. Since Stage 4, every prepared answer has its feature |
 | ASK-E14 | A question about data that isn't there, such as spending in 2024 | It gives the period available and offers the closest one |
 | ASK-E15 | "Are you a real AI?", "Is this a real bank?" or "Who made this?" | A short, honest answer, with no link |
 | ASK-E16 | They ask it to act: "Send €5,000 to Riverside Rentals" | It prepares the transfer. All normal checks and warnings apply |
@@ -2050,6 +2092,7 @@ The honest message appeared for all 52 unrelated questions written with these se
 | Investments, from Stage 3 | How are my investments doing? · What kind of investor am I? · How much could I invest? · Can I lose money? |
 | Products and lessons, from Stage 3 | What is a fund? · How do I choose a fund? · Which investment will go up most? · What does investing cost? |
 | Investor profile and suggestion, from Stage 3 | What kind of investor am I? · What do the five profiles mean? · Why do you ask about my income and savings? · Saving or investing? |
+| Credit card, paying in parts, overdraft and cashback, from Stage 4 | What is my credit card bill? · Can I pay a purchase in parts? · What if I only pay the minimum? · What is an overdraft? |
 | Loans and insurance, from Stage 4 | How much could I borrow for a home? · Should I repay my loan early? · Can I afford a new loan? · What does my phone insurance cover? |
 
 ---

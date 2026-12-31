@@ -152,6 +152,11 @@ All invented and all fixed. The app calls them "example rates".
 | Shares and bonds (Stage 3) | €1.00 per order |
 | Crypto (Stage 3) | 1% per order |
 | Moving investments from another bank (Stage 3) | No fee |
+| Credit card (Stage 4) | No fee. No interest if the bill is paid in full, otherwise 16.9% a year |
+| Paying in parts (Stage 4) | 3 parts: no fee and no interest. 6 or 12 parts: 12.9% a year |
+| Overdraft (Stage 4) | 9.9% a year, only for the days it is used |
+| Personal loan (Stage 4) | 6.4% a year, 6.6% with everything included. Repaying early has no fee |
+| Insurance (Stage 4) | Phone from €4.80 a month, home from €9.10 a month, travel from €4.90 a trip, life from €8.40 a month, car €42.00 a month as an example |
 
 | €1.00 equals | Rate |
 | --- | --- |
@@ -202,7 +207,7 @@ These were needed to build currencies, travel and savings. No earlier figure cha
 | Planned payments: shared account, loan, investment plan and savings | €1,430.90 a month |
 | Everything else: the six-month average of €1,390.00, minus the bills | €1,318.21 a month |
 | Left over each month | €119.10 |
-| Lowest point in the next 12 months, without any change | €2,952.34 on 24 March 2027 |
+| Lowest point in the next 12 months, without any change | €2,316.68 on 26 April 2027. The credit card bill of €642.80 on 10 April is included |
 
 **The sample letters** for "Explain this letter". Halden Homes and Central Collection Office are invented names used only here.
 
@@ -262,6 +267,39 @@ Nina put in €3,000.00: €1,800.00 on 10 March 2026, then €100.00 a month fo
 | City of Aldenburg 2031 | €100.35 | From 2023: −9%, +4.1%, +3%, +2.8% | 2023: €910 | Until 30 June 2031 |
 | Bitcoin | €80,000.00 | +310%, −73%, +88%, +240%, +55%, −64%, +130%, +95%, −28%, +12% | 2018: €270 | No safe period |
 | Ether | €2,800.00 | +420%, −82%, +5%, +390%, +310%, −68%, +80%, +45%, −39%, +8% | 2018: €180 | No safe period |
+
+## Credit and insurance (Stage 4)
+
+| Detail | Value |
+| --- | --- |
+| Personal loan | €6,000.00 on 6 July 2026, at 5.4% a year, 36 payments of €180.90 on the 5th |
+| Credit card | Since 16 November 2026 |
+| New loans | From €500.00 to €25,000.00, over 12 to 84 months |
+| Phone insurance | Since 22 October 2025, with theft included. Renews on 22 October 2027 |
+| Cashback | Offers from Nordrail and Kino Palace are on. €1.18 is waiting and €3.40 is confirmed. It is paid on the 1st |
+
+**What each insurance offers.** The example price includes the options marked "on". Taking one off or adding one changes the price at once.
+
+| Insurance | Example price | Options | Excess | Pays at most |
+| --- | --- | --- | --- | --- |
+| Phone | €6.90 a month | Theft (on, €2.10) · Excess of €25.00 (€1.80) | €50.00 | €900.00 a year |
+| Home | €11.50 a month | Theft (on, €2.40) · Bicycle, also outside (€1.90) · Up to €50,000.00 (€3.10) | €150.00 | €30,000.00 |
+| Travel | €9.80 a trip | Cancelling (on, €3.20) · Luggage (on, €1.70) | €50.00 | €100,000.00 for medical costs |
+| Life | €8.40 a month | €100,000.00 instead (€7.60) | None | €50,000.00 |
+| Car, price only | €42.00 a month | Damage to your own car (€26.50) | €250.00 | No limit for people hurt |
+
+**Example claim:** a broken phone, €300.00. Accepted, it pays €250.00 after the excess. Accepted in part, it pays €190.00, because the phone is older than one year (20% less).
+
+**Cashback offers**
+
+| Shop | Cashback | Until |
+| --- | --- | --- |
+| Nordrail | 2% | 31 May 2027 |
+| Kino Palace | 5% | 11 April 2027 |
+| Osteria Nove | 3% | 30 April 2027 |
+| Vela Air | 1% | 30 June 2027 |
+| Novella | 4% | 30 April 2027 |
+| Maison Fil | 6% | 31 March 2027 |
 
 ## A second customer for account opening
 

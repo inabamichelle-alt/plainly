@@ -116,7 +116,7 @@ Before the result is saved, the app checks it with the customer: "In a bad year,
 | Usually left over each month | €119.10 |
 | **Extra monthly amount suggested, at most** | **€50.00** |
 
-Nina's loan costs 5.4% a year, so check 4 applies and she sees both options. The loan appears here even though its own page arrives in Stage 4:
+Nina's loan costs 5.4% a year, so check 4 applies and she sees both options. From Stage 4, the loan also has its own page:
 
 | Option | What it does |
 | --- | --- |

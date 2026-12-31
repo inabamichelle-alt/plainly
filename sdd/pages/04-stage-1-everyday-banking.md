@@ -83,7 +83,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 
 **What it is for:** answering "How am I doing?" in five seconds.
 
-**What it shows, in order:** the My account button (top left), search, messages and help, the total, four shortcuts (Send, Request, Add money, Move money), the main account with what is left after bills, "Your budgets", "Before you say yes" (from Stage 2), "Your money" (tiles for the other accounts, savings, investments and cards, and from Stage 4 "Loans and insurance"), "Set up a bill", "Add an account", what needs attention, latest transactions, spending this month.
+**What it shows, in order:** the My account button (top left), search, messages and help, the total, four shortcuts (Send, Request, Add money, Move money), the main account with what is left after bills, "Your budgets", "Before you say yes" (from Stage 2), "Your money" (tiles for the other accounts, savings, investments and cards, and from Stage 4 "Loans and insurance", with what is left to repay and the note "Not in your total"), "Set up a bill", "Add an account", what needs attention, latest transactions, spending this month.
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
@@ -373,7 +373,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | Your account | Account details and documents | IBAN of each account, statements, contracts, proof of account |
 | Your account | Your investor profile | The test, the result and what fits the customer, from Stage 3 |
 | Your account | Limits and prices | All limits, the price list |
-| Your account | Loans and insurance | Loans, mortgage and insurance, from Stage 4 |
+| Your account | Loans and insurance | Loans, mortgage, insurance and claims, from Stage 4 |
 | Settings | Security | Passcode, fingerprint or face, devices, trusted person, street mode |
 | Settings | Alerts | What to be told about, and how |
 | Settings | Display | Simple view, text size, contrast, less movement |
@@ -424,7 +424,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | HELP-2 | Learn by doing | Short guided tours of 3 to 5 steps, such as "Send money for the first time", with practice amounts |
 | HELP-3 | Reach a person in an emergency | The spec includes a phone line for lost cards and fraud. The prototype shows the number as an example and doesn't call |
 | HELP-4 | Make a complaint | A form, a reference number, an answer within 15 working days, and the independent body to contact next |
-| HELP-5 | Understand a word | A glossary of banking words in one sentence each. With the investing words from Stage 3, it has 101 |
+| HELP-5 | Understand a word | A glossary of banking words in one sentence each. With the words for investing, credit and insurance, it has 117 |
 | HELP-6 | Know how accessible the app is | An accessibility page in plain words, with a way to report a problem |
 
 | Code | Situation | What the app does |

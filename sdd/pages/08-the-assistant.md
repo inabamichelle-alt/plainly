@@ -37,25 +37,26 @@ Three suggested questions follow that message, chosen from the closest topic.
 This runs in the visitor's browser and costs nothing.
 
 1. **Tidy the text.** Ignore capitals, accents, punctuation and small words. Correct common typing errors.
-2. **Check for urgent words first:** stolen, lost, scam, someone called, didn't make this payment, can't pay, and similar. These always win.
+2. **Check for urgent words first:** stolen, lost, scam, someone called, didn't make this payment, can't pay, and similar. These always win. If someone says they "found" lost money and asks for a fee, the warning about that second scam comes first (QA-188).
 3. **Compare the question with every answer, in two ways.** A table says how much each word, and each pair of words, speaks for or against each answer. Words that mean the same count as equal: "block", "freeze", "lock", "stop" a card. A very small language model made for Plainly, about 1 MB with 12,000 words, compares the meaning, so wording that is in no example can still be understood. Both learned beforehand from more than 30,000 example questions, and they choose together. Written rules for common patterns, such as "what if I lose my card", help only when the result isn't clear.
 4. **Pick out details** such as a shop, category, month, person or amount: "How much did I spend on groceries in February?"
 5. **Decide:** a clear match is answered. If two or three are close, it asks "Did you mean one of these?". If nothing fits, it shows the honest message.
 
 Each answer needs at least five other phrasings, including short ones ("iban?"), long ones, and ones with a typing error. The database on page 9 already has five or more for every answer. More are added when testing shows a gap. The example questions come from this database, from questions written for Plainly and from two free public collections (page 10).
 
-**Measured on 31 December 2026.** The goal is 9 out of 10 (page 10). Investing questions asked in a roundabout way are still below it.
+**Measured on 31 December 2026.** The goal is 9 out of 10 (page 10). Questions about investing, credit and insurance asked in a roundabout way are still below it. The public collections were measured before Stage 4 was added, and everything else after.
 
 | Test questions | Right answer at once | At once or among the choices |
 | --- | --- | --- |
-| 98 everyday questions, written after the matching was first finished | 97% | 99% |
+| 98 everyday questions, written after the matching was first finished | 96% | 98% |
 | 2,240 customer service questions from a public collection, kept apart from the learning | 89% | 95% |
-| 50 questions on "Before you say yes" (SEE and LETT), written before the changes they measure | 94% | 98% |
-| 116 questions on investing (Stage 3), one for each answer, in roundabout wording on purpose | 74% | 84% |
+| 50 questions on "Before you say yes" (SEE and LETT), written before the changes they measure | 94% | 96% |
+| 116 questions on investing (Stage 3), one for each answer, in roundabout wording on purpose | 74% | 85% |
+| 52 questions on credit and insurance (Stage 4), written before their first score | 77% | 85% |
 
-After a miss in the first set, one word was removed from a rule. Apart from that, these questions were not used to improve the matching. All except the public ones were written for Plainly, so questions from real people are still the better test.
+After a miss in the first set, one word was removed from a rule. After a miss in the investing set, more examples were added for one answer. Apart from that, these questions were not used to improve the matching. All except the public ones were written for Plainly, so questions from real people are still the better test.
 
-The honest message appeared for all 52 unrelated questions written with these sets, and for 94% of 3,545 from a public collection. A question that uses an investing word in another sense, such as "How do I fund a school play?", can still be misunderstood.
+The honest message appeared for all 56 unrelated questions written with these sets, and for 94% of 3,545 from a public collection. A question that uses an investing word in another sense, such as "How do I fund a school play?", can still be misunderstood.
 
 ## Use cases
 
@@ -98,9 +99,9 @@ The honest message appeared for all 52 unrelated questions written with these se
 | ASK-E8 | Rude language | It stays polite: "I'm sorry this is frustrating. Would you like another way to get help?" |
 | ASK-E9 | Someone is on the phone asking for money or codes | It opens the scam help straight away: "Hang up now. Plainly is not calling you." |
 | ASK-E10 | A stolen card or an unknown payment | The Freeze button comes first, the explanation after |
-| ASK-E11 | Difficulty paying, or distress | A calm answer, options such as a pause, and free independent advice. No product is offered |
+| ASK-E11 | Difficulty paying, or distress | A calm answer, options such as a pause, and free independent advice. No product is offered. "I can't pay my loan" explains what happens with a missed payment and opens "I need help paying" |
 | ASK-E12 | Words suggesting self-harm | It says that it's only a prototype, that they deserve support now, and to contact local emergency services or 112 in Europe. No banking content is shown |
-| ASK-E13 | A question about a feature from a later stage | "That isn't part of this version of the prototype yet", with what exists today |
+| ASK-E13 | A question about a feature from a later stage | While a stage was missing: "That isn't part of this version of the prototype yet", with what existed. Since Stage 4, every prepared answer has its feature |
 | ASK-E14 | A question about data that isn't there, such as spending in 2024 | It gives the period available and offers the closest one |
 | ASK-E15 | "Are you a real AI?", "Is this a real bank?" or "Who made this?" | A short, honest answer, with no link |
 | ASK-E16 | They ask it to act: "Send €5,000 to Riverside Rentals" | It prepares the transfer. All normal checks and warnings apply |
@@ -121,4 +122,5 @@ The honest message appeared for all 52 unrelated questions written with these se
 | Investments, from Stage 3 | How are my investments doing? · What kind of investor am I? · How much could I invest? · Can I lose money? |
 | Products and lessons, from Stage 3 | What is a fund? · How do I choose a fund? · Which investment will go up most? · What does investing cost? |
 | Investor profile and suggestion, from Stage 3 | What kind of investor am I? · What do the five profiles mean? · Why do you ask about my income and savings? · Saving or investing? |
+| Credit card, paying in parts, overdraft and cashback, from Stage 4 | What is my credit card bill? · Can I pay a purchase in parts? · What if I only pay the minimum? · What is an overdraft? |
 | Loans and insurance, from Stage 4 | How much could I borrow for a home? · Should I repay my loan early? · Can I afford a new loan? · What does my phone insurance cover? |
