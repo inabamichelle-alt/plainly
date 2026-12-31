@@ -5,7 +5,7 @@ import { longDay, plural } from '../lib.js';
 import { LETTERS, letterOf } from '../letters.js';
 import { shareText } from '../share.jsx';
 
-// "Explain this letter" (LETT-1 to LETT-9): what a contract, bill or letter means, always next to the words it comes from
+// "Explain this letter" (LETT-1 to LETT-8): what a contract, bill or letter means, always next to the words it comes from
 const BAD = { blur: ['warn', "We can't read this photo", 'Put the letter flat, in good light, and hold the phone steady.'], other: ['info', "This doesn't look like a letter", 'We see a shopping list. We can explain contracts, bills and official letters.'] };
 export function Explain() {
   const s = S(), f = useF({ bad: '' }), mine = s.letters || [], open = (id, v) => go('letter', v ? { id, v } : { id });

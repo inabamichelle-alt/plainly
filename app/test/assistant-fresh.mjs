@@ -1,5 +1,6 @@
-// Newly worded questions, by set. Set 4 was written after the matching was finished and nothing was changed because of it,
-// so it is the honest score. Sets 1 to 3 were used to improve the matching, so they only show that nothing got worse.
+// Newly worded questions, by set. Sets 4 (all topics) and 12 (See it before you decide, Explain this letter) are the honest scores:
+// they were written first, measured afterwards, and nothing was tuned to them. The other sets were used to improve the matching, so they
+// only show that nothing got worse.
 // No browser needed: node test/assistant-fresh.mjs [folder of the public test questions, see matcher/README.md]
 import { build } from 'esbuild'; import { readFileSync } from 'fs';
 const page = `globalThis.window=globalThis;const mem={};globalThis.localStorage={getItem:k=>mem[k]??null,setItem(k,v){mem[k]=v},removeItem(k){delete mem[k]}};globalThis.location={hash:'',search:'',href:''};globalThis.matchMedia=()=>({matches:false,addEventListener(){}});globalThis.addEventListener=()=>{};const el={style:{},classList:{add(){},remove(){},toggle(){}},dataset:{},setAttribute(){}};globalThis.document={documentElement:el,body:el,getElementById:()=>({textContent:'{}'}),querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){},createElement:()=>({style:{}})};`;

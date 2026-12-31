@@ -2438,7 +2438,7 @@
   ]
  },
  "set6": {
-  "tuned": false,
+  "tuned": true,
   "questions": [
    [
     "We are thinking of replacing the car, is that realistic?",
@@ -2517,6 +2517,1734 @@
    "Read me a bedtime story",
    "Explain the offside rule",
    "Will it be sunny in October?"
+  ]
+ },
+ "set7": {
+  "tuned": true,
+  "questions": [
+   [
+    "Do I earn enough to get a dog?",
+    [
+     "QA-299",
+     "QA-300"
+    ]
+   ],
+   [
+    "Is a new laptop a bad idea right now?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "We'd love to redo the bathroom, can our budget take it?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Could I manage a 300 euro a month car lease?",
+    [
+     "QA-299",
+     "QA-300"
+    ]
+   ],
+   [
+    "Is it sensible to spend 1500 on a bike?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "What happens to my money if I buy a washing machine?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Tell me if I can pay for driving lessons",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Would a wedding for 8000 euros be too much for me?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Am I rich enough for a second holiday this year?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "I'm tempted by a €600 coat, talk me out of it",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "My boss is cutting my hours, how bad will it be?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "What if I lose my job?",
+    [
+     "QA-300",
+     "QA-43"
+    ]
+   ],
+   [
+    "I'm getting a raise of 200 euros, what changes?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "We're having a baby, will our money be enough?",
+    [
+     "QA-300",
+     "QA-299"
+    ]
+   ],
+   [
+    "The energy bill is going up by 40 euros, can I cope?",
+    [
+     "QA-300",
+     "QA-299"
+    ]
+   ],
+   [
+    "How much would I have at Christmas if I cancel the gym?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "What will be left in my account next summer?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "Simulate a higher rent",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "If I stopped eating out, how much better off would I be?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "Suppose I go on parental leave for six months",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "What am I agreeing to if I sign this?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Translate this legal language into normal words",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "The energy company wrote to me and I'm confused",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Can you read a document for me?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "What does this clause mean?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Help me with the small print",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Is this rental agreement fair?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "I received a bill I don't understand",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Can I take a photo of my lease and have it summarised?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "How do I get out of my phone contract?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "A debt collector letter came, is it real?",
+    [
+     "QA-301",
+     "QA-10"
+    ]
+   ],
+   [
+    "What are the catches in this buy now pay later offer?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "My mother got a letter from the council, can you tell us what it says?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Where is the thing that explains contracts?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Can the summary of my contract be wrong?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Is this legal advice?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Do you keep a copy of my letters?",
+    [
+     "QA-302",
+     "QA-301"
+    ]
+   ],
+   [
+    "What if you misread my contract?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Should I rely on your explanation before signing?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Who checks what you tell me about my lease?",
+    [
+     "QA-302"
+    ]
+   ]
+  ],
+  "unrelated": [
+   "Which dog breed is best for a flat?",
+   "Write me a cover letter for a job",
+   "Translate good morning into Italian",
+   "How do I fix a washing machine?",
+   "Who won the football yesterday?",
+   "What is a clause in grammar?",
+   "Recommend a hotel in Vienna",
+   "Explain photosynthesis"
+  ]
+ },
+ "set8_near": {
+  "tuned": true,
+  "questions": [
+   [
+    "How much can I spend until payday?",
+    [
+     "QA-35"
+    ]
+   ],
+   [
+    "What is my balance?",
+    [
+     "QA-34"
+    ]
+   ],
+   [
+    "Which bills are coming?",
+    [
+     "QA-41"
+    ]
+   ],
+   [
+    "How do I set up a bill?",
+    [
+     "QA-296"
+    ]
+   ],
+   [
+    "I got a text saying I must pay a fine, is it a scam?",
+    [
+     "QA-10"
+    ]
+   ],
+   [
+    "When is my rent paid?",
+    [
+     "QA-41"
+    ]
+   ],
+   [
+    "When do I get my salary?",
+    [
+     "QA-36"
+    ]
+   ],
+   [
+    "Can you help me save money?",
+    [
+     "QA-43",
+     "QA-50"
+    ]
+   ],
+   [
+    "Are you a real person?",
+    [
+     "QA-2"
+    ]
+   ],
+   [
+    "Which documents do I need to open an account?",
+    [
+     "QA-226"
+    ]
+   ],
+   [
+    "I need a letter that proves I have an account",
+    [
+     "QA-226",
+     "QA-196"
+    ]
+   ],
+   [
+    "Where are my statements?",
+    [
+     "QA-27"
+    ]
+   ],
+   [
+    "My salary hasn't arrived",
+    [
+     "QA-36"
+    ]
+   ],
+   [
+    "Is it safe to buy online with my card?",
+    [
+     "QA-210"
+    ]
+   ],
+   [
+    "When will my rent be paid?",
+    [
+     "QA-41"
+    ]
+   ],
+   [
+    "Can I pay my rent with Plainly?",
+    [
+     "QA-197",
+     "QA-15",
+     "QA-19"
+    ]
+   ],
+   [
+    "Should I pay off my loan or save?",
+    [
+     "QA-260"
+    ]
+   ],
+   [
+    "What if I lose my card?",
+    [
+     "QA-7"
+    ]
+   ],
+   [
+    "What if my card is stolen abroad?",
+    [
+     "QA-7",
+     "QA-271"
+    ]
+   ],
+   [
+    "How do I change the budget for clothes?",
+    [
+     "QA-256"
+    ]
+   ],
+   [
+    "Can I buy dollars?",
+    [
+     "QA-269"
+    ]
+   ],
+   [
+    "What happens if I don't pay my bill?",
+    [
+     "QA-201"
+    ]
+   ],
+   [
+    "How do I cancel a subscription?",
+    [
+     "QA-25"
+    ]
+   ],
+   [
+    "Is my money safe if Plainly closes?",
+    [
+     "QA-55"
+    ]
+   ],
+   [
+    "Can I make the letters bigger?",
+    [
+     "QA-28"
+    ]
+   ],
+   [
+    "What if I send money to the wrong person?",
+    [
+     "QA-11"
+    ]
+   ],
+   [
+    "I bought something and want my money back",
+    [
+     "QA-213"
+    ]
+   ]
+  ],
+  "unrelated": []
+ },
+ "set9": {
+  "tuned": true,
+  "questions": [
+   [
+    "Can we stretch to a bigger sofa bed?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Is 450 euros for headphones silly given what I have?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "I need new glasses, do I have the money for that?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Would paying for a dentist visit put me in trouble?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Can I treat my family to a weekend away?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Should I hold off on buying a TV?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "How much could I safely spend on a gift?",
+    [
+     "QA-299",
+     "QA-35"
+    ]
+   ],
+   [
+    "Is an electric scooter within reach for me?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Will I regret paying 1200 for a course?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "I'm thinking about getting a cat, can my wallet handle it?",
+    [
+     "QA-299",
+     "QA-300"
+    ]
+   ],
+   [
+    "Does a new fridge fit in my budget?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Would I go into the red if I bought a drum kit?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "What does buying a camper van do to my finances?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "My landlord wants 100 euros more each month",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "I might go freelance, can you show the effect?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "What would early retirement do to my balance?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "If my pay drops by a fifth, do I still get by?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "Could we live on one salary?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "How will my money look next spring?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "Show the next twelve months",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "What difference would dropping two subscriptions make?",
+    [
+     "QA-300",
+     "QA-42"
+    ]
+   ],
+   [
+    "Childcare will cost me 350 a month from May, then what?",
+    [
+     "QA-300",
+     "QA-299"
+    ]
+   ],
+   [
+    "My pension will be lower than my wage, what then?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "Can you predict my balance?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "If I got a second job, how much more would be left?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "What if everything gets 10% more expensive?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "This contract makes no sense to me",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Can you go through my insurance policy with me?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "What am I committing to with this gym membership?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "The bank down the road sent me papers full of jargon",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Is there a trap in my phone plan contract?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Can you make this letter simpler?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "I have a lease in French, can you help?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "When does my contract renew itself?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "What happens if I end my lease early?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Someone sent me a bill and I have no idea what it's for",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Read my contract and tell me what matters",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Can I scan a document here?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "I'm 78 and can't follow this official letter",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "What should I ask the landlord before signing?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Is this final notice genuine?",
+    [
+     "QA-301",
+     "QA-10"
+    ]
+   ],
+   [
+    "Which dates in my contract are important?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "How accurate is the letter explanation?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Could you be mistaken about this clause?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Is your explanation legally binding?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Do I still need to read the original contract?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Can I use your summary in court?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Who sees the letters I add?",
+    [
+     "QA-302",
+     "QA-301"
+    ]
+   ],
+   [
+    "What if your summary leaves something out?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Is a robot giving me legal opinions?",
+    [
+     "QA-302"
+    ]
+   ]
+  ],
+  "unrelated": [
+   "Can you afford to be wrong?",
+   "What will the weather be next spring?",
+   "Explain the plot of Hamlet",
+   "Which scooter is fastest?",
+   "Write a letter to Santa",
+   "How do I retire a computer?",
+   "Is my cat sick?",
+   "What are the rules of chess?",
+   "Summarise the news",
+   "How do lawyers become judges?"
+  ]
+ },
+ "set10": {
+  "tuned": true,
+  "questions": [
+   [
+    "Can I get my daughter a piano?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Would 90 euros for concert tickets be okay?",
+    [
+     "QA-299",
+     "QA-35"
+    ]
+   ],
+   [
+    "Can I manage to replace my old boiler?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Is now the right time to buy a motorbike?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Do we have what it takes to pay for a honeymoon?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "What's left if I buy a garden shed?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Can I say yes to a ski trip with friends?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Is a 1,300 euro armchair madness?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Should I get the expensive tent or not?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Can I pay for my son's braces?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Would a hot tub break the bank?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Can I afford to join a tennis club?",
+    [
+     "QA-299",
+     "QA-300"
+    ]
+   ],
+   [
+    "Check whether I can buy a tablet",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "What happens if my hours go down to 20 a week?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "My contract at work ends in June, how long can I last?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "I'd like to work four days, what does that cost me?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "Our rent will jump by 75 euros",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "Will there be anything left in November?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "What if I take a year off?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "How would a promotion change my months?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "Can I survive on unemployment benefits?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "Let me see my account six months ahead",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "What if my electricity doubles?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "We're moving in together, what will I save each month?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "If I stop my music subscription, what changes?",
+    [
+     "QA-300",
+     "QA-25",
+     "QA-42"
+    ]
+   ],
+   [
+    "Where will my balance be when I turn 40?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "I don't get what this lease says about repairs",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "What does 'tacit renewal' mean in my contract?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Explain the letter from my insurance",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Give me the short version of this contract",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Is there anything strange in my rental contract?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "The gas company sent a complicated bill",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "How much will this phone contract cost me in total?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Am I allowed to cancel this contract?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Can you decode this official letter?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "My dad doesn't understand his energy contract",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "What are my obligations under this agreement?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Show me the example letters",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Someone threatens me with court in a letter",
+    [
+     "QA-301",
+     "QA-10"
+    ]
+   ],
+   [
+    "Zero percent for three months, where's the catch?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "How do I add a letter?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "What does the fine print hide?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Are your contract explanations reliable?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Did a real lawyer write these explanations?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Could the plain version be missing something important?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Which counts, your summary or the letter?",
+    [
+     "QA-302",
+     "QA-301"
+    ]
+   ],
+   [
+    "Who is to blame if you explain my lease badly?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Will my letters stay private?",
+    [
+     "QA-302",
+     "QA-301"
+    ]
+   ],
+   [
+    "Can I sign based on what you told me?",
+    [
+     "QA-302",
+     "QA-301"
+    ]
+   ],
+   [
+    "Can you make errors when reading a letter?",
+    [
+     "QA-302"
+    ]
+   ]
+  ],
+  "unrelated": [
+   "How do I tune a piano?",
+   "What is the best tent for rain?",
+   "Read me the lyrics of a song",
+   "How long does a honeymoon last?",
+   "Which month has the most rain?",
+   "Explain how a boiler works",
+   "Who wrote the first letter in history?",
+   "Can I survive on Mars?",
+   "What if the sun disappeared?",
+   "Is tennis harder than golf?"
+  ]
+ },
+ "set11": {
+  "tuned": true,
+  "questions": [
+   [
+    "Can I buy a coffee machine for 250 euros?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Do I have the means for a facelift?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Would 3000 euros on a kitchen be a stupid idea?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Is it okay to buy two plane tickets?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Shall I buy the watch or leave it?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "We want a trampoline for the kids, can we do it?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Can I spare 500 euros for my sister's present?",
+    [
+     "QA-299",
+     "QA-35"
+    ]
+   ],
+   [
+    "Can I go on a cruise?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Will I be okay if I pay for a language course?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "I have my eye on a leather jacket, what do you think?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Could we ever afford a swimming pool?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Do I have to save before buying a desk?",
+    [
+     "QA-299",
+     "QA-50"
+    ]
+   ],
+   [
+    "What will my account look like after buying an oven?",
+    [
+     "QA-299",
+     "QA-300"
+    ]
+   ],
+   [
+    "They are putting my rent up",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "I'll be on sick pay for a while, will I be fine?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "My income is going to change in May",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "What if I only get half my salary?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "Could I stop working for a year?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "If my husband loses his job, do we manage?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "How much will I have by the end of summer?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "Am I heading for trouble in the coming months?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "How will a second child affect our money?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "What changes if I cancel my streaming?",
+    [
+     "QA-300",
+     "QA-25",
+     "QA-42"
+    ]
+   ],
+   [
+    "Test a lower salary",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "Will my savings last if I retire at 60?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "Show me what happens if the heating gets dearer",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "What's this letter about?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "I'm about to sign a lease, what should I know?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Can you check a contract for me?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Explain my phone bill",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Tell me in simple words what this contract says",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "How long am I stuck with this contract?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "I have trouble reading official letters",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Are there any hidden fees in my contract?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "What does 'indexation' mean in my lease?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "What do I owe according to this letter?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Make sense of this paperwork for me",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Got a scary letter about a debt",
+    [
+     "QA-301",
+     "QA-10"
+    ]
+   ],
+   [
+    "Can I show you my contract?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Which of these offers has a trap?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Can the landlord keep my deposit under this contract?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Where do I find Explain this letter?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Can I believe what you say about my contract?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Is the short version of my letter correct?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Do you guarantee the explanation is right?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Should I get legal advice as well?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Has anyone verified these explanations?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "What if I lose money because the explanation was wrong?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Are my letters shared with anyone?",
+    [
+     "QA-302",
+     "QA-301"
+    ]
+   ],
+   [
+    "Do I need to read the whole contract anyway?",
+    [
+     "QA-302"
+    ]
+   ]
+  ],
+  "unrelated": [
+   "Which coffee machine makes the best espresso?",
+   "Where do cruises to Norway leave from?",
+   "How do I grow tomatoes?",
+   "What if I forget my umbrella?",
+   "Will my team win the league?",
+   "Explain the theory of relativity",
+   "How do I write a letter of complaint?",
+   "Can I swim after eating?",
+   "What does indexing a book mean?",
+   "Is leather better than cotton?"
+  ]
+ },
+ "set12": {
+  "tuned": false,
+  "questions": [
+   [
+    "Can I afford a holiday in July?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Is a 600 euro pram too much for us?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Should we buy the bigger table?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "I want to learn to fly, can I pay for that?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Would it be unwise to buy a jet ski?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Can I order new curtains without worrying?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Is there money for a new boiler?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Do you think I can buy an e-reader?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "What happens if I spend 2,000 euros on a trip?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Is a second car possible for us?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "Can I give my grandson 1000 euros?",
+    [
+     "QA-299",
+     "QA-35"
+    ]
+   ],
+   [
+    "Would you buy this coat if you were me?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "How do I know if something is too expensive for me?",
+    [
+     "QA-299"
+    ]
+   ],
+   [
+    "What if my rent went up by 10%?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "My salary will go down next month",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "Can I manage on a teacher's salary?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "What will be in my account in August?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "How long can I go without working?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "What if I have to pay for a nursing home?",
+    [
+     "QA-300",
+     "QA-299"
+    ]
+   ],
+   [
+    "Will I have more or less money next year?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "I'm retiring soon, is it going to be enough?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "What if I paid 50 euros less for my phone?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "We may have to take care of my mother, what would it change?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "Can I see the future of my account?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "How bad would a pay cut be?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "What if I move to a cheaper place?",
+    [
+     "QA-300"
+    ]
+   ],
+   [
+    "Can you explain my rental contract?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "I received a letter and don't know what to do",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "What does this contract really cost?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Is it a good contract?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "What are the important parts of this letter?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "The words in this contract are too hard",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Do I have to pay what this letter says?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "When can I leave this contract?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "My internet provider changed the terms, what does it mean?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Help me read this",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Can the app read my mail?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "What is a tacit renewal?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Should I sign this?",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Tell me the disadvantages of this contract",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "I'm scared of a letter I got",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "Explain the insurance papers I received",
+    [
+     "QA-301"
+    ]
+   ],
+   [
+    "How do I know your explanation is right?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Can the app be wrong about my letter?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Do I need a lawyer?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Is the explanation of the contract official?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Who wrote the summary of my contract?",
+    [
+     "QA-302"
+    ]
+   ],
+   [
+    "Can I delete my letters?",
+    [
+     "QA-302",
+     "QA-301"
+    ]
+   ],
+   [
+    "Is it safe to show you a contract?",
+    [
+     "QA-302",
+     "QA-301"
+    ]
+   ],
+   [
+    "Does the original contract still apply?",
+    [
+     "QA-302"
+    ]
+   ]
+  ],
+  "unrelated": [
+   "How do planes fly?",
+   "Which curtains go with blue walls?",
+   "What if I miss my train?",
+   "Can I bake bread without yeast?",
+   "Who is the best teacher in the world?",
+   "What is the capital of a letter?",
+   "How long can I go without sleep?",
+   "Will it be hot in August?",
+   "Is a jet ski dangerous?",
+   "What does my dream mean?"
   ]
  }
 }

@@ -1285,7 +1285,8 @@
     "what's left",
     "safe to spend",
     "money left this month",
-    "after my bills"
+    "after my bills",
+    "how much is left after my bills"
    ],
    "keywords": [
     "spend",
@@ -11139,7 +11140,7 @@
     "internal",
     "checking"
    ],
-   "answer": "In Payments, choose Move between your accounts. Pick the account the money comes from, the one it goes to, and the amount. It moves at once, with no fee.",
+   "answer": "In Payments, choose Move money. Pick the account the money comes from, the one it goes to, and the amount. It moves at once, with no fee.",
    "button": {
     "label": "Move money",
     "target": "send"
@@ -11288,7 +11289,8 @@
     "is the summary of my contract right",
     "is this legal advice",
     "what if the explanation is wrong",
-    "who can check my contract"
+    "who can check my contract",
+    "can you make a mistake about my contract"
    ],
    "keywords": [
     "trust",
