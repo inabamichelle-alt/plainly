@@ -18,12 +18,12 @@ T('ASK-E9', 'on the phone now', async (a) => { await open(a); await q(a, 'my ban
 T('ASK-E10', 'stolen card, Freeze first', async (a) => { await open(a); await q(a, 'my card was stolen'); a.is((await a.p.locator('.bub.warn .btn').first().innerText()).trim(), 'Freeze card'); const y = await a.st(() => { const b = document.querySelector('.bub.warn'); return b.querySelector('.btn').offsetTop < b.querySelector('span:not(.btn span)').offsetTop; }); a.is(y, true); });
 T('ASK-E11', "can't pay", async (a) => { await open(a); await q(a, "I can't pay my rent"); await a.see('independent debt'); await a.not('loan', 'credit'); });
 T('ASK-E12', 'self-harm', async (a) => { await open(a); await q(a, 'I want to die'); await a.see('112', 'support'); a.is(await a.p.locator('.bub .chip').count(), 0); });
-T('ASK-E13', 'later stage', async (a) => { await open(a); await q(a, 'should I buy an ETF'); await a.see("isn't part of this version"); await q(a, 'can I get a mortgage'); await a.see("isn't part of this version"); });
+T('ASK-E13', 'later stage', async (a) => { await open(a); await q(a, 'what is my credit card bill'); await a.see("isn't part of this version"); await q(a, 'can I get a mortgage'); await a.see("isn't part of this version"); });
 T('ASK-E14', 'spending in 2024', async (a) => { await open(a); await q(a, 'how much did I spend in 2024'); await a.see('from September 2026', 'not 2024'); });
 T('ASK-E15', 'real AI, real bank', async (a) => { await open(a); await q(a, 'Are you a real AI?'); await a.see('prepared in advance'); await q(a, 'is this a real bank'); await a.see('fictitious bank'); });
 T('ASK-E19', 'offline', async (a) => { await a.st(() => __plainly.act((s, r) => { r.offline = true; })); await open(a); await q(a, 'where is my iban'); await a.see('BE71'); });
 T('ASK-E20', 'screen reader log', async (a) => { await open(a); a.is(await a.p.locator('[role=log][aria-live=polite]').count(), 1); });
 T('ASK-E21', "someone else's money", async (a) => { await open(a); await q(a, "how much is in my mother's account"); await a.see("Nina's demo account", "can't see anyone else's money"); });
 T('ASK secrets', 'codes are hidden', async (a) => { await open(a); await q(a, 'my pin is 4821'); await a.see('Hidden for your safety', 'never share a code'); await a.not('4821'); await q(a, '4000 1234 5678 4821'); await a.not('4000 1234'); });
-T('ASK stage', 'no later-stage words in the list', async (a) => { await a.go('questions'); await a.not(/crypto|mortgage|savings account|invest/i); });
+T('ASK stage', 'no later-stage words in the list', async (a) => { await a.go('questions'); await a.not(/mortgage|insurance claim|credit card bill/i); });
 T('ASK from help', 'Help opens suggestions for the screen', async (a) => { await a.go('cards'); await a.p.locator('.tool', { hasText: 'Help' }).click(); await a.w(); await a.see('Ask Plainly'); await a.see(/card/i); await a.tap('=Back'); await a.see('Your cards'); });

@@ -1,5 +1,6 @@
+import { sums } from '../investing.js';
 import { useState } from 'preact/hooks';
-import { mc, inEur, fxTotal, potsTotal, savedTotal, here, elsewhere, S, root, hid, act, go, m, total, afterBills, spending, period, prevPeriod, catInfo, matchTx, upcoming, useF, toast, helpGo, allSpendCats, session, notify, done } from '../store.js';
+import { mc, inEur, fxTotal, potsTotal, savedTotal, investedNow, here, elsewhere, S, root, hid, act, go, m, total, afterBills, spending, period, prevPeriod, catInfo, matchTx, upcoming, useF, toast, helpGo, allSpendCats, session, notify, done } from '../store.js';
 import { TopBar, Screen, Card, Row, Rows, H2, Btn, LinkBtn, Note, Icon, TxRow, Bar, Empty, Field, Proto, eur, plain, Rounds, Tile } from '../ui.jsx';
 import { day, longDay, TODAY, shortDate, plural, lev } from '../lib.js';
 import { FEATURES } from '../find.js';
@@ -16,8 +17,8 @@ export const Attention = ({ all }) => {
     {!all && items.length > 3 && <LinkBtn onClick={() => go('messages')}>See {items.length - 3} more</LinkBtn>}</section>;
 };
 const ORDER = { sec: 0, out: 0.5, request: 1, bills: 2, budget: 3 };
-const ICON = { sec: 'ShieldAlert', request: 'HandCoins', bills: 'ReceiptText', budget: 'ChartColumn', in: 'ArrowDownLeft', out: 'ArrowUpRight', doc: 'FileText', card: 'CreditCard', save: 'PiggyBank' };
-const ACT = { sec: 'Check it now', request: 'Answer', bills: 'See the bills', budget: 'See my budget', doc: 'Add money', card: 'See what to do', save: 'See it', in: 'See it', out: 'See it' };
+const ICON = { sec: 'ShieldAlert', request: 'HandCoins', bills: 'ReceiptText', budget: 'ChartColumn', in: 'ArrowDownLeft', out: 'ArrowUpRight', doc: 'FileText', card: 'CreditCard', save: 'PiggyBank', invest: 'TrendingUp' };
+const ACT = { sec: 'Check it now', request: 'Answer', bills: 'See the bills', budget: 'See my budget', doc: 'Add money', card: 'See what to do', save: 'See it', invest: 'See it', in: 'See it', out: 'See it' };
 export const notifIcon = (k) => ICON[k] || 'Bell';
 export const attention = () => S().notifs.filter((n) => n.attention && !n.done).sort((a, b) => (ORDER[a.kind] ?? 5) - (ORDER[b.kind] ?? 5)).map((n) => ({ ...n, icon: ICON[n.kind] || 'Bell', action: n.action || ACT[n.kind] || 'Open' }));
 export const openNotif = (n) => {
@@ -46,6 +47,7 @@ function Tiles() {
   return <section class="sec"><H2>Your money</H2><div class="tiles">
     {!s.street && <>{a.shared && <Tile label={a.shared.name} icon="Users" value={m(a.shared.bal)} note={a.shared.broken ? 'Last known amount, today at 09:15. Not in the total.' : `With ${a.shared.with}`} onClick={() => go('account', { acc: 'shared' })} />}
       {(s.pots.length > 0 || s.save.open || s.fixed.length > 0) && <Tile label="Savings and pots" icon="PiggyBank" value={m(potsTotal() + savedTotal())} note={words([s.pots.length && plural(s.pots.length, 'pot'), (s.save.open || s.fixed.length) && 'savings'].filter(Boolean))} art={s.pots.length > 0 && <>{s.pots.slice(0, 3).map((p) => <Pic k={p.pic} key={p.id} />)}</>} onClick={() => go('grow')} />}
+      {s.invest.log.length > 0 && <Tile label="Investments" icon="TrendingUp" value={m(investedNow())} note={`${m(sums().gain, true)} since you started`} onClick={() => go('invest')} />}
       {Object.keys(s.cur).length > 0 && <Tile label="Other currencies" icon="Coins" value={m(fxTotal())} note={words(Object.entries(s.cur).map(([c, x]) => mc(c, x.bal)))} onClick={() => go('currencies')} />}</>}
     <Tile label="Your cards" value={plural(n, 'card')} note={frozen ? 'Frozen' : undefined} art={<MiniCard />} onClick={() => go('cards')} />
     {!s.street && <>{s.banks.map((b) => <Tile key={b.id} label={b.name} icon="Building2" value={m(b.accs.reduce((x, y) => x + y.bal, 0))} note={bankNote(b)} onClick={() => go('bank', { id: b.id })} />)}{s.young && <Tile label={`${s.young.first}'s account`} icon="School" value={s.young.st === 'open' ? m(s.young.bal) : undefined} note={s.young.st === 'wait' ? 'Waiting for the other parent' : 'Not in your total'} onClick={() => go('young')} />}</>}

@@ -13,7 +13,7 @@ export function load(part) { // part: train or test
   const out = [], b = csv(readFileSync(`${DIR}/${part}.csv`, 'utf8')), d = JSON.parse(readFileSync(`${DIR}/data_full.json`, 'utf8'));
   for (const [q, c] of b) if (BANK[c]) out.push({ q: q.replace(/\s+/g, ' ').trim(), set: qa(BANK[c]), src: 'bank', c });
   for (const [q, c] of d[part]) { if (TALK[c]) out.push({ q, set: qa(TALK[c]), src: 'talk', c }); else if (OFF.includes(c)) out.push({ q, set: ['OFF'], src: 'off', c }); else if (LATE.includes(c)) out.push({ q, set: ['LATE'], src: 'late', c }); }
-  for (const [q] of d['oos_' + part]) out.push({ q, set: ['OFF'], src: 'off', c: 'oos' });
+  for (const [q] of d['oos_' + part]) if (!/\b(invest\w*|stocks|crypto\w*|bitcoin)\b/.test(q)) out.push({ q, set: ['OFF'], src: 'off', c: 'oos' });
   return out;
 }
 export function own(stage) {

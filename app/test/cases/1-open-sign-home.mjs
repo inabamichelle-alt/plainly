@@ -73,7 +73,7 @@ T('SIGN-6', 'sign in with email or customer number, a code only the first time',
 }, raw);
 T('SIGN-7', 'create an account, sign out, sign in again, and switch between two accounts', async (a) => {
   await upTo(a, 99); await a.see('Hello Alex'); await a.tap('My account'); await a.p.getByRole('button', { name: 'Sign out' }).last().click(); await a.tap('=Sign out'); await a.see('Hello Alex'); await a.tap('Use another account'); await a.see('Alex Martin, the account you created'); await form(a, 'ALEX.martin@example.com', '480216'); await a.see('Hello Alex, you have', '€0.00');
-  await a.tap('My account'); await a.tap('=Sign out'); await a.tap('=Sign out'); await a.tap('Use another account'); await form(a, 'nina.keller@example.com'); await code(a, 'Messages', 'Hello Nina, you have'); await a.see('€29,805.66');
+  await a.tap('My account'); await a.tap('=Sign out'); await a.tap('=Sign out'); await a.tap('Use another account'); await form(a, 'nina.keller@example.com'); await code(a, 'Messages', 'Hello Nina, you have'); await a.see('€33,013.66');
   await a.tap('My account'); await a.tap('=Sign out'); await a.tap('=Sign out'); await a.tap('Use another account'); await a.tap('Create an account'); await a.see('You already created an account for Alex Martin'); await a.tap('I already have an account'); await a.see('Email or customer number'); await a.tap('Back'); await a.see('Banking for all');
 }, raw);
 T('SIGN-6 LOST', 'on a new phone, signing in from the start also asks for a code', async (a) => { await lose(a); await a.tap('Use another account'); await form(a, 'nina.keller@example.com'); await code(a, 'Messages', 'Is your lost phone still signed in?'); });
@@ -84,7 +84,7 @@ T('SIGN-E8', 'sign-in mistakes never say which part is wrong', async (a) => {
   await a.tap('Lost card or phone'); await a.see('Call us', '+32 2 555 01 11'); await a.not('Freeze all my cards'); await a.tap('Back'); await a.tap('Someone died'); await a.see('sorry for your loss');
 }, raw);
 
-T('HOME-1', 'total and accounts', (a) => a.see('€29,805.66', '€3,284.16', '€1,146.50', 'With Tomas'));
+T('HOME-1', 'total and accounts', (a) => a.see('€33,013.66', '€3,284.16', '€1,146.50', 'With Tomas'));
 T('HOME-2', 'after your bills', async (a) => { await a.see('€3,212.37 left after bills', 'Until payday, 25 March'); await a.tap('left after bills'); await a.see('€3,212.37 after your bills', 'Set up a bill'); await a.go('after-bills'); await a.see('Phone insurance', 'Atelier Gym', 'Lumo Mobile', 'Tonal Music', '€71.79'); });
 T('HOME-3', 'three cards, most urgent first', async (a) => { const t = await a.text(); if (!(t.indexOf('K. Novak') < t.indexOf('Three bills') && t.indexOf('Three bills') < t.indexOf('left for Shopping'))) throw new Error('order'); await a.go('situations'); await a.tap('A bill is higher'); await a.see('See 1 more'); });
 T('HOME-4', 'hide amounts everywhere', async (a) => { await a.tap('=Hide'); for (const [r, q] of [['home', {}], ['account', { acc: 'main' }], ['transactions', {}], ['spending', {}], ['budget', {}], ['bills', {}], ['after-bills', {}], ['trends', {}], ['mandates', {}], ['subscriptions', {}], ['planned-list', {}]]) { await a.go(r, q); const t = await a.text(), l = (t.match(/€\d[\d,.]*/g) || []); if (l.length) console.log('  HOME-4 note, amounts on', r, l.slice(0, 6).join(' ')); } await a.reload(); await a.go('home'); await a.see('€••••', 'Show amounts'); });

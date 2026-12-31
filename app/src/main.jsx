@@ -1,6 +1,6 @@
 import { render } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
-import { root, S, session, useStore, load, setRoutes, top, go, act, toast, refresh, closeModal, ask, back } from './store.js';
+import { root, S, session, useStore, load, setRoutes, top, go, act, toast, refresh, closeModal, ask, back , startAlex} from './store.js';
 import { Icon, Modals, Btn } from './ui.jsx';
 import { Home, HomeEdit, AddAccount, AfterBills, Search, Examples } from './screens/home.jsx';
 import * as M from './screens/money.jsx';
@@ -19,6 +19,10 @@ import * as G from './screens/grow.jsx';
 import * as J from './screens/together.jsx';
 import * as Y from './screens/young.jsx';
 import * as L from './screens/link.jsx';
+import * as V from './screens/invest.jsx';
+import * as N from './screens/funds.jsx';
+import * as O from './screens/orders.jsx';
+import * as R2 from './screens/advice.jsx';
 import { Decide } from './screens/decide.jsx';
 import { Explain, Letter } from './screens/letter.jsx';
 import { Ask, Questions } from './screens/ask.jsx';
@@ -43,6 +47,9 @@ export const ROUTES = {
   shared: J.Shared, 'shared-who': J.SharedWho, 'shared-split': J.SharedSplit, 'shared-card': J.SharedCard, 'shared-alerts': J.SharedAlerts, 'shared-both': J.SharedBoth, approval: J.Approval, 'shared-leave': J.SharedLeave, 'shared-death': J.SharedDeath, 'shared-private': J.SharedPrivate, 'shared-open': J.SharedOpen,
   young: Y.Young, 'young-new': Y.YoungNew, 'young-rules': Y.YoungRules, 'young-pocket': Y.YoungPocket, 'young-task': Y.YoungTask, 'young-declined': Y.YoungDeclined,
   banks: L.Banks, 'bank-add': L.BankAdd, 'bank-hand': L.BankHand, bank: L.Bank,
+  invest: V.Invest, 'invest-growth': V.InvestGrowth, 'invest-history': V.InvestHistory, 'invest-mix': V.InvestMix, rebalance: V.Rebalance, 'invest-plan': V.InvestPlan, 'invest-costs': V.InvestCosts, 'invest-docs': V.InvestDocs, 'invest-paper': V.InvestPaper, 'invest-move': V.InvestMove, 'invest-merge': V.InvestMerge,
+  products: N.Products, product: N.Product, compare: N.Compare, 'product-doc': N.ProductDoc, lessons: N.Lessons, lesson: N.Lesson, knowledge: N.Knowledge, practice: N.Practice, buy: O.Buy, sell: O.Sell, order: O.Order, 'invest-check': O.InvestCheck,
+  'profile-test': R2.ProfileIntro, profile: R2.Profile, recommendation: R2.Recommendation, 'loan-repay': R2.LoanRepay,
   decide: Decide, explain: Explain, letter: Letter,
   help: H.Help, write: H.Write, phones: H.Phones, phishing: H.Phishing, complaint: H.Complaint, 'complaint-status': H.ComplaintStatus, glossary: H.Glossary, accessibility: H.Accessible, tours: H.Tours, tour: H.Tour, situations: H.Situations, reset: H.ResetPage, prototype: H.Prototype, licenses: H.Licenses, ask: Ask, questions: Questions,
 };
@@ -75,4 +82,4 @@ const link = location.hash.slice(1);
 if (link && !link.includes('/') && root.signed) { if (ROUTES[link]) go(link); else setTimeout(() => { go('home'); toast("We couldn't find that page."); }, 0); }
 if (!ROUTES[top()?.r]) root.nav = [{ r: 'home', p: {}, f: {} }];
 render(<App />, document.getElementById('root'));
-window.__plainly = { routes: Object.keys(ROUTES), get root() { return root; }, S, go, act, back };
+window.__plainly = { routes: Object.keys(ROUTES), get root() { return root; }, S, go, act, back, startAlex };

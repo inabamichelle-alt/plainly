@@ -11,7 +11,7 @@ const L = (...x) => F.look(x), once = (amt, from = '2027-03-18', o = {}) => ({ k
 if (show) for (const [t, x] of [['nothing', []], ['900', [once(90000)]], ['2500', [once(250000)]], ['3500', [once(350000)]], ['80/m', [mon(8000)]], ['250/m', [mon(25000)]], ['900/m', [mon(90000)]], ['4 days', [{ kind: 'income', amt: 235200, from: '2027-04-01', n: 0 }]], ['no job', [{ kind: 'income', amt: 0, from: '2027-04-01', n: 0 }]]]) { const k = F.look(x); console.log(t, k.kind, 'low', k.low, 'base', k.lowBase, 'left', k.left, 'months', k.months, F.waysOut(x, k).map((w) => w.name)); }
 
 is('a sofa fits', L(once(90000)).kind, 'yes'); is('a large purchase is tight', L(once(250000)).kind, 'tight'); is('too much', L(once(350000)).kind, 'no');
-is('every way out really fits', [once(250000), once(350000), mon(25000), mon(90000)].flatMap((x) => { const k = F.look([x]); return F.waysOut([x], k).filter((w) => w.id !== 'cut').filter((w) => { const z = F.look(w.items); return z.first || z.low.bal < z.floor || z.left < 0; }).map((w) => w.name); }), []);
+is('every way out really fits', [once(250000), once(350000), mon(25000), mon(90000)].flatMap((x) => { const k = F.look([x]); return F.waysOut([x], k).filter((w) => !['cut', 'plan'].includes(w.id)).filter((w) => { const z = F.look(w.items); return z.first || z.low.bal < z.floor || z.left < 0; }).map((w) => w.name); }), []);
 is('one euro less than a purchase', L(once(90000)).lowBase.bal - L(once(90000)).low.bal, 90000);
 is('half of a shared cost', L(mon(8000, { half: true })).left, 11910 - 4000);
 is('spending more than comes in', L(mon(25000)).left, 11910 - 25000); is('spending less', L({ kind: 'less', name: 'x', amt: 3490, from: '2027-04-01', n: 0 }).kind, 'good');

@@ -1,7 +1,7 @@
 // The only source for names, numbers and dates in the app. Mirrors SDD page 3.
 import { TODAY, addDays, nextWorking, prevWorking, rng, lastDay } from './lib.js';
 
-export const VERSION = 6;
+export const VERSION = 7;
 export const CATS = {
   groceries: ['Groceries', 'ShoppingBasket'], shopping: ['Shopping', 'ShoppingBag'], eating: ['Eating out', 'Utensils'], transport: ['Transport', 'TramFront'],
   leisure: ['Leisure', 'Ticket'], health: ['Health', 'HeartPulse'], bills: ['Bills and subscriptions', 'ReceiptText'], travel: ['Travel', 'Plane'], cash: ['Cash', 'Banknote'],
@@ -33,7 +33,7 @@ export const EXAMPLES = [
   ['Marta Silva', 'PT50 0002 0123 1234 5678 9015 4', "Bank can't check the name"], ['Jonas Weber', 'DE89 3704 0044 0523 0130 00', 'Typing mistake in the IBAN'], ['Nina Keller', 'BE71 0961 2345 6769', 'Your own IBAN'],
   ['Ines Gruber', 'AT61 1904 3002 3457 3201', 'Bank without instant transfers'], ['Sean Byrne', 'IE29 AIBK 9311 5212 3456 78', 'Transfer refused'], ['Dirk Maes', 'NL91 ABNA 0417 1643 00', 'Account closed, money comes back'],
 ];
-export const PRICES = [['Account, no monthly fee', 'No fee'], ['Debit card', 'No fee'], ['Transfers in euros', 'No fee'], ['Instant transfers in euros', 'No fee'], ['Cash withdrawals, first 5 each month', 'No fee'], ['Cash withdrawals after that', '€1.00 each'], ['Paying by card in another currency', 'No fee'], ['Converting money, or sending it in another currency', '0.5%, at least €0.50'], ['Mobile data for a trip, 1 GB for 30 days', '€4.00'], ['Mobile data for a trip, 5 GB for 30 days', '€12.00'], ['Pots, savings and shared account', 'No fee'], ['Replacement card by post', 'No fee'], ['Replacement card, express', '€8.00']];
+export const PRICES = [['Account, no monthly fee', 'No fee'], ['Debit card', 'No fee'], ['Transfers in euros', 'No fee'], ['Instant transfers in euros', 'No fee'], ['Cash withdrawals, first 5 each month', 'No fee'], ['Cash withdrawals after that', '€1.00 each'], ['Paying by card in another currency', 'No fee'], ['Converting money, or sending it in another currency', '0.5%, at least €0.50'], ['Mobile data for a trip, 1 GB for 30 days', '€4.00'], ['Mobile data for a trip, 5 GB for 30 days', '€12.00'], ['Pots, savings and shared account', 'No fee'], ['Buying and selling funds', 'No fee'], ['Looking after your funds, taken from their value', '0.25% a year'], ['Buying or selling a share or a bond', '€1.00 each'], ['Buying or selling crypto', '1% each'], ['Moving investments from another bank', 'No fee'], ['Replacement card by post', 'No fee'], ['Replacement card, express', '€8.00']];
 // symbol, rate for one euro, name, more than one, lowest and highest of the year, decimals
 export const RATES = {
   GBP: ['£', 0.85, 'British pound', 'British pounds', 0.83, 0.87, 2], USD: ['$', 1.1, 'US dollar', 'US dollars', 1.04, 1.14, 2], CHF: ['CHF ', 0.95, 'Swiss franc', 'Swiss francs', 0.93, 0.98, 2], PLN: ['PLN ', 4.25, 'Polish zloty', 'Polish zlotys', 4.17, 4.36, 2],
@@ -135,7 +135,13 @@ const savingsLog = () => {
   for (const ym of ['2027-02', '2027-01', '2026-12', '2026-11', '2026-10', '2026-09']) { const n = lastDay(+ym.slice(0, 4), +ym.slice(5)), before = bal - 20000, i = Math.round((before / (1 + (0.02 * n) / 365)) * ((0.02 * n) / 365)); late.push({ id: `sv-${ym}i`, ts: `${ym}-${n}T23:00`, name: 'Interest, before tax', amt: i }, { id: `sv-${ym}`, ts: `${ym}-28T06:00`, name: 'From main account', amt: 20000 }); bal = before - i; }
   return [...late, ...L];
 };
-const base = () => ({
+// Investments (SDD pages 3 and 6): €1,800.00 on 10 March 2026, then €100.00 on the 5th of 12 months. The ups and downs of each month add up to €208.00
+const MOVES = [-1240, 2130, 2890, -3460, 4120, 1780, -5210, 3840, 4670, 2250, 6130, -860, 3760];
+const ymAt = (i) => { const k = 2026 * 12 + 2 + i; return `${Math.floor(k / 12)}-${String((k % 12) + 1).padStart(2, '0')}`; };
+const noInvest = () => ({ own: {}, log: [], moves: [], px: {}, orders: [], coming: [], plan: null, profile: null, facts: null, tests: [], test: null, know: {}, read: {}, follow: [], lessons: [], practice: null, rec: null, transfers: [] });
+const ninaInvest = () => ({ ...noInvest(), own: { shares: { val: 215000, cost: 198000 }, bonds: { val: 105800, cost: 102000 } }, plan: { amt: 10000, day: 5, mix: { shares: 65, bonds: 35 }, on: true }, read: { shares: 1, bonds: 1 },
+  log: MOVES.map((_, i) => (i ? { id: 'iv' + i, ts: `${ymAt(i)}-05T06:00`, name: 'Monthly plan', amt: 10000, plan: true } : { id: 'iv0', ts: '2026-03-10T10:20', name: 'First investment', amt: 180000 })).reverse(), moves: MOVES.map((amt, i) => ({ ts: `${ymAt(i)}-18`, amt, change: true })) });
+const base = () => ({ invest: noInvest(),
   people: [], scheduled: [], held: [], requests: [], links: [], group: null, mandates: [], cards: [], disputes: [], notifs: [], budgets: {}, customCats: {}, shopRules: {}, monthStart: 'first', limitChanges: [], limits: { transfer: 500000, card: 250000, cash: 50000, contactless: 5000, fresh: 100000 },
   cur: {}, fx: {}, pots: [], save: { bal: 0, rate: 2, log: [], open: false }, fixed: [], trips: [], sims: [], wires: [], autos: [], rateAlerts: [], roundFloor: 5000, joint: { split: 'half', mine: 50, dual: false, alerts: { in: true, out: false, big: true } }, invite: null, approvals: [], young: null, banks: [], fxSent: 0,
   hidden: false, homeOrder: ['attention', 'latest', 'spending'], homeHide: [], alerts: { in: 'app', out: 'app', bills: 'app', tips: 'off', min: 0, preview: false }, consent: { marketing: false, stats: false }, trustedPerson: null, street: false, biometrics: true, passcodeSet: true,
@@ -154,6 +160,7 @@ export function makeNina() {
     ].map((p) => ({ ...p, log: [] })),
     save: { bal: 1240000, rate: 2, open: true, log: savingsLog() }, fixed: [{ id: 'fixed1', amt: 500000, m: 12, rate: 2.6, start: '2026-09-15', end: '2027-09-15', after: 'back' }],
     trips: [{ id: 'london', c: 'GB', from: '2027-03-12', to: '2027-03-12' }, { id: 'bath', c: 'GB', from: '2026-10-16', to: '2026-10-18' }],
+    invest: ninaInvest(), basics: { home: 95000, living: 52000 }, loan: { bal: 474924, rate: 5.4, pay: 18090, n: 28 },
     txs: makeHistory(), people: PEOPLE.map((p) => ({ ...p })), payday: '2027-03-25', salary: 294000,
     cards: [card('debit', 'Debit card', '4821', '09/29', { main: true }), card('online', 'Online debit card', '7730', '02/28', { virtual: true, cvc: '902', sw: { online: true, contactless: false, cash: false, strip: false } })],
     budgets: { groceries: 35000, shopping: 20000, eating: 18000, transport: 9000, leisure: 12000 },

@@ -19,7 +19,8 @@ export const Me = ({ big }) => { const s = S(); return s.photo ? <span aria-hidd
 export function TopBar({ tab, home, out, backLabel = 'Back', noHelp }) {
   const s = S(), unread = s.notifs.filter((n) => !n.read && !n.done).length;
   return <div class="topbar">
-    {tab ? <button type="button" class="pill" onClick={() => go('my-account')}><Me /><span>My account</span></button> : <button type="button" class="pill back" onClick={back}><Icon n="ChevronLeft" w={2.6} /><span>{backLabel}</span></button>}
+    {/* My account is on Home. On the other tabs this place holds Back, which leads to Home */}
+    {tab && home ? <button type="button" class="pill" onClick={() => go('my-account')}><Me /><span>My account</span></button> : <button type="button" class="pill back" onClick={back}><Icon n="ChevronLeft" w={2.6} /><span>{backLabel}</span></button>}
     <div class="tools">
       {home && <button type="button" class="tool" onClick={() => go('search')}><Icon n="Search" /><span>Search</span></button>}
       {home && <button type="button" class="tool" onClick={() => go('messages')} aria-label={unread ? `Messages, ${unread} new` : 'Messages'}><span class="bell"><Icon n="Bell" />{unread > 0 && <i>{unread}</i>}</span><span>Messages</span></button>}

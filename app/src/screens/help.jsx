@@ -1,3 +1,4 @@
+import { fallNow } from './invest.jsx';
 import { useState } from 'preact/hooks';
 import { S, salaryIn, root, act, go, back, toast, useF, notify, resetAll, ask, later, addTx, top, enterNina, startAlex, copy } from '../store.js';
 import { Screen, Card, Row, Rows, H2, Btn, LinkBtn, Note, Icon, Field, KV, Proto, Done, eur, Empty, plain, Chips } from '../ui.jsx';
@@ -37,12 +38,14 @@ export function ComplaintStatus({ id }) {
 }
 const G = `Account holder|The person whose name is on the account.
 Account information|Letting one bank show what you have at another bank.
+Accumulating fund|A fund that keeps its income and invests it again for you.
 Available balance|The money you can use now, with payments on their way already taken off.
 Balance|How much money is in an account.
 Bank holiday|A day when banks don't process standard transfers.
 Before tax|The amount you earn before the state takes its part.
 Beneficiary|The person or company you're paying.
 BIC|A code that identifies the bank, not the account.
+Bond|A loan you make to a government or a company. It pays you interest.
 Booking date|The day a payment is recorded on your account.
 Budget|The amount you plan to spend in a period.
 Cash withdrawal|Taking banknotes out of a cash machine.
@@ -54,6 +57,7 @@ Contactless|Paying by holding a card or phone near the machine.
 Conversion|Changing money from one currency to another.
 Credit card|A card you use now and pay back later.
 Credit transfer|Another name for sending money to an account.
+Crypto|Digital currencies with extreme price changes. You could lose everything.
 Currency|The money of a country, such as euros or pounds.
 Daily limit|The most you can spend or send in one day.
 Debit card|A card that takes the money from your account at once.
@@ -62,24 +66,34 @@ Deposit guarantee|A protection that returns your money if a bank fails, up to �
 Digital SIM|A SIM card inside the phone, with no plastic. Also called eSIM.
 Direct debit|A permission you give a company to take money from your account.
 Dispute|Asking your bank to check a card payment and try to get the money back.
+Diversify|To spread money over many investments, so one bad result hurts less.
+Dividend|Part of the profit that a company pays to its owners.
 Easy access|Savings you can take out at any time.
 Emergency cash|Money you can collect abroad when your card is lost.
+Emerging markets|Countries with economies that are still developing.
+ETF|A fund you can buy and sell on a stock exchange, like a share.
 Exchange rate|How much of one currency you get for another.
 Fee|The price of a service.
 Fixed savings|Money you leave for a set time, at a rate that doesn't change.
 Fraud|Tricking someone to take their money.
 Freeze|Switching a card off for a while. You can undo it.
+Fund|A basket that holds many investments. You buy a small piece of it.
 IBAN|The full number of your account, which people use to pay you.
 Identity document|A passport, identity card or residence permit.
 Income|Money that comes in, such as a salary.
+Index|A list that measures a group of investments, such as large companies.
 Instant transfer|A transfer that arrives in seconds, at any time of any day.
 Interest|Money you earn on savings, or pay on a loan.
+Investor profile|How much risk makes sense for you, from your own answers.
 Joint account|An account that belongs to two or more people.
+Key information|A short page about an investment: what it is, its risks and its costs.
 Limit|The most you can spend, send or withdraw.
+Limit price|The highest price you agree to pay for a share.
 Local currency|The money used in the country where you are.
 Magnetic strip|The dark line on the back of a card, read by older machines.
 Mandate|The permission behind a direct debit.
 Merchant|A shop or company that takes payments.
+Money market fund|A fund that makes very short loans. It moves little.
 Name check|A check that the name you typed fits the IBAN.
 Ombudsman|An independent person who settles complaints for free.
 One-time card|A virtual card that stops working after one purchase.
@@ -91,13 +105,16 @@ Payment link|A web address that lets someone pay you.
 Phishing|A fake message that tries to steal your codes or money.
 PIN|The 4 digits you use with your card.
 Pocket money|A regular amount a parent gives a child.
+Portfolio|All your investments together.
 Pot|Money put aside for one goal, without another account.
 Power of attorney|A legal document that lets someone act for you.
 Proof of account|A document that shows the account is yours.
 QR code|A square pattern that a phone can read.
+Rebalance|To bring your mix of investments back to your plan.
 Reference|A number or text that tells a company which bill you're paying.
 Refund|Money a shop gives back.
 Repeating payment|A fixed amount you send regularly. Some banks call it a standing order.
+Risk level|How much the value can move, from 1, the calmest, to 7.
 Roaming|Using your phone plan in another country.
 Rounding up|Paying the next whole euro and saving the difference.
 Routing number|The 9 digits that identify a bank in the United States.
@@ -107,6 +124,7 @@ Scam|A trick to make you pay or share a code.
 Security code|The 3 digits you need to pay online by card.
 Sent back|A transfer that returns because the other bank couldn't use it.
 SEPA|The system that makes euro payments between European countries work like payments at home.
+Share|A small part of one company.
 Shared costs|What people who live together pay for together.
 Sort code|The 6 digits that identify a bank branch in the United Kingdom.
 Standard transfer|A transfer that takes 1 working day.
@@ -116,6 +134,7 @@ Term|How long fixed savings last.
 Transaction|Any movement of money in or out.
 Trusted contact|A person you marked as safe to pay.
 Virtual card|A card that exists only in the app.
+Volatility|How much and how often a price goes up and down.
 Withholding tax|Tax the bank takes from your interest and gives to the state.
 Working day|Any day from Monday to Friday that isn't a bank holiday.`;
 export const GLOSSARY = G.split('\n').map((l) => l.split('|'));
@@ -143,6 +162,7 @@ export const situations = () => {
     line(5, 'WifiOff', root.offline ? 'The internet comes back' : 'The internet drops', root.offline ? 'Switch it back on' : 'Money actions stop, the rest works', () => { act((x, r) => { r.offline = !r.offline; r.offAt = '10:30'; if (!r.offline) toast('You are back online.'); }); }),
     line(6, 'Briefcase', 'Payday arrives', '€2,940.00 from Musée du Canal', () => { act(() => { const { t, put } = salaryIn(); s.payday = '2027-04-27'; s.paid = true; notify({ kind: 'in', title: 'Your salary arrived', text: `€2,940.00 from Musée du Canal. A week early, for this demo.${put ? ` ${eur(put)} went to your pots.` : ''}`, go: ['tx', { id: t.id }] }); }); home(); }, !N ? "Alex's employer isn't set up. Try it with Nina." : s.paid && 'The salary already arrived.'),
     line(7, 'ReceiptText', 'A bill is higher than usual', 'Energy asks for €38.00 more', () => { act(() => higherBill()); home(); }, !N ? 'Alex has no bills yet. Try it with Nina.' : s.situations.bill && 'The energy bill is already higher.'),
+    line(9, 'TrendingUp', 'Share prices fall by 12%', 'See how a calm warning looks', () => { fallNow(); go('invest'); }, !s.invest.log.length ? 'There are no investments yet. Buy a fund first, or try it with Nina.' : s.invest.fell && 'Prices already fell.'),
     line(8, 'Smartphone', 'The phone is lost', 'Sign in on another phone', () => { act((x, r) => { s.situations.phone = true; s.devices = [{ id: 'this', name: 'New phone', where: 'Brussels', last: 'Now' }, { id: 'lost', name: 'Lost phone', where: 'Brussels', last: 'Today, 09:50', lost: true }, ...s.devices.filter((d) => d.id === 'tablet')]; r.signed = false; r.newPhone = true; r.known = []; r.nav = [{ r: 'home', p: {}, f: {} }]; }); }, s.situations.phone && 'The phone was already lost.'),
   ];
 };

@@ -150,6 +150,7 @@ export function Documents({ acc = 'main' }) {
   return <Screen title="Statements and documents" sub="Kept here for 10 years."><Field label="Search documents" type="search" value={f.q} onInput={(v) => f.set({ q: v })} />
     <H2>Proof of account</H2><Rows><Row icon="IdCard" name="Make a proof of account" note="For an employer or a landlord" onClick={() => go('proof')} /></Rows>
     <H2 action="Choose a period" onAction={() => go('statement', { acc, custom: true })}>Statements</H2>{st.length ? <Rows>{st.map((x) => <Row key={x} icon="FileText" name={monthName(x)} note={x === '2027-03' ? 'So far, until today' : 'Statement'} onClick={() => go('statement', { acc, ym: x })} />)}</Rows> : <p>No statement matches.</p>}
+    {S().invest.log.length > 0 && <><H2>Investments</H2><Rows><Row icon="FileText" name="Investment documents" note="Yearly summary, tax and orders" onClick={() => go('invest-docs')} /></Rows></>}
     <H2>Contracts and changes</H2>{docs.length ? <Rows>{docs.map((d) => <Row key={d.id} icon="FileText" name={d.name} note={`${d.type}, ${shortDate(d.date)}`} onClick={() => go('doc', { id: d.id })} />)}</Rows> : <p>No document matches.</p>}
     <p class="note">You can also find messages about price changes here.</p></Screen>;
 }

@@ -1,6 +1,7 @@
 // Newly worded questions, by set. Sets 4 (all topics) and 12 (See it before you decide, Explain this letter) are the honest scores:
 // they were written before the changes they measure. One word left a rule because of a miss in set 4, nothing else. The other sets were used to improve the matching, so they
-// only show that nothing got worse.
+// only show that nothing got worse. Investing: sets 13 to 17 were written one after the other, each before the changes that followed it.
+// Set 17, the last one, had 37 of 52 right on the first try, and 42 with the choices offered. Its misses were then used too.
 // No browser needed: node test/assistant-fresh.mjs [folder of the public test questions, see matcher/README.md]
 import { build } from 'esbuild'; import { readFileSync } from 'fs';
 const page = `globalThis.window=globalThis;const mem={};globalThis.localStorage={getItem:k=>mem[k]??null,setItem(k,v){mem[k]=v},removeItem(k){delete mem[k]}};globalThis.location={hash:'',search:'',href:''};globalThis.matchMedia=()=>({matches:false,addEventListener(){}});globalThis.addEventListener=()=>{};const el={style:{},classList:{add(){},remove(){},toggle(){}},dataset:{},setAttribute(){}};globalThis.document={documentElement:el,body:el,getElementById:()=>({textContent:'{}'}),querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){},createElement:()=>({style:{}})};`;

@@ -460,3 +460,145 @@ OFF|what if the moon fell down; what if the internet stopped; what if i forget m
 301|which of these offers is a trap; what is hidden in this offer; can the landlord keep my deposit; what does my landlord have the right to do; the terms changed, what does that mean; my provider changed my contract; what should i do about this letter; do i have to pay what they ask in this letter; do i have to answer this letter; is it wise to sign this; should i sign this contract; what is good and bad about this contract; i'm afraid of this letter; a letter worries me; read my post for me; the text of this contract is too hard; what are the key points of this letter
 302|do i need to read the whole contract anyway; does the real contract still count; how do i know the explanation is right; is the app sometimes wrong about letters; who made the summary; is the explanation official; can i remove my letters; is it safe to show you my contract; should i pay a lawyer to check it
 OFF|what does a book index mean; what if i miss the bus; how long can i go without water; who is the best singer; how do birds fly; is skiing dangerous; can i bake a cake without eggs; what does my dream about water mean; which colour goes with green; will it be cold in december
+57|tell me about investing; how does it work when you invest; i know nothing about investing; investing in plain words; what do people mean by investing; i am new to investing; introduce me to investing; what is it to invest money
+58|funds explained; what do i actually buy with a fund; how does a fund work; is a fund a basket; tell me about funds; whats a fund; define fund; what are mutual funds
+59|what are shares; how do shares work; owning part of a company; what does a share give me; tell me about stocks; what is stock; whats a share; if i own a share am i an owner
+60|what are bonds; how does a bond work; tell me about bonds; is a bond a loan; whats a bond; what are government bonds; lending money to a state
+61|what is the plainly money market fund; what is the calmest fund; fund with the lowest risk; what does money market mean; fund that hardly moves
+62|what is better shares or bonds; are shares riskier than bonds; choose between shares and bonds; compare shares with bonds; do bonds move less than shares; shares versus bonds
+63|what does risk 4 of 7 mean; what are the dots; explain the risk number; what does the risk scale mean; how do you measure risk; is risk 5 high; what is a risk of 7
+64|can i lose my money investing; could my investment become worth less; how much could i lose; can the value go down; is it possible to lose everything; what if my investment loses value; will i get back less than i put in; is my invested money safe; are funds safe
+65|why spread my money; dont put all your eggs in one basket; should i put it all in one company; what is diversification; why own many companies; meaning of diversify; is one fund enough variety
+66|how much does it cost to invest here; what are the costs of a fund; what does plainly charge for investing; is there a fee for funds; yearly cost of funds; how expensive is investing; investing fees; what is your fee on investments
+67|explain compound interest; how does compounding work; gains on gains; does my money grow faster over time; interest that earns interest; why does it grow faster later
+68|is this a bad moment to invest; should i wait before investing; are prices too high now; when should i start investing; is it the right time to invest; wait for a better moment; when is the best time to buy funds
+69|which fund will grow the most; what is the best investment; which stock should i buy; tell me a hot stock; what will go up; which share will double; give me a tip; pick a winner; what is the top fund; which fund makes the most money
+70|what is bitcoin; explain cryptocurrency; what is ether; is crypto good; should i buy crypto; is bitcoin risky; tell me about bitcoin; do you recommend crypto
+71|do you have green investments; invest without weapons; investments that are good for the planet; what is esg; ethical funds; responsible fund; fund without oil; i care about the climate
+72|is it better to save or to invest; should this money be saved or invested; savings account or funds; i have some extra money what should i do with it; when to save and when to invest; money sitting in my account what to do; put it in savings or invest it
+73|how much are my investments worth; how are my funds doing; did i gain or lose; am i up or down; how is my portfolio doing; have my investments grown; what is the value of my investments; did my funds go up; show my gains; what have i made with my funds
+74|find my investor profile; take the risk test; start the investor test; what is my risk profile; do the profile questions; am i a careful investor; which profile am i; i want to take the test; investor questionnaire
+75|why am i a balanced investor; how did you decide my profile; i think my profile is wrong; explain my investor profile; the result of the test is wrong; what decided my profile
+76|suggest an amount to invest; what should i invest; give me an investment suggestion; recommend something for me; how much can i put into funds; how much money can i invest; can you advise me on investing; what would you do with my money; make me a proposal
+77|does my mix fit me; am i taking too much risk; are my investments right for me; do i have too many shares; is my portfolio ok; do my funds match my profile; is it too risky what i have
+78|the market is crashing; my funds are falling; prices are going down what should i do; should i sell because prices fell; i am worried about my investments; my investments are dropping; i am panicking about the market; everything is going down; i am losing money every day
+79|sell my investments; how can i sell my fund; i want to sell; take money out of my investments; how do i cash in my shares; get rid of my bonds; turn my funds into cash; sell global shares; leave the fund
+80|pause my monthly investment; stop the monthly plan; change how much i invest each month; skip investing this month; cancel my investment plan; stop investing automatically; lower my monthly investment; stop the 100 euros a month
+97|why bother investing; what is the point of investing; is it worth investing; what do i gain from investing; advantages of investing; why not leave it in savings
+98|what does inflation mean; why do prices go up; is my money worth less each year; why does everything cost more; what does inflation do to savings; money loses value
+99|how much do i need to start investing; what is the minimum; can i invest with 5 euros; can i start small; is 10 euros enough to invest; i dont have much money can i invest; smallest amount to invest
+100|should i start investing; what should i do before investing; can i start investing already; do i have enough to start investing; is it for me; what do i need before i begin
+101|how many years should i invest; how long do i keep a fund; minimum time to invest; how long until i can take it out; can i invest for one year; is 3 years long enough; how long should i leave it
+102|can i invest at 75; i am retired can i invest; is investing for old people; am i too old for funds; i am 65 is it too late; does my age matter; investing as a pensioner
+103|can a student invest; i am 20 can i start investing; am i too young; investing with my first salary; from what age can i invest; i am 18 and want to invest
+104|is this just gambling; is the stock market a casino; isnt investing like the lottery; is it betting; is it just luck
+105|can a person advise me; do you have an investment adviser; talk to an expert about investing; i want advice from a human; who can advise me on investments
+106|what is a good first investment; which fund should a beginner buy; what should i buy first; easiest way to begin; i want to start where do i begin; good for beginners
+107|teach me about investing; are there lessons; how do i learn to invest; show me the lessons; i want to understand investing better; is there a course; where can i read about investing
+108|how often should i check my investments; do i have to follow the market; should i look at prices every day; do i need to watch it; i check my investments all the time
+109|is trading the same as investing; can i day trade here; how do i become a trader; buying and selling every day; can i trade quickly
+110|how does the stock exchange work; when is the market open; what is the market; what are the opening hours of the stock market; is the market open today
+111|what is an index fund index; what is the s&p 500; what does it mean the market went up; what is a stock index; explain index
+112|what does portfolio mean; what is my portfolio; what is in my portfolio; portfolio meaning
+113|should i pay off my loan or invest; invest or repay debt; i have a loan can i still invest; what comes first debt or investing; use my money for the loan or for funds; does it make sense to invest with debts; repay the loan first
+114|can i borrow to invest; take a loan to buy shares; invest with borrowed money; is it ok to use credit to invest; get a loan for funds
+115|save for a house in shares; invest my deposit for a flat; i need the money in 2 years should i invest; i am buying a house soon can i invest; invest for a wedding next year; i need it soon
+116|can i invest for my daughter; open an investment plan for my grandson; investing for my baby; invest money for my children; a fund for my kid
+117|investing for my pension; how do i invest for when i am old; money for when i stop working; do you have a pension plan; will investing help my retirement; prepare for retirement
+118|what do beginners do wrong; what should i avoid when investing; typical errors; what mistakes should i avoid; worst things to do as an investor
+119|how much in savings and how much in funds; split between saving and investing; what part should i invest; which share of my money should i invest; divide my money
+120|what does etf mean; tell me about etfs; how does an etf work; whats an etf; everybody talks about etf
+121|etf or fund; is an etf a fund; fund and etf difference; etf compared with fund; are etfs different from funds
+122|what is a passive fund; what is an active fund; active or passive; does a manager run the fund; is a fund manager better
+123|what is an accumulating fund; what is a distributing fund; does the fund pay me or reinvest; acc or dist fund; what does acc mean
+124|what are dividends; will i get dividends; do companies pay me for owning shares; when are dividends paid; money paid to shareholders; what is a dividend payment; do i get part of the profit
+125|how to pick a fund; help me choose a fund; what should i look at when choosing a fund; compare the funds for me; which fund suits me; how do i compare two funds
+126|what does global shares hold; tell me about global shares; which companies are in global shares; what is inside the global fund; is apple in the global fund; what am i buying with global shares
+127|what is the emerging markets fund; what are emerging countries; can i invest in india; invest in china and brazil; fund for growing countries
+128|are bonds risk free; my bond fund went down why; can a bond fund fall; do bonds go down; can i lose with bonds; are bonds guaranteed
+129|how do interest rates affect my funds; rates are going up what about my bonds; what does the central bank do to my investments; interest rates and shares; ecb and my funds
+130|can i buy a piece of a share; the share is too expensive; do i have to buy a whole share; buy 0.5 share; can i buy less than one share; buy shares for 10 euros
+131|should i buy one company; is a single share a good idea; choose shares myself; is it better to buy shares or a fund; why not buy only one company; fund or single share
+132|invest in real estate; can i buy property here; invest in apartments; do you have property funds; is property a good investment; invest in a house to rent
+133|can i buy gold; do you have gold; is gold a good investment; invest in silver; gold or shares
+134|do you offer options; can i trade forex; trade currencies for profit; cfds here; can i use leverage; futures trading
+135|is there an investment that guarantees my money; capital protected product; guaranteed investment; investment with a guarantee
+136|money market fund or savings account; is a money market fund safe like savings; difference between money market and savings; put my savings in the money market fund
+137|is my bitcoin protected; what if my crypto is stolen; is crypto insured; is crypto guaranteed; what if the crypto company fails
+138|how can i buy bitcoin; what is the limit for crypto; how much bitcoin can i buy; can i put all my money in crypto; buy crypto here; how much does it cost to buy bitcoin; i want to buy ether
+139|what is the key document; what is a kid document; which document should i read before i buy; where is the key information; do i need to read the document
+140|are green funds really green; is this greenwashing; can i trust sustainable funds; is the responsible fund honest; is esg a trick
+141|how do i reduce my risk; make my investments safer; i want less risk; how can i protect my investments; lower the risk of my portfolio; safer mix; what can i do to lose less
+142|what is volatility; why does the price jump; why does it go up and down all the time; my fund moves a lot; what is volatile
+143|what is a crash; what if the market collapses; what is a bear market; what if there is a crisis; what happens to my funds in a recession
+144|how much do i need to win back after a loss; i lost 20 percent how much must it grow; recover after losing half; how do i get back to where i was
+145|does the dollar affect my fund; what happens to my fund if the euro gets stronger; risk of currencies; my fund has dollars; exchange rates and my investments
+146|how much will i earn with investing; what return do i get; what will my money be in 10 years if i invest; how much can i make with funds; average return of a fund; what will 50 euros a month become; how much does a fund earn each year; what profit can i expect
+147|is there anything without risk; safest thing to do with my money; i dont want to lose anything; investment that cannot lose; no risk please; i cant accept losses
+148|can i owe money if i invest; can i lose more than i invested; could i go into debt by investing; can my investment go below zero
+149|last year the fund did great will it continue; do past results matter; the fund went up 20 percent last year; does past performance help; is last years result a sign
+150|what happens to my funds if the bank fails; are my investments protected if plainly closes; is there a guarantee for investments; plainly goes bankrupt what about my investments; is my fund covered by the guarantee
+151|what if the fund closes; the fund company goes bankrupt; my fund is being closed; what if my fund merges; fund is shutting down
+152|what if the company fails; a company i own goes bankrupt; what happens to my shares if the company closes; is my share worthless after bankruptcy
+153|what is risk tolerance; what is loss capacity; how much can i afford to lose; what does it mean what i can afford to lose
+154|is 1 percent a lot; do fees make a difference; why do costs matter; is 0.45 percent cheap; how much do fees eat over time; why look at costs
+155|are there extra costs when i buy; is there an order fee; what does an order cost; do you charge for buying shares; how much is one order; fee to sell a fund; fees nobody tells me about
+156|what is a spread; why is the selling price lower; buying price is higher than selling price; difference between bid and ask
+157|how are my gains taxed; do i pay tax when i sell; tax on investments; tax on my funds; what tax do i pay on profit; does the government take some of my profit; is my gain taxed
+158|is dividend taxed; tax on dividends; how much tax on a dividend; why was my dividend smaller; tax withheld from my dividend
+159|do i need to tell the tax office about my funds; where is the tax document for investments; declare my funds; put investments in my tax return; which form for my investments
+160|what happens to my funds after my death; can my children inherit my investments; who inherits my investments; leave my funds to my family
+161|invest everything now or monthly; lump sum or monthly; one big amount or small amounts; should i invest it bit by bit; put it in at once or slowly; spread it over months
+162|what is a good monthly amount to invest; how much per month should i invest; is 50 euros a month enough; can i invest 30 euros every month; how much should i put in every month
+163|how can i buy a fund; i want to buy a fund; how do i invest; where do i buy shares; steps to buy a fund; i want to start investing now; how do i buy shares; buy global shares; how to make my first purchase
+164|set up monthly investing; invest every month automatically; start a plan of 50 a month; i want to invest a bit every month; how do i invest automatically; create an investment plan; start a savings plan in funds
+165|what day should my plan run; which day is best for my plan; invest at the start or the end of the month; does the day matter
+166|where is my order; has my order gone through; how long does an order take; my order is pending; did you buy my fund; when is my fund bought; when will you buy it; can i cancel my order
+167|can i set a price limit; buy only if the price is lower; what is a limit order; choose a maximum price; i want to pay less for the share; what is a market order
+168|is it time to sell; when is a good time to sell; should i sell now; should i take my profits; sell or keep; should i sell my winners; my fund is up should i sell
+169|should i buy the dip; prices are low should i buy; buy now that its cheap; is it a good time to buy after a fall; the market fell should i invest more
+170|what is rebalancing; how do i rebalance; adjust my portfolio; i have too many shares now how do i fix it; bring my mix back; correct my mix; change my mix; return to my target mix
+171|bring my investments from my old bank; move my portfolio to plainly; transfer my funds from another bank; can i switch my shares to you; move my etf here; my funds are at another bank
+172|when do i get the money from my sale; how long does it take after i sell; i sold my fund where is the money; money from selling; when does the money from the sale arrive; sold my shares when am i paid
+173|what if there isnt enough money for my plan; my account was empty on the plan day; i cant afford my plan this month; will i pay a fee if my plan fails; my investment plan was skipped
+174|practice account; can i try investing with pretend money; demo portfolio; test without risk; is there a simulator; try it without real money; play money
+175|what does 6.9 percent mean; how do i know if i did well; read my results; how do i understand my gains; what does my performance mean; where do i see how my investments grow; show me the chart of my investments
+176|what investments do i have; which funds do i own; list my investments; show my investments; what have i invested in; what do i hold; how much do i have in shares
+177|what does balanced mean; what does cautious mean; what are the investor profiles; what is a growth profile; explain the profiles; what does steady mean; which profiles are there
+178|how do i change my investor profile; can i redo the test; take the test again; i want a riskier profile; choose a different profile; my situation changed update my profile; can i be adventurous
+179|why do you need my income; do i have to tell you my income; why does the test ask about savings; i dont want to share my salary; what do you do with my answers
+180|who checks your suggestions; is a human behind the suggestion; can i trust your suggestion; how do you calculate the suggestion; is this advice from a person
+181|what do my funds cost me; how much am i paying each year for my investments; what are my investment costs; what do i pay for global shares; cost of my portfolio
+182|how low could my investments go; what if shares fall 10 percent; worst case for my money in funds; how much would i lose in a crash; what would a bad year do to my investments
+183|how do i recognise an investment scam; signs of a scam investment; is this investment a scam; is this investment real or fake; how do i know an investment is honest; someone wants me to invest
+184|someone promised me guaranteed profit; he guarantees 20 percent; they promise to double my money; a friend online says i will earn 10 percent every month; guaranteed returns offer; i was offered a sure profit
+185|a youtuber recommends a stock; tips on tiktok; is instagram investment advice good; i saw a tip on social media; influencer says buy; reddit says buy this stock; telegram group gives stock tips
+186|a famous person recommends an investment; elon musk is giving away crypto; i saw a celebrity in an investment advert; advert with a famous face; is the ad with the president real
+187|is this broker authorised; how do i know if a company is allowed to sell investments; check a broker; is this investment firm legal; is this trading website real; look up a company
+188|a company can get my lost money back; they want a fee to recover my crypto; recover money from an investment scam; someone offers to get my investment back; recovery service
+OFF|share a recipe; stock for soup; how to bond with my dog; james bond films; share this with my friends; fund raising ideas for school; bake sale; gold ring size; how to make chicken stock; share your location; market near me on saturday; when is the farmers market; portfolio for an architect; index finger hurts; crash course in spanish; the car crash; what is a dividend in maths; growth of a plant; risk board game; sell my old bike online; plants that grow in shade; how to lose a cold; casino in monaco; lottery numbers
+58|mix of companies in one product; collection of investments
+63|risk number meaning; how do i read the risk
+66|what do you take from my fund each year; what do you earn on my fund
+68|are share prices too high; is everything overpriced right now; are funds expensive today; should i wait for lower prices
+69|which fund wins; who will win this year on the market; best performing share; what is going to rise the most
+71|fund that is good for the environment; investing that helps nature
+77|is my money too much in shares; most of my money is in shares is that bad
+78|should i be worried about my shares; my portfolio is falling apart; prices collapse what do i do; my money is shrinking
+80|take a break from investing; no more monthly investing; pause for a few months
+98|my money buys less; money is worth less than before; groceries cost more each year
+99|put only 5 euros in a fund; is there a minimum for funds
+102|past the age for investing; am i still young enough to invest; at my age should i invest
+111|the market rose what does it mean; what do they mean by the market on the news
+124|do i get money each year for my shares; shares that pay me every year; income from shares
+125|too many funds; how do i choose between the funds; so much choice of funds
+132|a flat to rent out as an investment; invest in buildings
+135|get my capital back for sure; my capital guaranteed
+147|where is money without risk; i never want to lose money; nothing risky for me
+162|a sensible amount each month; how much to put into funds monthly
+168|i made a profit should i cash out; sell now that it went up; lock in my gains
+172|how soon am i paid after a sale; days until sale money arrives
+178|become more adventurous; i want more risk than my profile
+179|why do you want to know my salary; is it necessary to tell what i earn
+183|a stranger wants me to invest; someone wants me to invest in his platform; new trading platform someone told me about
+186|a minister recommends an investment; famous person on video says invest

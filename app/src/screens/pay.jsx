@@ -2,6 +2,7 @@ import { useEffect } from 'preact/hooks';
 import qrcode from 'qrcode-generator';
 import { S, root, act, go, back, swap, m, toast, copy, confirmYou, ask, useF, addTx, notify, offlineStop, sentToday, transferLimit, sendMoney, later, notify as note, upcoming, nextRepeat, leave, done, top, refresh } from '../store.js';
 import { Screen, Card, Row, Rows, H2, Btn, LinkBtn, Note, Icon, Empty, Field, Select, Chips, Choices, KV, Proto, Iban, Switch, Done, eur, shareText, promptFor, pickOne, NoReal, Avatar, Err, Why, plain, Rounds } from '../ui.jsx';
+import { InvestPlan } from './invest.jsx';
 import { day, longDay, shortDate, TODAY, NOW, addDays, addMonths, nextWorking, addWorking, working, holiday, diffDays, showIban, plural, parseAmount, uid, checkIban, cleanIban, lev, list, lastDay } from '../lib.js';
 import { REGISTRY, EXAMPLES } from '../data.js';
 import { potMove, accName, cash } from '../store.js';
@@ -195,6 +196,7 @@ export function PlannedList() {
   return <Screen title="Repeating and future payments">{l.length ? <Rows>{l.map((p) => <Row key={p.id} icon={p.freq === 'once' ? 'Calendar' : 'Repeat'} name={p.to} note={`${p.paused ? 'Cancelled' : 'Next: ' + longDay(p.next)}${p.freq !== 'once' ? ', ' + FREQ[p.freq].toLowerCase() : ''}`} right={m(-p.amt)} onClick={() => go('planned', { id: p.id })} />)}</Rows> : <Empty text="Payments you plan will appear here." />}<Btn icon="Plus" onClick={() => go('send')}>Plan a payment</Btn></Screen>;
 }
 export function Planned({ id }) {
+  if (id === 's-inv' && S().scheduled.some((x) => x.id === id)) return <InvestPlan />;
   const s = S(), p = s.scheduled.find((x) => x.id === id); if (!p) return <Screen title="This payment was cancelled"><Btn onClick={() => go('planned-list')}>See planned payments</Btn></Screen>;
   const short = s.accounts[p.from].bal < p.amt;
   return <Screen title={p.to} sub={p.freq === 'once' ? `Goes on ${longDay(p.next)}` : `${FREQ[p.freq]}. Next: ${longDay(p.next)}`}><Card><KV k="Amount" v={m(p.amt)} onEdit={p.lock ? undefined : () => promptFor({ title: 'Change the amount', label: 'Amount in euros', inputmode: 'decimal', value: (p.amt / 100).toFixed(2), check: (v) => parseAmount(v).error || '' }).then(async (r) => { if (!r) return; const c = parseAmount(r.v).cents; if (c > p.amt && !(await confirmYou(`The payment to ${p.to} changes to ${eur(c)}.`))) return; act(() => { p.amt = c; toast('Amount changed.'); }); })} /><KV k="From" v={accName(p.from)} />{p.msg && <KV k="Message" v={p.msg} />}{p.end && <KV k="Last date" v={longDay(p.end)} />}<KV k="Can be changed until" v={`${longDay(addDays(p.next, -1))}, 23:59`} /></Card>

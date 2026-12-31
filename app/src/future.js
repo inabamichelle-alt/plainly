@@ -69,6 +69,9 @@ export const waysOut = (items, r) => {
   }
   const k = items.findIndex((x) => x.kind === 'month');
   if (k >= 0) { let a = 0, b = Math.floor(items[k].amt / 500); while (a < b) { const c = Math.ceil((a + b) / 2); if (fits(look(swap(k, { amt: c * 500 })))) a = c; else b = c - 1; } if (a > 0 && a * 500 < items[k].amt) out.push({ id: 'max', icon: 'Minus', name: `Up to ${eur(a * 500)} a month`, note: 'The most that fits every month', items: swap(k, { amt: a * 500 }) }); }
+  // The monthly investment can be paused at any time without a fee, so it comes before any subscription
+  const plan = !items.some((x) => x.kind === 'income' || x.ref === 's-inv') && s.scheduled.find((x) => x.id === 's-inv');
+  if (plan) out.push({ id: 'plan', icon: 'TrendingUp', name: 'Try it without your monthly investment', note: `${eur(plan.amt)} a month stays in your account. You can pause it at any time`, items: [...items, { id: 'cutplan', ref: 's-inv', kind: 'less', name: 'Pause your investment plan', amt: plan.amt, from: firstOfNext() }] });
   const cut = !items.some((x) => x.kind === 'income') && s.mandates.filter((b) => b.sub && !b.blocked && !b.gone && b.acc === 'main' && !items.some((x) => x.ref === b.id)).sort((a, b) => b.amt - a.amt)[0];
   if (cut) out.push({ id: 'cut', icon: 'ReceiptText', name: `Try it without ${cut.name}`, note: `${eur(cut.amt)} a month less to pay`, items: [...items, { id: 'cut' + cut.id, ref: cut.id, kind: 'less', name: `Stop ${cut.name}`, amt: cut.amt, from: firstOfNext() }] });
   return out;

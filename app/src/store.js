@@ -108,7 +108,12 @@ const add = (l, f) => l.reduce((x, y) => x + f(y), 0);
 export const fxTotal = () => add(Object.entries(S().cur), ([c, x]) => inEur(c, x.bal));
 export const potsTotal = () => add(S().pots, (p) => p.bal - (p.theirs || 0)); // what an invited person added is theirs (POTS-E6)
 export const savedTotal = () => S().save.bal + add(S().fixed, (f) => f.amt);
-export const here = () => add(Object.values(S().accounts).filter((a) => !a.broken), (a) => a.bal) + fxTotal() + potsTotal() + savedTotal();
+// Investments: what is owned, orders that still wait, and money from a sale that is on its way
+export const investedNow = () => add(Object.values(S().invest.own), (x) => x.val);
+export const investWait = () => add(S().invest.orders.filter((o) => o.side === 'buy' && !o.inner && ['new', 'doing'].includes(o.st)), (o) => o.amt);
+export const investComing = () => add(S().invest.coming, (x) => x.amt);
+export const investTotal = () => investedNow() + investWait() + investComing();
+export const here = () => investTotal() + add(Object.values(S().accounts).filter((a) => !a.broken), (a) => a.bal) + fxTotal() + potsTotal() + savedTotal();
 export const elsewhere = () => add(S().banks.filter((b) => !b.ended), (b) => add(b.accs, (a) => a.bal));
 export const total = () => here() + elsewhere();
 export const accName = (id) => { const s = S(); return s.accounts[id]?.name || (id === 'cur' ? 'Other currencies' : s.pots.find((p) => p.id === id)?.name || (id === 'save' ? 'Savings account' : id === 'shared' ? 'Shared account, closed' : 'Closed pot')); };
