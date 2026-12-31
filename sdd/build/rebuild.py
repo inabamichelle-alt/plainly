@@ -1,7 +1,7 @@
 import json,re,glob,os,shutil,collections
 os.chdir('/mnt/project-files/sdd/pages/')
 A=json.load(open('/mnt/project-files/assistant/answers.json'))['answers']
-T=["Urgent help","Payments","Cards","My money","Account and security","Life changes","Using the app","Banking words","Saving","Travel and currencies","Investing basics","Investment products","Risk and returns","Costs and tax","How to invest","My investments","Investment scams","Credit","Insurance","About the prototype","Small talk"]
+T=["Urgent help","Payments","Cards","My money","Account and security","Life changes","Documents","Using the app","Banking words","Saving","Travel and currencies","Investing basics","Investment products","Risk and returns","Costs and tax","How to invest","My investments","Investment scams","Credit","Insurance","About the prototype","Small talk"]
 s=open('../build/09-intro.txt',encoding='utf8').read()
 e=lambda x:x.replace('|','\\|')
 for t in T:

@@ -71,7 +71,7 @@ This is the check that the product covers what the three reference banks offer. 
 | Stage | What gets built | The visitor can now |
 | --- | --- | --- |
 | **1. Everyday banking** | Opening an account, sign-in, home, accounts, sending and requesting money, bills, cards, protection, budget, messages, My account with settings, help | Use Plainly as their daily bank |
-| **2. International and savings** | Currencies, sending abroad, travel, pots, savings, shared account, young account, other banks | Save, travel and share money |
+| **2. International and savings** | Currencies, sending abroad, travel, pots, savings, shared account, young account, other banks, "Before you say yes" | Save, travel and share money, and see what a choice means before making it |
 | **3. Investments** | Investor profile, funds and other products, buying and selling, recommendations | Go from "I've never invested" to a plan they understand |
 | **4. Credit and insurance** | Credit card, pay in parts, overdraft, loans, mortgage, insurance, claims, cashback | Borrow and protect, with the full cost visible |
 
@@ -83,9 +83,10 @@ A stage is finished only when it works on its own. Features from a later stage d
 | --- | --- |
 | All navigation, forms and checks | Money. Nothing is connected to a bank |
 | Balances that change after each action | Other people. Contacts follow scripts (page 3) |
-| Budget sums, interest, fees and conversions | Exchange rates and investment prices, which are fixed examples |
+| Budget sums, interest, fees, conversions and the 12 months in "See it before you decide" | Exchange rates and investment prices, which are fixed examples |
 | The investor profile test and its recommendations | Identity checks. The camera is never used |
 | Assistant answers that read the demo data | The AI. Answers are prepared in advance |
+| The costs of a sample letter, compared with Nina's money | Reading a letter. The five samples and their explanations are written in advance |
 | Settings such as Simple view and larger text | Text messages, emails, phone calls and phone notifications |
 
 ## Zero cost and privacy

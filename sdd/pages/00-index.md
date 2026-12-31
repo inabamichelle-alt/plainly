@@ -3,7 +3,7 @@
 This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
 
 **Tagline:** Banking for all  
-**Status:** official, version 1.18, 31 December 2026  
+**Status:** official, version 1.19, 31 December 2026  
 **Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
 
 ## How to read it
@@ -24,7 +24,7 @@ This is the master specification for **Plainly**, a fictitious European digital 
 | Who must find it easy | Anyone from 20 to 75, on their own phone, without help |
 | Depth | Full product: everyday banking, international, savings, investments, credit and insurance |
 | My account | Personal details, account information and settings in one place, as easy to find as in Wise or Nubank |
-| Assistant | Prepared questions and answers, not a real AI. 298 answers on investing, common bank questions and Nina's own money. Unknown questions get an honest message |
+| Assistant | Prepared questions and answers, not a real AI. 302 answers on investing, common bank questions and Nina's own money. Unknown questions get an honest message |
 | First view | A ready-made customer with months of transactions, plus an optional account opening |
 | Build order | Four stages. The assistant grows with each one |
 | Cost | Zero. No paid services, plans or data |
@@ -44,6 +44,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | One app for all ages, with an optional Simple view that is never switched on by age | Nobody should be labelled as old | Page 2 |
 | A "Try a situation" panel lets visitors trigger problems, such as a fraud alert | Recruiters can see the edge cases without waiting for one | Page 2 |
 | People answer only emergencies, complaints and credit reviews. They never act as advisers | A bank can be digital only and still need a safety net | Pages 4 and 7 |
+| "Before you say yes" shows what a choice does to the customer's money, and explains contracts and bills | There is no adviser to ask, so the app helps before a decision, not only after it | Page 5 |
 | Crypto is available but never recommended | Nubank offers it, but it doesn't fit a cautious adviser | Page 6 |
 | Plainly Sans typeface, which is Atkinson Hyperlegible Next with a plain zero, and body text at 17 to 18 px | Free, and made for people with low vision | Page 2 |
 | The balance on Home is written as a sentence | It follows "Say it plainly" | Page 2 |
@@ -82,6 +83,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | 2026-12-30 | Version 1.16: bills, budgets and categories are easier to find and set up, from Home, Payments and My account. New HOME-7, BILL-8 and BILL-E9, and changes to HOME-2, HOME-5, BUDG-2, BUDG-4 and My account (page 4), Back (page 2), a sample bill (page 3), ASK-E3 and the measured results (page 8). Two new answers, QA-296 and QA-297, and a new wording for QA-256 bring the total to 297 (page 9) |
 | 2026-12-31 | Version 1.17: money moves between any two of the customer's own accounts, savings and pots, with one list for From and one for To. Changes to SEND-7 (page 4), SAVE-2 and SHAR-E3 (page 5), ASK-5 and the measured results (page 8). One new answer, QA-298, brings the total to 298 (page 9) |
 | 2026-12-31 | Version 1.18: a clearer layout, with a petrol top, round shortcuts, one number per card and tiles. "Create an account" and "Sign in" have their own pages, and Sign out is at the top and the end of My account. New: SIGN-6, SIGN-7 and SIGN-E8. Changes to the look and Welcome (page 2), OPEN-1, SIGN-4, HOME, CARD and PROF-13 (page 4), Grow (page 5) and QA-96 (page 9) |
+| 2026-12-31 | Version 1.19: "Before you say yes" helps before a decision, with two new features, "See it before you decide" (SEE) and "Explain this letter" (LETT), both on page 5. New HOME-8 (page 4) and ASK-12 (page 8), five sample letters (page 3), and changes to Simple view (page 2), HOME-2 and My account (page 4), and the measured results (page 8). Four new answers, QA-299 to QA-302, bring the total to 302, and "can I afford this" moved from QA-35 to QA-299 (page 9) |
 
 ## The pages
 

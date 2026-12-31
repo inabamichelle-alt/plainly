@@ -42,14 +42,17 @@ This runs in the visitor's browser and costs nothing.
 4. **Pick out details** such as a shop, category, month, person or amount: "How much did I spend on groceries in February?"
 5. **Decide:** a clear match is answered. If two or three are close, it asks "Did you mean one of these?". If nothing fits, it shows the honest message.
 
-Each answer needs at least five other phrasings, including short ones ("iban?"), long ones, and ones with a typing error. The database on page 9 already has five or more for every answer. More are added when testing shows a gap. The example questions come from this database, from questions written for Plainly and from two free public collections (page 10).
+Each answer needs at least five other phrasings, including short ones ("iban?"), long ones, and ones with a typing error. The database on page 9 already has five or more for every answer except QA-35 and QA-302, which have four. More are added when testing shows a gap. The example questions come from this database, from questions written for Plainly and from two free public collections (page 10).
 
 **Measured on 31 December 2026, for Stages 1 and 2.** The goal is 9 out of 10 (page 10).
 
 | Test questions | Right answer at once | At once or among the choices |
 | --- | --- | --- |
-| 98 everyday questions, written after the matching was first finished | 94% | 97% |
+| 98 everyday questions, written after the matching was first finished | 92% | 94% |
 | 2,240 customer service questions from a public collection, kept apart from the learning | 86% | 92% |
+| 12 questions on the two newest topics (SEE and LETT), in new words | 50% | 58% |
+
+The two newest topics are still below the goal. Their buttons and suggested questions always work.
 
 The honest message appeared for 29 of 30 newly written unrelated questions, and for 92% of 3,550 from a public collection.
 
@@ -68,6 +71,7 @@ The honest message appeared for 29 of 30 newly written unrelated questions, and 
 | ASK-9 | Say if an answer helped | "Yes" or "No". "No" offers related questions and another way to get help |
 | ASK-10 | Start again or delete the conversation | Both in the menu, with a short confirmation |
 | ASK-11 | Listen or speak | "Read aloud" uses the browser's own voice if available. Speaking uses the phone keyboard's microphone |
+| ASK-12 | Ask if they can afford something | "Can I afford a sofa for €900?" or "What if my rent goes up €250?" is worked out in the conversation, with the same answer as in SEE. A button shows it month by month |
 
 ## Rules
 
@@ -109,7 +113,7 @@ The honest message appeared for 29 of 30 newly written unrelated questions, and 
 
 | Coming from | First four suggestions |
 | --- | --- |
-| Home | How much can I spend before payday? · What did I spend most on? · Where is my IBAN? · Is this a real bank? |
+| Home | Can I afford to buy something? · Can you explain a letter or a contract? · How much can I spend before payday? · Where is my IBAN? |
 | Payments | How do I send money? · I sent money to the wrong person · What does "name doesn't match" mean? · How do I stop a direct debit? |
 | Cards | Freeze my card · Why was my payment declined? · I don't recognise a payment · Change my limits |
 | Grow, from Stage 2 | How much do my savings earn? · How do I create a pot? · Easy access or fixed savings? · Is my money protected? |

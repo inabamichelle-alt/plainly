@@ -83,17 +83,18 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 
 **What it is for:** answering "How am I doing?" in five seconds.
 
-**What it shows, in order:** the My account button (top left), search, messages and help, the total, four shortcuts (Send, Request, Add money, Move money), the main account with what is left after bills, "Your budgets", "Your money" (tiles for the other accounts, savings and cards), "Set up a bill", "Add an account", what needs attention, latest transactions, spending this month.
+**What it shows, in order:** the My account button (top left), search, messages and help, the total, four shortcuts (Send, Request, Add money, Move money), the main account with what is left after bills, "Your budgets", "Before you say yes" (from Stage 2), "Your money" (tiles for the other accounts, savings and cards), "Set up a bill", "Add an account", what needs attention, latest transactions, spending this month.
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
 | HOME-1 | See what they have | The total and each account, matching page 3 exactly |
-| HOME-2 | Know what is really available | The main account's card shows "€3,212.37 left after bills. Until payday, 25 March". Tapping it shows the four bills and a "Set up a bill" button. If the money doesn't cover the bills, it shows how much is short |
+| HOME-2 | Know what is really available | The main account's card shows "€3,212.37 left after bills. Until payday, 25 March". Tapping it shows the four bills and a "Set up a bill" button. If the money doesn't cover the bills, it shows how much is short. From Stage 2, another button shows what a purchase would change (SEE) |
 | HOME-3 | See what needs attention | Up to three messages, most urgent first, each with one action. Others are one tap away |
 | HOME-4 | Hide the balances | One tap hides every amount in the app. It stays that way |
 | HOME-5 | Rearrange Home | They can move three sections up and down with buttons, or hide them: what needs attention, latest transactions and spending this month. "Your budgets" can be hidden but not moved. "Back to standard" undoes it |
 | HOME-6 | Search everything | One search covers transactions, people, features and help. "Freeze" finds the card action |
 | HOME-7 | Follow their budgets | The "Your budgets" card shows what is left of the planned total, and how many categories are over. Tapping it lets them see or change the budgets. With no budgets, it offers "Create a budget" |
+| HOME-8 | Get help before a decision | From Stage 2, "Before you say yes" has two cards, "See it before you decide" and "Explain this letter" (SEE and LETT on page 5). They stay in Simple view, and are also in My account and search |
 
 | Code | Situation | What the app does |
 | --- | --- | --- |
@@ -365,6 +366,8 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | --- | --- | --- |
 | Budgets and bills | Budgets and categories | How much they plan to spend, and on what |
 | Budgets and bills | Bills | Set up, change or stop a bill |
+| Before you say yes | See it before you decide | What a choice does to their money, from Stage 2 |
+| Before you say yes | Explain this letter | Contracts and bills in plain words, from Stage 2 |
 | You | Personal details | Name, birth date, phone, email, address, tax country, identity document |
 | You | Changes in my life | New job, move, separation, birth or death in the family |
 | Your account | Account details and documents | IBAN of each account, statements, contracts, proof of account |

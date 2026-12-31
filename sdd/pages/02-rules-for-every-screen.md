@@ -66,7 +66,7 @@ The standard is WCAG 2.2 level AA, the international accessibility standard, plu
 | Charts | Always with a text summary and a table view |
 | Repeated information | Never asked for twice in the same task |
 
-**Simple view** is a setting anyone can switch on, offered to everyone during account opening and in settings. It increases text and buttons by about 25% and reduces Home to the balance, four main actions and the last three transactions. All features remain available. The app never suggests it because of someone's age.
+**Simple view** is a setting anyone can switch on, offered to everyone during account opening and in settings. It increases text and buttons by about 25% and reduces Home to the balance, four main actions, "Before you say yes", the accounts, what needs attention and the last three transactions. All features remain available. The app never suggests it because of someone's age.
 
 ## Colors and look
 

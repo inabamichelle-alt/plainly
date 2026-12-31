@@ -1,6 +1,6 @@
 # 9. Prepared answers
 
-These are all the answers the assistant can give: **298 questions**, in one database. Each row holds the question, other ways to ask it, the answer, its button and the stage in which it first appears. To change what the assistant says, change the row.
+These are all the answers the assistant can give: **302 questions**, in one database. Each row holds the question, other ways to ask it, the answer, its button and the stage in which it first appears. To change what the assistant says, change the row.
 
 - **The number in the QA column is the code.** 14 means QA-14.
 - **Figures are Nina's on the demo day.** Where "Nina's figures" is ticked, the app works them out from the current data, so they change when the visitor uses the prototype.
@@ -14,11 +14,11 @@ These are all the answers the assistant can give: **298 questions**, in one data
 | Subject | Topics | Answers |
 | --- | --- | --- |
 | Investing | Investing basics, Investment products, Risk and returns, Costs and tax, How to invest, My investments, Investment scams | 116 |
-| Everyday banking | Payments, Cards, Account and security, My money, Life changes, Banking words | 101 |
+| Everyday banking | Payments, Cards, Account and security, My money, Life changes, Documents, Banking words | 105 |
 | Saving, travel and currencies | Saving, Travel and currencies | 27 |
 | Credit and insurance | Credit, Insurance | 24 |
 | Help and the prototype | Urgent help, Using the app, About the prototype, Small talk | 30 |
-| **Total** |  | **298** |
+| **Total** |  | **302** |
 
 ## What it leaves out on purpose
 
@@ -113,7 +113,7 @@ Anything else gets the honest message on page 8.
 | QA | Question | Answer | Also asked as | Button | Stage | Nina's figures | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 34 | How much money do I have? | You have €3,284.16 in your main account, and €1,146.50 in the account you share with Tomas. | balance; my total; what's my balance; how much is in my account; money in all my accounts | See accounts | 1 | Yes |  |
-| 35 | How much can I spend before payday? | After four bills of €71.79 in total, you have €3,212.37 until payday, on Thursday 25 March. | what's left; safe to spend; can I afford this; money left this month; after my bills | See the bills | 1 | Yes |  |
+| 35 | How much can I spend before payday? | After four bills of €71.79 in total, you have €3,212.37 until payday, on Thursday 25 March. | what's left; safe to spend; money left this month; after my bills | See the bills | 1 | Yes |  |
 | 36 | When do I get paid? | Your next salary should arrive on Thursday 25 March, earlier than usual, because the 27th is a Saturday and Friday is a bank holiday. | salary; payday; when does my salary arrive; next pay; wage date |  | 1 | Yes |  |
 | 37 | How much have I spent this month? | €677.00 from 1 to 18 March. This doesn't include home costs, savings or your loan. | spending in march; total spending; monthly expenses; what did I spend; my expenses | See spending | 1 | Yes |  |
 | 38 | What did I spend most on? | Groceries, with €214.35. Then Shopping, €189.95, and Eating out, €126.80. | biggest category; where does my money go; top spending; what costs me most; largest expense | See spending | 1 | Yes |  |
@@ -127,6 +127,8 @@ Anything else gets the honest message on page 8.
 | 257 | How do I change a payment's category? | Open the payment and tap its category. You can change this one only, or every payment from that shop. | wrong category; recategorise; move to another category; this is not groceries; edit category | Choose a payment | 1 |  |  |
 | 258 | What does "available balance" mean? | The money you can use now. Payments that are on their way are already taken off. | available or total balance; why is my balance different; real balance; available amount; two balances | See accounts | 1 |  |  |
 | 297 | How do I create a category? | In My account, open Budgets and categories, then Create a category. You can give it a budget. You can rename or remove it later. | add a category; my own category; rename a category; remove a category; where do I set up categories | See my categories | 1 |  |  |
+| 299 | Can I afford to buy something? | Type it in See it before you decide, for example "a sofa for €900". You see what would be left before each payday, and what to do if it doesn't fit. | can I afford this; is it a good time to buy; can I pay for a big purchase; should I buy it now or wait; will I have enough if I buy it | See it before you decide | 2 |  |  |
+| 300 | What if my rent or my salary changes? | In See it before you decide, type the change. You see the next 12 months with and without it, and what would be left each month. Nothing moves. | what if my rent goes up; what if I work fewer hours; what if I lose my job; simulate a change; see my future balance | See it before you decide | 2 |  |  |
 
 ### Account and security
 
@@ -166,6 +168,13 @@ Anything else gets the honest message on page 8.
 | 246 | How do I change my name? | A legal name needs a document, such as a new identity card. You can change your preferred name yourself at any time. | new surname; married name; legal name change; change name after marriage; wrong name | Personal details | 1 |  |  |
 | 247 | I lost my job | That can be a worrying time. Start with what's due this month and what can wait. If you have a loan, contact your lender early, before missing a payment. | unemployed; no salary; lost my income; redundancy; my income dropped | See what's due | 1 |  |  |
 | 248 | Can my child have an account? | Yes, from 10 to 17, with a Young account. You set the limits and see how it's used. From 16, your child has more privacy. | account for my child; teenager card; pocket money; kids account; account for a 12 year old; open an account for my daughter | See Young account | 2 |  |  |
+
+### Documents
+
+| QA | Question | Answer | Also asked as | Button | Stage | Nina's figures | Source |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 301 | Can you explain a letter or a contract? | Yes. In Explain this letter, you see what it costs, what to watch out for and which dates matter, in plain words. Each point shows the original words. | I don't understand this contract; what does this letter mean; explain the small print; summarise my contract; help me read a bill | Explain this letter | 2 |  |  |
+| 302 | Can I trust the explanation of my letter? | Each point shows the words it comes from, so you can check it. The letter itself is what counts, and this isn't legal advice. Before a big decision, ask a consumer or tenant organisation. | is the summary of my contract right; is this legal advice; what if the explanation is wrong; who can check my contract | Explain this letter | 2 |  |  |
 
 ### Using the app
 

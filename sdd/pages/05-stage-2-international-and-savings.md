@@ -1,6 +1,6 @@
 # 5. Stage 2: International money and savings
 
-This stage adds other currencies, travel, saving, and money shared with others. The Grow tab appears for the first time, with four shortcuts and a tile for each pot. Rates and prices are on page 3, except mobile data for trips, which is in TRAV-4.
+This stage adds other currencies, travel, saving, and money shared with others. It also adds "Before you say yes": two ways to get help before a decision (SEE and LETT). The Grow tab appears for the first time, with four shortcuts and a tile for each pot. Rates and prices are on page 3, except mobile data for trips, which is in TRAV-4.
 
 ## Currencies (CURR)
 
@@ -217,3 +217,83 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | LINK-E2 | The other bank is unavailable | It shows the last known amount with its time |
 | LINK-E3 | Their bank isn't on the list | It offers to add an amount by hand, clearly marked "Added by you" |
 | LINK-E4 | The same transfer appears in both banks | It is recognised as a move between own accounts and not counted as spending |
+
+## See it before you decide (SEE)
+
+**What it is for:** seeing what a choice does to the customer's money before they make it. There is no adviser to ask, so the app answers in one sentence and then shows the numbers.
+
+**How to get there:** "Before you say yes" on Home and in My account, search, the assistant, and "See what a purchase would change" under the amount left after bills. The figures behind it are on page 3.
+
+| Code | The customer wants to | What happens |
+| --- | --- | --- |
+| SEE-1 | Ask about a choice in their own words | They type, for example, "a sofa for €900". The answer comes first: "Yes, this fits". Then the reason and the numbers, here a lowest point of €2,052.34 on 24 March. Nothing moves |
+| SEE-2 | Start from an example | Five examples: buy something, a new monthly cost, my rent goes up, earn more or less, spend less. A cost can be shared, half each with Tomas |
+| SEE-3 | Make it work when it doesn't fit | It suggests only what would fit: waiting until a date, taking it from savings, or a lower amount. It also offers to try it without a subscription. One tap shows the new answer. A loan is never suggested |
+| SEE-4 | Decide what "tight" means | It starts at less than €500.00 in the main account. They can change the amount |
+| SEE-5 | Look at several changes together | Up to five at once, with one answer for all of them |
+| SEE-6 | Correct a change | They can change the amount, name, kind, date and length, or remove it. Dates go up to 11 months ahead |
+| SEE-7 | See what less income means | "I work 4 days a week" is worked out from the salary: €2,352.00 a month. If money would run short, it also opens "When money is tight" |
+| SEE-8 | See the months ahead | Two bars for each of six paydays, as it is and with the change, or the same numbers as a table |
+| SEE-9 | Keep an idea | It is saved under "Your ideas". The answer is worked out again each time, so it follows their money |
+| SEE-10 | Go ahead | One tap opens the next step: a pot with the goal filled in, setting up a bill, the direct debit to stop, or a budget |
+
+**The answers**
+
+| Answer | When it appears |
+| --- | --- |
+| Yes, this fits | The main account stays above the "tight" amount for the next 12 months, and money is left over each month |
+| Yes. This leaves you more | Every change means spending less or earning more |
+| Yes, your savings can pay for this | The amount comes from savings, so the main account doesn't change |
+| You can, but March will be tight | The account goes below the "tight" amount, but not below zero. It names the month |
+| It fits, with nothing left to save | More goes out than comes in, but the money lasts more than five years |
+| It fits now, but not for long | More goes out than comes in. It says after how many months or years the account would be empty |
+| Not yet. You would be short in March | The account goes below zero within 12 months. It gives the date and the amount |
+| Not yet. Money is already short | The account would go below zero even without the change |
+
+**Rules**
+
+- It looks at the main account for the next 12 months: income, bills, planned payments, and an average for everything else. Savings and pots aren't counted.
+- It guesses nothing about future prices, interest or income, and says that it is an estimate.
+- "How we work this out" is on the same page as the answer.
+- When later stages add investments, loans or insurance, their regular payments count too.
+
+| Code | Situation | What the app does |
+| --- | --- | --- |
+| SEE-E1 | A new customer has no history | It asks for a typical month, what comes in and what goes out, and says that the answer uses their own estimate |
+| SEE-E2 | There is no regular income | It says so and asks what usually comes in. "Nothing regular comes in" is also an answer |
+| SEE-E3 | There is no amount, or the sentence isn't understood | It repeats what they typed and asks how much it would be. An empty, zero or negative amount gets a message under the field |
+| SEE-E4 | All income would stop | It shows the month when money runs short and who can help for free |
+| SEE-E5 | Amounts are hidden, or Street mode is on | The answer appears without amounts. In Street mode, savings are never mentioned |
+| SEE-E6 | They go back | From a correction, Back returns to the answer. From the answer, it returns to the start or to the page they came from |
+| SEE-E7 | The amount is very large, or they add a sixth change | A very large amount gets a normal answer. For a sixth change, it says that five fit at once |
+
+## Explain this letter (LETT)
+
+**What it is for:** understanding a contract, a bill or an official letter before signing or paying, in words anyone can follow.
+
+**How to get there:** "Before you say yes" on Home and in My account, search, the assistant, and "Explain a bill or a contract" in Payments. The five sample letters are on page 3. The camera is never used, nothing is scanned, and the explanations are written in advance.
+
+| Code | The customer wants to | What happens |
+| --- | --- | --- |
+| LETT-1 | Understand a letter quickly | They choose a sample. "In short" says it in one or two sentences, then what it costs and what to watch out for. "Read the explanation aloud" uses the browser's own voice if available |
+| LETT-2 | Check that the explanation is right | Every point has "See the original words", which opens the exact clause it comes from |
+| LETT-3 | Remember the dates | Important dates are listed. "Remind me" sets a reminder for that day and one week before |
+| LETT-4 | Ask about the letter | Three prepared questions for each letter, such as "Can they raise the price?", with the answer and its clause |
+| LETT-5 | Know if they can afford it | "See what it does to your money" opens SEE with the costs filled in. For the new flat, Nina's half is €110.00 more a month and €1,450.00 of deposit, which leaves her €9.10 a month |
+| LETT-6 | Pay a bill from its letter | The name, IBAN, amount and reference are filled in. The normal checks follow |
+| LETT-7 | Prepare before signing | Questions to ask, which can be sent by email, SMS or WhatsApp, what the letter doesn't say, difficult words, and the whole letter |
+| LETT-8 | Keep or delete a letter | A kept letter stays under "Your letters" with its reminders. One tap deletes it |
+
+**Rules**
+
+- Every explanation says that the letter itself is what counts, that this isn't legal advice, and that consumer and tenant organisations can help, many for free.
+- It never says whether to sign. It shows the costs, the dates and the risks.
+- Only the customer can see their letters.
+
+| Code | Situation | What the app does |
+| --- | --- | --- |
+| LETT-E1 | The photo can't be read, or it isn't a letter | It says which of the two, how to take a better photo, and offers another try |
+| LETT-E2 | A page is missing | It says which page and what it can't tell without it, and leaves out those points. "Add the missing page" completes the explanation |
+| LETT-E3 | The letter is in another language | The explanation is in English and the original words stay in French, so they can be compared |
+| LETT-E4 | The letter is a scam | "Don't pay this" comes first, with the signs that show it and a button to report it. Paying and keeping aren't offered |
+| LETT-E5 | A new customer has nothing to compare with | It uses the full amounts, compares nothing and halves nothing |

@@ -186,6 +186,29 @@ These were needed to build currencies, travel and savings. No earlier figure cha
 | Japanese yen | 153 | 167 |
 | Brazilian real | 5.55 | 6.15 |
 
+## Before you say yes (Stage 2)
+
+**What "See it before you decide" starts from,** for Nina on the demo day:
+
+| What | Amount |
+| --- | --- |
+| Income each month | €2,940.00 |
+| Bills from the main account | €71.79 a month |
+| Planned payments: shared account, loan, investment plan and savings | €1,430.90 a month |
+| Everything else: the six-month average of €1,390.00, minus the bills | €1,318.21 a month |
+| Left over each month | €119.10 |
+| Lowest point in the next 12 months, without any change | €2,952.34 on 24 March 2027 |
+
+**The sample letters** for "Explain this letter". Halden Homes and Central Collection Office are invented names used only here.
+
+| Letter | From | Amounts | Dates |
+| --- | --- | --- | --- |
+| Rental contract, 3 years, also in French | Halden Homes | Rent €1,450.00 plus shared costs €120.00, so €1,570.00 a month. Deposit €2,900.00. Before moving in: €4,470.00. The first year without the deposit: €18,840.00 | Starts 1 May 2027. Last day to say no to 3 more years: 30 January 2030. Ends 30 April 2030 |
+| Phone contract, 2 years | Lumo Mobile | €24.00 a month for 6 months, then €39.00. €25.00 to start. In total: €871.00 | Starts 1 April 2027. Change of mind until 15 April 2027. Higher price from 1 October 2027. Ends 31 March 2029 |
+| "Pay nothing for 3 months", for a laptop | Volta Electronics | €1,200.00 if paid in time. If not, 24 payments of €65.60, at 21.90% a year, plus insurance of €4.90 a month: €1,692.00, which is €492.00 more | Last day to pay in full: 18 June 2027 |
+| Yearly energy bill | Energy | €1,702.40 used, minus €1,536.00 already paid: €166.40 to pay. The monthly amount goes from €128.00 to €142.00 | Pay by 12 April 2027. New amount from 8 May 2027. The meter reading can be questioned until 18 May 2027 |
+| "Final notice before court", a scam | Central Collection Office | €389.00, to an IBAN in Lithuania | Asks for the money within 24 hours |
+
 ## Investments (Stage 3)
 
 | Holding | Value | Share |

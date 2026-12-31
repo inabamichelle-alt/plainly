@@ -30,16 +30,16 @@ This page explains how the spec turns into the app, how each stage is checked, a
 | Page | Features | Use cases | Edge cases |
 | --- | --- | --- | --- |
 | 2. The prototype itself | 1 |  | 10 |
-| 4. Stage 1 | 13 | 105 | 120 |
-| 5. Stage 2 | 8 | 48 | 55 |
+| 4. Stage 1 | 13 | 106 | 120 |
+| 5. Stage 2 | 10 | 66 | 67 |
 | 6. Stage 3 | 5 | 33 | 43 |
 | 7. Stage 4 | 8 | 42 | 52 |
-| 8. Assistant | 1 | 11 | 21 |
-| **Total** | **36** | **239** | **301** |
+| 8. Assistant | 1 | 12 | 21 |
+| **Total** | **38** | **259** | **313** |
 
-Page 9 adds 298 prepared answers, plus the glossary.
+Page 9 adds 302 prepared answers, plus the glossary.
 
-**If time is short,** these features carry the portfolio story best and should be polished first: opening an account, Home, sending money with the name check, the pause and check for scams, card controls, the investor profile in the chat, and the recommendation with its reasoning.
+**If time is short,** these features carry the portfolio story best and should be polished first: opening an account, Home, sending money with the name check, the pause and check for scams, card controls, "Before you say yes", the investor profile in the chat, and the recommendation with its reasoning.
 
 ## Situations that cross several features
 
@@ -52,6 +52,7 @@ These full stories are the final test of each stage.
 | Leo splits a dinner with three friends, and one declines | REQ-3, REQ-E1, REQ-E3 | 1 |
 | Marek sends a large sum home, and extra documents are needed | INTL-5, INTL-E4, INTL-4 | 2 |
 | Nina prepares Lisbon: saves, checks the card, pays, sees the cost | POTS-2, TRAV-1, TRAV-3, TRAV-5 | 2 |
+| Nina reads the contract for a new flat in plain words, then sees what the rent does to her money | LETT-1, LETT-2, LETT-5, SEE-5, SEE-8 | 2 |
 | Nina asks "What kind of investor am I?" and invests for the first time with a plan | ASK-7, INVP-1 to 5, INVR-1 to 4, INVB-1 | 3 |
 | Markets fall a week later | INVM-E1, QA-78, INVB-E5 | 3 |
 | Nina wants €4,000 and learns which loan fits | LOAN-2, LOAN-E1, LOAN-E2 | 4 |

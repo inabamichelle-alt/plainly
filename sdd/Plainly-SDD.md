@@ -3,7 +3,7 @@
 This is the master specification for **Plainly**, a fictitious European digital bank. It says what the app does, for whom, and how it behaves when things go wrong. The app is built from these pages: if something is not written here, it is not built, and if the app and the spec disagree, one of them gets corrected.
 
 **Tagline:** Banking for all  
-**Status:** official, version 1.18, 31 December 2026  
+**Status:** official, version 1.19, 31 December 2026  
 **Purpose:** a playable prototype for the AI Playground section of [michelleinaba.framer.website](https://michelleinaba.framer.website/)
 
 ## How to read it
@@ -24,7 +24,7 @@ This is the master specification for **Plainly**, a fictitious European digital 
 | Who must find it easy | Anyone from 20 to 75, on their own phone, without help |
 | Depth | Full product: everyday banking, international, savings, investments, credit and insurance |
 | My account | Personal details, account information and settings in one place, as easy to find as in Wise or Nubank |
-| Assistant | Prepared questions and answers, not a real AI. 298 answers on investing, common bank questions and Nina's own money. Unknown questions get an honest message |
+| Assistant | Prepared questions and answers, not a real AI. 302 answers on investing, common bank questions and Nina's own money. Unknown questions get an honest message |
 | First view | A ready-made customer with months of transactions, plus an optional account opening |
 | Build order | Four stages. The assistant grows with each one |
 | Cost | Zero. No paid services, plans or data |
@@ -44,6 +44,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | One app for all ages, with an optional Simple view that is never switched on by age | Nobody should be labelled as old | Page 2 |
 | A "Try a situation" panel lets visitors trigger problems, such as a fraud alert | Recruiters can see the edge cases without waiting for one | Page 2 |
 | People answer only emergencies, complaints and credit reviews. They never act as advisers | A bank can be digital only and still need a safety net | Pages 4 and 7 |
+| "Before you say yes" shows what a choice does to the customer's money, and explains contracts and bills | There is no adviser to ask, so the app helps before a decision, not only after it | Page 5 |
 | Crypto is available but never recommended | Nubank offers it, but it doesn't fit a cautious adviser | Page 6 |
 | Plainly Sans typeface, which is Atkinson Hyperlegible Next with a plain zero, and body text at 17 to 18 px | Free, and made for people with low vision | Page 2 |
 | The balance on Home is written as a sentence | It follows "Say it plainly" | Page 2 |
@@ -82,6 +83,7 @@ These were needed to write a complete spec. Each one is easy to change now and h
 | 2026-12-30 | Version 1.16: bills, budgets and categories are easier to find and set up, from Home, Payments and My account. New HOME-7, BILL-8 and BILL-E9, and changes to HOME-2, HOME-5, BUDG-2, BUDG-4 and My account (page 4), Back (page 2), a sample bill (page 3), ASK-E3 and the measured results (page 8). Two new answers, QA-296 and QA-297, and a new wording for QA-256 bring the total to 297 (page 9) |
 | 2026-12-31 | Version 1.17: money moves between any two of the customer's own accounts, savings and pots, with one list for From and one for To. Changes to SEND-7 (page 4), SAVE-2 and SHAR-E3 (page 5), ASK-5 and the measured results (page 8). One new answer, QA-298, brings the total to 298 (page 9) |
 | 2026-12-31 | Version 1.18: a clearer layout, with a petrol top, round shortcuts, one number per card and tiles. "Create an account" and "Sign in" have their own pages, and Sign out is at the top and the end of My account. New: SIGN-6, SIGN-7 and SIGN-E8. Changes to the look and Welcome (page 2), OPEN-1, SIGN-4, HOME, CARD and PROF-13 (page 4), Grow (page 5) and QA-96 (page 9) |
+| 2026-12-31 | Version 1.19: "Before you say yes" helps before a decision, with two new features, "See it before you decide" (SEE) and "Explain this letter" (LETT), both on page 5. New HOME-8 (page 4) and ASK-12 (page 8), five sample letters (page 3), and changes to Simple view (page 2), HOME-2 and My account (page 4), and the measured results (page 8). Four new answers, QA-299 to QA-302, bring the total to 302, and "can I afford this" moved from QA-35 to QA-299 (page 9) |
 
 ## The pages
 
@@ -171,7 +173,7 @@ This is the check that the product covers what the three reference banks offer. 
 | Stage | What gets built | The visitor can now |
 | --- | --- | --- |
 | **1. Everyday banking** | Opening an account, sign-in, home, accounts, sending and requesting money, bills, cards, protection, budget, messages, My account with settings, help | Use Plainly as their daily bank |
-| **2. International and savings** | Currencies, sending abroad, travel, pots, savings, shared account, young account, other banks | Save, travel and share money |
+| **2. International and savings** | Currencies, sending abroad, travel, pots, savings, shared account, young account, other banks, "Before you say yes" | Save, travel and share money, and see what a choice means before making it |
 | **3. Investments** | Investor profile, funds and other products, buying and selling, recommendations | Go from "I've never invested" to a plan they understand |
 | **4. Credit and insurance** | Credit card, pay in parts, overdraft, loans, mortgage, insurance, claims, cashback | Borrow and protect, with the full cost visible |
 
@@ -183,9 +185,10 @@ A stage is finished only when it works on its own. Features from a later stage d
 | --- | --- |
 | All navigation, forms and checks | Money. Nothing is connected to a bank |
 | Balances that change after each action | Other people. Contacts follow scripts (page 3) |
-| Budget sums, interest, fees and conversions | Exchange rates and investment prices, which are fixed examples |
+| Budget sums, interest, fees, conversions and the 12 months in "See it before you decide" | Exchange rates and investment prices, which are fixed examples |
 | The investor profile test and its recommendations | Identity checks. The camera is never used |
 | Assistant answers that read the demo data | The AI. Answers are prepared in advance |
+| The costs of a sample letter, compared with Nina's money | Reading a letter. The five samples and their explanations are written in advance |
 | Settings such as Simple view and larger text | Text messages, emails, phone calls and phone notifications |
 
 ## Zero cost and privacy
@@ -271,7 +274,7 @@ The standard is WCAG 2.2 level AA, the international accessibility standard, plu
 | Charts | Always with a text summary and a table view |
 | Repeated information | Never asked for twice in the same task |
 
-**Simple view** is a setting anyone can switch on, offered to everyone during account opening and in settings. It increases text and buttons by about 25% and reduces Home to the balance, four main actions and the last three transactions. All features remain available. The app never suggests it because of someone's age.
+**Simple view** is a setting anyone can switch on, offered to everyone during account opening and in settings. It increases text and buttons by about 25% and reduces Home to the balance, four main actions, "Before you say yes", the accounts, what needs attention and the last three transactions. All features remain available. The app never suggests it because of someone's age.
 
 ## Colors and look
 
@@ -616,6 +619,29 @@ These were needed to build currencies, travel and savings. No earlier figure cha
 | Japanese yen | 153 | 167 |
 | Brazilian real | 5.55 | 6.15 |
 
+## Before you say yes (Stage 2)
+
+**What "See it before you decide" starts from,** for Nina on the demo day:
+
+| What | Amount |
+| --- | --- |
+| Income each month | €2,940.00 |
+| Bills from the main account | €71.79 a month |
+| Planned payments: shared account, loan, investment plan and savings | €1,430.90 a month |
+| Everything else: the six-month average of €1,390.00, minus the bills | €1,318.21 a month |
+| Left over each month | €119.10 |
+| Lowest point in the next 12 months, without any change | €2,952.34 on 24 March 2027 |
+
+**The sample letters** for "Explain this letter". Halden Homes and Central Collection Office are invented names used only here.
+
+| Letter | From | Amounts | Dates |
+| --- | --- | --- | --- |
+| Rental contract, 3 years, also in French | Halden Homes | Rent €1,450.00 plus shared costs €120.00, so €1,570.00 a month. Deposit €2,900.00. Before moving in: €4,470.00. The first year without the deposit: €18,840.00 | Starts 1 May 2027. Last day to say no to 3 more years: 30 January 2030. Ends 30 April 2030 |
+| Phone contract, 2 years | Lumo Mobile | €24.00 a month for 6 months, then €39.00. €25.00 to start. In total: €871.00 | Starts 1 April 2027. Change of mind until 15 April 2027. Higher price from 1 October 2027. Ends 31 March 2029 |
+| "Pay nothing for 3 months", for a laptop | Volta Electronics | €1,200.00 if paid in time. If not, 24 payments of €65.60, at 21.90% a year, plus insurance of €4.90 a month: €1,692.00, which is €492.00 more | Last day to pay in full: 18 June 2027 |
+| Yearly energy bill | Energy | €1,702.40 used, minus €1,536.00 already paid: €166.40 to pay. The monthly amount goes from €128.00 to €142.00 | Pay by 12 April 2027. New amount from 8 May 2027. The meter reading can be questioned until 18 May 2027 |
+| "Final notice before court", a scam | Central Collection Office | €389.00, to an IBAN in Lithuania | Asks for the money within 24 hours |
+
 ## Investments (Stage 3)
 
 | Holding | Value | Share |
@@ -717,17 +743,18 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 
 **What it is for:** answering "How am I doing?" in five seconds.
 
-**What it shows, in order:** the My account button (top left), search, messages and help, the total, four shortcuts (Send, Request, Add money, Move money), the main account with what is left after bills, "Your budgets", "Your money" (tiles for the other accounts, savings and cards), "Set up a bill", "Add an account", what needs attention, latest transactions, spending this month.
+**What it shows, in order:** the My account button (top left), search, messages and help, the total, four shortcuts (Send, Request, Add money, Move money), the main account with what is left after bills, "Your budgets", "Before you say yes" (from Stage 2), "Your money" (tiles for the other accounts, savings and cards), "Set up a bill", "Add an account", what needs attention, latest transactions, spending this month.
 
 | Code | The customer wants to | What happens |
 | --- | --- | --- |
 | HOME-1 | See what they have | The total and each account, matching page 3 exactly |
-| HOME-2 | Know what is really available | The main account's card shows "€3,212.37 left after bills. Until payday, 25 March". Tapping it shows the four bills and a "Set up a bill" button. If the money doesn't cover the bills, it shows how much is short |
+| HOME-2 | Know what is really available | The main account's card shows "€3,212.37 left after bills. Until payday, 25 March". Tapping it shows the four bills and a "Set up a bill" button. If the money doesn't cover the bills, it shows how much is short. From Stage 2, another button shows what a purchase would change (SEE) |
 | HOME-3 | See what needs attention | Up to three messages, most urgent first, each with one action. Others are one tap away |
 | HOME-4 | Hide the balances | One tap hides every amount in the app. It stays that way |
 | HOME-5 | Rearrange Home | They can move three sections up and down with buttons, or hide them: what needs attention, latest transactions and spending this month. "Your budgets" can be hidden but not moved. "Back to standard" undoes it |
 | HOME-6 | Search everything | One search covers transactions, people, features and help. "Freeze" finds the card action |
 | HOME-7 | Follow their budgets | The "Your budgets" card shows what is left of the planned total, and how many categories are over. Tapping it lets them see or change the budgets. With no budgets, it offers "Create a budget" |
+| HOME-8 | Get help before a decision | From Stage 2, "Before you say yes" has two cards, "See it before you decide" and "Explain this letter" (SEE and LETT on page 5). They stay in Simple view, and are also in My account and search |
 
 | Code | Situation | What the app does |
 | --- | --- | --- |
@@ -999,6 +1026,8 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 | --- | --- | --- |
 | Budgets and bills | Budgets and categories | How much they plan to spend, and on what |
 | Budgets and bills | Bills | Set up, change or stop a bill |
+| Before you say yes | See it before you decide | What a choice does to their money, from Stage 2 |
+| Before you say yes | Explain this letter | Contracts and bills in plain words, from Stage 2 |
 | You | Personal details | Name, birth date, phone, email, address, tax country, identity document |
 | You | Changes in my life | New job, move, separation, birth or death in the family |
 | Your account | Account details and documents | IBAN of each account, statements, contracts, proof of account |
@@ -1067,7 +1096,7 @@ This stage makes Plainly usable as a daily bank. The assistant's part is on page
 
 # 5. Stage 2: International money and savings
 
-This stage adds other currencies, travel, saving, and money shared with others. The Grow tab appears for the first time, with four shortcuts and a tile for each pot. Rates and prices are on page 3, except mobile data for trips, which is in TRAV-4.
+This stage adds other currencies, travel, saving, and money shared with others. It also adds "Before you say yes": two ways to get help before a decision (SEE and LETT). The Grow tab appears for the first time, with four shortcuts and a tile for each pot. Rates and prices are on page 3, except mobile data for trips, which is in TRAV-4.
 
 ## Currencies (CURR)
 
@@ -1284,6 +1313,86 @@ This stage adds other currencies, travel, saving, and money shared with others. 
 | LINK-E2 | The other bank is unavailable | It shows the last known amount with its time |
 | LINK-E3 | Their bank isn't on the list | It offers to add an amount by hand, clearly marked "Added by you" |
 | LINK-E4 | The same transfer appears in both banks | It is recognised as a move between own accounts and not counted as spending |
+
+## See it before you decide (SEE)
+
+**What it is for:** seeing what a choice does to the customer's money before they make it. There is no adviser to ask, so the app answers in one sentence and then shows the numbers.
+
+**How to get there:** "Before you say yes" on Home and in My account, search, the assistant, and "See what a purchase would change" under the amount left after bills. The figures behind it are on page 3.
+
+| Code | The customer wants to | What happens |
+| --- | --- | --- |
+| SEE-1 | Ask about a choice in their own words | They type, for example, "a sofa for €900". The answer comes first: "Yes, this fits". Then the reason and the numbers, here a lowest point of €2,052.34 on 24 March. Nothing moves |
+| SEE-2 | Start from an example | Five examples: buy something, a new monthly cost, my rent goes up, earn more or less, spend less. A cost can be shared, half each with Tomas |
+| SEE-3 | Make it work when it doesn't fit | It suggests only what would fit: waiting until a date, taking it from savings, or a lower amount. It also offers to try it without a subscription. One tap shows the new answer. A loan is never suggested |
+| SEE-4 | Decide what "tight" means | It starts at less than €500.00 in the main account. They can change the amount |
+| SEE-5 | Look at several changes together | Up to five at once, with one answer for all of them |
+| SEE-6 | Correct a change | They can change the amount, name, kind, date and length, or remove it. Dates go up to 11 months ahead |
+| SEE-7 | See what less income means | "I work 4 days a week" is worked out from the salary: €2,352.00 a month. If money would run short, it also opens "When money is tight" |
+| SEE-8 | See the months ahead | Two bars for each of six paydays, as it is and with the change, or the same numbers as a table |
+| SEE-9 | Keep an idea | It is saved under "Your ideas". The answer is worked out again each time, so it follows their money |
+| SEE-10 | Go ahead | One tap opens the next step: a pot with the goal filled in, setting up a bill, the direct debit to stop, or a budget |
+
+**The answers**
+
+| Answer | When it appears |
+| --- | --- |
+| Yes, this fits | The main account stays above the "tight" amount for the next 12 months, and money is left over each month |
+| Yes. This leaves you more | Every change means spending less or earning more |
+| Yes, your savings can pay for this | The amount comes from savings, so the main account doesn't change |
+| You can, but March will be tight | The account goes below the "tight" amount, but not below zero. It names the month |
+| It fits, with nothing left to save | More goes out than comes in, but the money lasts more than five years |
+| It fits now, but not for long | More goes out than comes in. It says after how many months or years the account would be empty |
+| Not yet. You would be short in March | The account goes below zero within 12 months. It gives the date and the amount |
+| Not yet. Money is already short | The account would go below zero even without the change |
+
+**Rules**
+
+- It looks at the main account for the next 12 months: income, bills, planned payments, and an average for everything else. Savings and pots aren't counted.
+- It guesses nothing about future prices, interest or income, and says that it is an estimate.
+- "How we work this out" is on the same page as the answer.
+- When later stages add investments, loans or insurance, their regular payments count too.
+
+| Code | Situation | What the app does |
+| --- | --- | --- |
+| SEE-E1 | A new customer has no history | It asks for a typical month, what comes in and what goes out, and says that the answer uses their own estimate |
+| SEE-E2 | There is no regular income | It says so and asks what usually comes in. "Nothing regular comes in" is also an answer |
+| SEE-E3 | There is no amount, or the sentence isn't understood | It repeats what they typed and asks how much it would be. An empty, zero or negative amount gets a message under the field |
+| SEE-E4 | All income would stop | It shows the month when money runs short and who can help for free |
+| SEE-E5 | Amounts are hidden, or Street mode is on | The answer appears without amounts. In Street mode, savings are never mentioned |
+| SEE-E6 | They go back | From a correction, Back returns to the answer. From the answer, it returns to the start or to the page they came from |
+| SEE-E7 | The amount is very large, or they add a sixth change | A very large amount gets a normal answer. For a sixth change, it says that five fit at once |
+
+## Explain this letter (LETT)
+
+**What it is for:** understanding a contract, a bill or an official letter before signing or paying, in words anyone can follow.
+
+**How to get there:** "Before you say yes" on Home and in My account, search, the assistant, and "Explain a bill or a contract" in Payments. The five sample letters are on page 3. The camera is never used, nothing is scanned, and the explanations are written in advance.
+
+| Code | The customer wants to | What happens |
+| --- | --- | --- |
+| LETT-1 | Understand a letter quickly | They choose a sample. "In short" says it in one or two sentences, then what it costs and what to watch out for. "Read the explanation aloud" uses the browser's own voice if available |
+| LETT-2 | Check that the explanation is right | Every point has "See the original words", which opens the exact clause it comes from |
+| LETT-3 | Remember the dates | Important dates are listed. "Remind me" sets a reminder for that day and one week before |
+| LETT-4 | Ask about the letter | Three prepared questions for each letter, such as "Can they raise the price?", with the answer and its clause |
+| LETT-5 | Know if they can afford it | "See what it does to your money" opens SEE with the costs filled in. For the new flat, Nina's half is €110.00 more a month and €1,450.00 of deposit, which leaves her €9.10 a month |
+| LETT-6 | Pay a bill from its letter | The name, IBAN, amount and reference are filled in. The normal checks follow |
+| LETT-7 | Prepare before signing | Questions to ask, which can be sent by email, SMS or WhatsApp, what the letter doesn't say, difficult words, and the whole letter |
+| LETT-8 | Keep or delete a letter | A kept letter stays under "Your letters" with its reminders. One tap deletes it |
+
+**Rules**
+
+- Every explanation says that the letter itself is what counts, that this isn't legal advice, and that consumer and tenant organisations can help, many for free.
+- It never says whether to sign. It shows the costs, the dates and the risks.
+- Only the customer can see their letters.
+
+| Code | Situation | What the app does |
+| --- | --- | --- |
+| LETT-E1 | The photo can't be read, or it isn't a letter | It says which of the two, how to take a better photo, and offers another try |
+| LETT-E2 | A page is missing | It says which page and what it can't tell without it, and leaves out those points. "Add the missing page" completes the explanation |
+| LETT-E3 | The letter is in another language | The explanation is in English and the original words stay in French, so they can be compared |
+| LETT-E4 | The letter is a scam | "Don't pay this" comes first, with the signs that show it and a button to report it. Paying and keeping aren't offered |
+| LETT-E5 | A new customer has nothing to compare with | It uses the full amounts, compares nothing and halves nothing |
 
 ---
 
@@ -1790,14 +1899,17 @@ This runs in the visitor's browser and costs nothing.
 4. **Pick out details** such as a shop, category, month, person or amount: "How much did I spend on groceries in February?"
 5. **Decide:** a clear match is answered. If two or three are close, it asks "Did you mean one of these?". If nothing fits, it shows the honest message.
 
-Each answer needs at least five other phrasings, including short ones ("iban?"), long ones, and ones with a typing error. The database on page 9 already has five or more for every answer. More are added when testing shows a gap. The example questions come from this database, from questions written for Plainly and from two free public collections (page 10).
+Each answer needs at least five other phrasings, including short ones ("iban?"), long ones, and ones with a typing error. The database on page 9 already has five or more for every answer except QA-35 and QA-302, which have four. More are added when testing shows a gap. The example questions come from this database, from questions written for Plainly and from two free public collections (page 10).
 
 **Measured on 31 December 2026, for Stages 1 and 2.** The goal is 9 out of 10 (page 10).
 
 | Test questions | Right answer at once | At once or among the choices |
 | --- | --- | --- |
-| 98 everyday questions, written after the matching was first finished | 94% | 97% |
+| 98 everyday questions, written after the matching was first finished | 92% | 94% |
 | 2,240 customer service questions from a public collection, kept apart from the learning | 86% | 92% |
+| 12 questions on the two newest topics (SEE and LETT), in new words | 50% | 58% |
+
+The two newest topics are still below the goal. Their buttons and suggested questions always work.
 
 The honest message appeared for 29 of 30 newly written unrelated questions, and for 92% of 3,550 from a public collection.
 
@@ -1816,6 +1928,7 @@ The honest message appeared for 29 of 30 newly written unrelated questions, and 
 | ASK-9 | Say if an answer helped | "Yes" or "No". "No" offers related questions and another way to get help |
 | ASK-10 | Start again or delete the conversation | Both in the menu, with a short confirmation |
 | ASK-11 | Listen or speak | "Read aloud" uses the browser's own voice if available. Speaking uses the phone keyboard's microphone |
+| ASK-12 | Ask if they can afford something | "Can I afford a sofa for €900?" or "What if my rent goes up €250?" is worked out in the conversation, with the same answer as in SEE. A button shows it month by month |
 
 ## Rules
 
@@ -1857,7 +1970,7 @@ The honest message appeared for 29 of 30 newly written unrelated questions, and 
 
 | Coming from | First four suggestions |
 | --- | --- |
-| Home | How much can I spend before payday? · What did I spend most on? · Where is my IBAN? · Is this a real bank? |
+| Home | Can I afford to buy something? · Can you explain a letter or a contract? · How much can I spend before payday? · Where is my IBAN? |
 | Payments | How do I send money? · I sent money to the wrong person · What does "name doesn't match" mean? · How do I stop a direct debit? |
 | Cards | Freeze my card · Why was my payment declined? · I don't recognise a payment · Change my limits |
 | Grow, from Stage 2 | How much do my savings earn? · How do I create a pot? · Easy access or fixed savings? · Is my money protected? |
@@ -1868,7 +1981,7 @@ The honest message appeared for 29 of 30 newly written unrelated questions, and 
 
 # 9. Prepared answers
 
-These are all the answers the assistant can give: **298 questions**, in one database. Each row holds the question, other ways to ask it, the answer, its button and the stage in which it first appears. To change what the assistant says, change the row.
+These are all the answers the assistant can give: **302 questions**, in one database. Each row holds the question, other ways to ask it, the answer, its button and the stage in which it first appears. To change what the assistant says, change the row.
 
 - **The number in the QA column is the code.** 14 means QA-14.
 - **Figures are Nina's on the demo day.** Where "Nina's figures" is ticked, the app works them out from the current data, so they change when the visitor uses the prototype.
@@ -1882,11 +1995,11 @@ These are all the answers the assistant can give: **298 questions**, in one data
 | Subject | Topics | Answers |
 | --- | --- | --- |
 | Investing | Investing basics, Investment products, Risk and returns, Costs and tax, How to invest, My investments, Investment scams | 116 |
-| Everyday banking | Payments, Cards, Account and security, My money, Life changes, Banking words | 101 |
+| Everyday banking | Payments, Cards, Account and security, My money, Life changes, Documents, Banking words | 105 |
 | Saving, travel and currencies | Saving, Travel and currencies | 27 |
 | Credit and insurance | Credit, Insurance | 24 |
 | Help and the prototype | Urgent help, Using the app, About the prototype, Small talk | 30 |
-| **Total** |  | **298** |
+| **Total** |  | **302** |
 
 ## What it leaves out on purpose
 
@@ -1981,7 +2094,7 @@ Anything else gets the honest message on page 8.
 | QA | Question | Answer | Also asked as | Button | Stage | Nina's figures | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 34 | How much money do I have? | You have €3,284.16 in your main account, and €1,146.50 in the account you share with Tomas. | balance; my total; what's my balance; how much is in my account; money in all my accounts | See accounts | 1 | Yes |  |
-| 35 | How much can I spend before payday? | After four bills of €71.79 in total, you have €3,212.37 until payday, on Thursday 25 March. | what's left; safe to spend; can I afford this; money left this month; after my bills | See the bills | 1 | Yes |  |
+| 35 | How much can I spend before payday? | After four bills of €71.79 in total, you have €3,212.37 until payday, on Thursday 25 March. | what's left; safe to spend; money left this month; after my bills | See the bills | 1 | Yes |  |
 | 36 | When do I get paid? | Your next salary should arrive on Thursday 25 March, earlier than usual, because the 27th is a Saturday and Friday is a bank holiday. | salary; payday; when does my salary arrive; next pay; wage date |  | 1 | Yes |  |
 | 37 | How much have I spent this month? | €677.00 from 1 to 18 March. This doesn't include home costs, savings or your loan. | spending in march; total spending; monthly expenses; what did I spend; my expenses | See spending | 1 | Yes |  |
 | 38 | What did I spend most on? | Groceries, with €214.35. Then Shopping, €189.95, and Eating out, €126.80. | biggest category; where does my money go; top spending; what costs me most; largest expense | See spending | 1 | Yes |  |
@@ -1995,6 +2108,8 @@ Anything else gets the honest message on page 8.
 | 257 | How do I change a payment's category? | Open the payment and tap its category. You can change this one only, or every payment from that shop. | wrong category; recategorise; move to another category; this is not groceries; edit category | Choose a payment | 1 |  |  |
 | 258 | What does "available balance" mean? | The money you can use now. Payments that are on their way are already taken off. | available or total balance; why is my balance different; real balance; available amount; two balances | See accounts | 1 |  |  |
 | 297 | How do I create a category? | In My account, open Budgets and categories, then Create a category. You can give it a budget. You can rename or remove it later. | add a category; my own category; rename a category; remove a category; where do I set up categories | See my categories | 1 |  |  |
+| 299 | Can I afford to buy something? | Type it in See it before you decide, for example "a sofa for €900". You see what would be left before each payday, and what to do if it doesn't fit. | can I afford this; is it a good time to buy; can I pay for a big purchase; should I buy it now or wait; will I have enough if I buy it | See it before you decide | 2 |  |  |
+| 300 | What if my rent or my salary changes? | In See it before you decide, type the change. You see the next 12 months with and without it, and what would be left each month. Nothing moves. | what if my rent goes up; what if I work fewer hours; what if I lose my job; simulate a change; see my future balance | See it before you decide | 2 |  |  |
 
 ### Account and security
 
@@ -2034,6 +2149,13 @@ Anything else gets the honest message on page 8.
 | 246 | How do I change my name? | A legal name needs a document, such as a new identity card. You can change your preferred name yourself at any time. | new surname; married name; legal name change; change name after marriage; wrong name | Personal details | 1 |  |  |
 | 247 | I lost my job | That can be a worrying time. Start with what's due this month and what can wait. If you have a loan, contact your lender early, before missing a payment. | unemployed; no salary; lost my income; redundancy; my income dropped | See what's due | 1 |  |  |
 | 248 | Can my child have an account? | Yes, from 10 to 17, with a Young account. You set the limits and see how it's used. From 16, your child has more privacy. | account for my child; teenager card; pocket money; kids account; account for a 12 year old; open an account for my daughter | See Young account | 2 |  |  |
+
+### Documents
+
+| QA | Question | Answer | Also asked as | Button | Stage | Nina's figures | Source |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 301 | Can you explain a letter or a contract? | Yes. In Explain this letter, you see what it costs, what to watch out for and which dates matter, in plain words. Each point shows the original words. | I don't understand this contract; what does this letter mean; explain the small print; summarise my contract; help me read a bill | Explain this letter | 2 |  |  |
+| 302 | Can I trust the explanation of my letter? | Each point shows the words it comes from, so you can check it. The letter itself is what counts, and this isn't legal advice. Before a big decision, ask a consumer or tenant organisation. | is the summary of my contract right; is this legal advice; what if the explanation is wrong; who can check my contract | Explain this letter | 2 |  |  |
 
 ### Using the app
 
@@ -2340,16 +2462,16 @@ This page explains how the spec turns into the app, how each stage is checked, a
 | Page | Features | Use cases | Edge cases |
 | --- | --- | --- | --- |
 | 2. The prototype itself | 1 |  | 10 |
-| 4. Stage 1 | 13 | 105 | 120 |
-| 5. Stage 2 | 8 | 48 | 55 |
+| 4. Stage 1 | 13 | 106 | 120 |
+| 5. Stage 2 | 10 | 66 | 67 |
 | 6. Stage 3 | 5 | 33 | 43 |
 | 7. Stage 4 | 8 | 42 | 52 |
-| 8. Assistant | 1 | 11 | 21 |
-| **Total** | **36** | **239** | **301** |
+| 8. Assistant | 1 | 12 | 21 |
+| **Total** | **38** | **259** | **313** |
 
-Page 9 adds 298 prepared answers, plus the glossary.
+Page 9 adds 302 prepared answers, plus the glossary.
 
-**If time is short,** these features carry the portfolio story best and should be polished first: opening an account, Home, sending money with the name check, the pause and check for scams, card controls, the investor profile in the chat, and the recommendation with its reasoning.
+**If time is short,** these features carry the portfolio story best and should be polished first: opening an account, Home, sending money with the name check, the pause and check for scams, card controls, "Before you say yes", the investor profile in the chat, and the recommendation with its reasoning.
 
 ## Situations that cross several features
 
@@ -2362,6 +2484,7 @@ These full stories are the final test of each stage.
 | Leo splits a dinner with three friends, and one declines | REQ-3, REQ-E1, REQ-E3 | 1 |
 | Marek sends a large sum home, and extra documents are needed | INTL-5, INTL-E4, INTL-4 | 2 |
 | Nina prepares Lisbon: saves, checks the card, pays, sees the cost | POTS-2, TRAV-1, TRAV-3, TRAV-5 | 2 |
+| Nina reads the contract for a new flat in plain words, then sees what the rent does to her money | LETT-1, LETT-2, LETT-5, SEE-5, SEE-8 | 2 |
 | Nina asks "What kind of investor am I?" and invests for the first time with a plan | ASK-7, INVP-1 to 5, INVR-1 to 4, INVB-1 | 3 |
 | Markets fall a week later | INVM-E1, QA-78, INVB-E5 | 3 |
 | Nina wants €4,000 and learns which loan fits | LOAN-2, LOAN-E1, LOAN-E2 | 4 |
