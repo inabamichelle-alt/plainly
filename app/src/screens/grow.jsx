@@ -2,7 +2,7 @@
 import { S, act, go, swap, m, toast, ask, confirmYou, useF, addTx, notify, offlineStop, potMove, potsTotal, savedTotal, investTotal, here, leave, done } from '../store.js';
 import { Screen, Card, Row, Rows, H2, Btn, LinkBtn, Note, Icon, Empty, Field, Choices, Chips, KV, Proto, Switch, Done, eur, Bar, promptFor, pickOne, Why, cx, Rounds, Tile } from '../ui.jsx';
 import { day, longDay, shortDate, TODAY, NOW, addDays, addMonths, parseAmount, uid, plural, diffDays } from '../lib.js';
-import { InvestCard } from './invest.jsx';
+import { InvestCard, InvestorRow } from './invest.jsx';
 import { GrowthCard, saveIcon } from './growth.jsx';
 import { earnedIn } from '../growth.js';
 import { plan, planText, most, laterDate, TERMS, MIN, SAFE, monthly, fixedInterest, early, endOfFixed, guaranteed, saveMove } from '../saving.js';
@@ -22,11 +22,11 @@ export function Grow() {
   const s = S(), has = s.save.open || s.fixed.length > 0;
   if (s.street) return <Screen tab title="Grow"><Note icon="MapPin" title="Street mode is on">Your pots and savings are hidden, so that nobody can make you show them. They are safe.</Note><Btn onClick={() => go('street')}>See street mode</Btn></Screen>;
   const both = s.invest.log.length > 0, sum = potsTotal() + savedTotal() + (both ? investTotal() : 0), any = s.pots.length > 0 || has || both;
-  return <Screen tab title={both ? 'Saved and invested' : any ? "You've put aside" : 'Grow'}>{any && <div class="sum" style={{ '--n': Math.max(m(sum).length, 7) }}>{m(sum)}</div>}{both && <InvestCard />}
+  return <Screen tab title={both ? 'Saved and invested' : any ? "You've put aside" : 'Grow'}>{any && <div class="sum" style={{ '--n': Math.max(m(sum).length, 7) }}>{m(sum)}</div>}{both && <><InvestCard /><Rows><InvestorRow /></Rows></>}
     <Rounds items={[['Create a pot', 'Plus', () => go('pot-new'), true], ['Move money', 'ArrowLeftRight', () => go('move')], ['Savings account', 'PiggyBank', () => go('savings')], ['Fixed savings', 'Lock', () => go('fixed-new')]]} />
     <H2>Pots</H2>{s.pots.length ? <div class="tiles">{s.pots.map((p) => <Tile key={p.id} label={p.name} value={m(p.bal)} note={p.goal > 0 ? (p.bal >= p.goal ? 'Goal reached' : `Goal ${m(p.goal)}${p.by ? `, by ${shortDate(p.by)}` : ''}`) : undefined} pic={<Pic k={p.pic} />} onClick={() => go('pot', { id: p.id })}>{p.goal > 0 && <Bar part={p.bal / p.goal} label={`${Math.min(100, Math.floor((p.bal / p.goal) * 100))}% of the goal`} />}{(p.lock || p.friend?.st === 'in') && <span class="note">{[p.lock && 'Locked', p.friend?.st === 'in' && `With ${p.friend.name.split(' ')[0]}`].filter(Boolean).join('. ')}</span>}</Tile>)}</div> : <Empty text="Put money aside for something, without opening another account." />}
     <H2>Savings</H2><Rows>{s.save.open ? <Row icon="PiggyBank" name="Savings account" note={`${s.save.rate.toFixed(2)}% a year${earnedIn(12) ? `. Earned ${m(earnedIn(12))} in 12 months` : ''}`} right={m(s.save.bal)} onClick={() => go('savings')} /> : <Row icon="PiggyBank" name="Open a savings account" note={`${s.save.rate.toFixed(2)}% a year. No fee, no minimum`} onClick={() => go('savings')} />}{s.fixed.map((x) => <Row key={x.id} icon="Lock" name="Fixed savings" note={`${x.rate.toFixed(2)}% a year, until ${shortDate(x.end)}`} right={m(x.amt)} onClick={() => go('fixed', { id: x.id })} />)}</Rows>
-    <Rows>{!both && <Row icon="TrendingUp" name="Investments" note="Learn, practise, or start small" onClick={() => go('invest')} />}<Row icon="SlidersHorizontal" name="Easy access or fixed?" note="Compare them on one screen" onClick={() => go('save-compare')} /><Row icon="ShieldCheck" name="Is my money protected?" note="The European guarantee" onClick={() => go('protection')} /></Rows><p class="note">Interest is always shown before tax.</p></Screen>;
+    <Rows>{!both && <Row icon="TrendingUp" name="Investments" note="Learn, practise, or start small" onClick={() => go('invest')} />}{!both && <InvestorRow />}<Row icon="SlidersHorizontal" name="Easy access or fixed?" note="Compare them on one screen" onClick={() => go('save-compare')} /><Row icon="ShieldCheck" name="Is my money protected?" note="The European guarantee" onClick={() => go('protection')} /></Rows><p class="note">Interest is always shown before tax.</p></Screen>;
 }
 
 // ---------- Pots ----------

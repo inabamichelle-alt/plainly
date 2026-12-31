@@ -13,6 +13,16 @@ T('HOME-1 INVEST', 'investments on Home and in Grow', async (a) => { await a.see
 
 // Investor profile
 T('INVP-1 INVP-E12', 'what is asked, and the facts', async (a) => { await a.go('invest'); await a.tap('Find my investor profile'); await a.see('Ten questions', 'About 4 minutes', 'There are no wrong answers', "Your age isn't asked", 'Is this right?', '€2,940.00', '€1,650.90', '€18,600.00', '€4,749.24 left, at 5.4%', 'Then stop here'); await a.tap('Yes, start'); await a.see('Question 1 of 10', 'What is this money for?', 'stop here'); });
+T('INVP-1 FIND', 'the investor test is easy to find', async (a) => {
+  await a.tap('=Grow'); await a.tap('Take the investor test'); await a.see('What kind of investor are you?'); await a.tap('=Back'); await a.tap('=Home'); await a.tap('My account'); await a.tap('Your investor profile'); await a.see('Ten questions show how much risk'); await a.tap('Take the investor test'); await a.see('What kind of investor are you?');
+  await prof(a); await a.go('grow'); await a.see('Your investor profile: Balanced');
+});
+T('ASK-7 INVR BEST', 'which type of investment is best for me', async (a) => {
+  const q = async (t) => { await a.fill('Your question', t); await a.p.getByRole('button', { name: 'Send question' }).click(); await a.w(700); };
+  await a.go('ask'); for (const t of ['What type of investment would be better for me?', 'which fund suits me best', 'help me invest']) { await q(t); await a.see('That depends on you', 'Take the investor test'); await a.st(() => __plainly.act((s) => { s.chat = []; })); }
+  await q("What's my investment profile?"); await a.see("Let's find out", 'Start the test');
+  await prof(a); await a.go('ask'); await q('What type of investment is best for me?'); await a.see('Your profile is Balanced, so a mix fits you better', '10% in', '40% in', '50% in', 'It can lose money in a bad year', 'See what I suggest');
+});
 T('INVP-2 INVP-5 ASK-7', 'ten questions lead to Balanced', async (a) => { await a.go('profile-test'); await a.tap('Yes, start'); await answers(a, ...HERS.slice(0, 2)); await a.see('Question 3 of 10'); await answers(a, ...HERS.slice(2)); await a.see('In a bad year, €1,000 could become €820. Is that all right?'); await a.tap("Yes, that's all right"); await a.see('Your profile is Balanced', 'You accept ups and downs over several years', '€820.00', 'Three reasons', 'You could accept €800, and you would wait after a drop', 'This one decides', 'Money market 10%', 'Bonds 40%', 'Shares 50%'); const p = (await iv(a)).profile; a.is([p.r.attitude, p.r.ability, p.r.limit, p.n], [3, 4, 4, 3]); await a.go('ask'); await a.see('Your profile is Balanced', 'See my profile'); });
 T('INVP-3', 'a question explained', async (a) => { await a.go('profile-test'); await a.tap('Yes, start'); await a.tap('What does this mean?'); await a.see('If you only want to keep it safe, say so'); });
 T('INVP-4', 'change an earlier answer', async (a) => { await a.go('profile-test'); await a.tap('Yes, start'); await answers(a, ...HERS.slice(0, 4)); await a.p.getByRole('button', { name: 'Change the answer to: What is this money for?' }).click(); await a.see('Question 1 of 10'); await a.tap('=Later life'); await a.see('Question 5 of 10'); a.is((await iv(a)).test.a, { q1: 3, q2: 2, q3: 0, q4: 1 }); });
