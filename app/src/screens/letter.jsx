@@ -3,6 +3,7 @@ import { S, act, go, m, toast, useF, hid } from '../store.js';
 import { Screen, Card, Row, Rows, H2, Btn, LinkBtn, Note, Icon, Proto, Empty, cx } from '../ui.jsx';
 import { longDay, plural } from '../lib.js';
 import { LETTERS, letterOf } from '../letters.js';
+import { Aloud } from '../aloud.jsx';
 import { shareText } from '../share.jsx';
 
 // "Explain this letter" (LETT-1 to LETT-8): what a contract, bill or letter means, always next to the words it comes from
@@ -23,19 +24,18 @@ function Words({ l, c, fr }) {
   return <div class="orig"><LinkBtn icon="FileText" aria-expanded={o} onClick={() => set(!o)}>{o ? 'Hide the original words' : 'See the original words'}</LinkBtn>{o && <blockquote lang={fr ? 'fr' : 'en'}><strong>{c}. {q[0]}</strong><p>{q[1]}</p></blockquote>}</div>;
 }
 const Fold = ({ title, children }) => { const [o, set] = useState(false); return <div class="fold"><button type="button" class="row" aria-expanded={o} onClick={() => set(!o)}><span class="txt"><strong>{title}</strong></span><Icon n={o ? 'ChevronUp' : 'ChevronDown'} s={20} w={2.6} /></button>{o && <div class="in">{children}</div>}</div>; };
-const read = (t) => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en'; speechSynthesis.speak(u); } catch { toast("This browser can't read aloud."); } };
 
 export function Letter({ id, v }) {
   const s = S(), l = letterOf(id), f = useF({ q: null }), fr = v === 'fr', lost = v === 'gap' ? l.gap : [], has = (c) => !lost.includes(c), kept = (s.letters || []).find((x) => x.id === id), txt = (x) => (typeof x === 'function' ? x(s) : x);
   const watch = l.watch.filter((x) => has(x[2])), dates = (l.dates || []).filter((x) => has(x[2])), qa = l.qa.filter((x) => has(x[2])), q = f.q !== null && qa[f.q];
   const keep = (more = {}) => act(() => { s.letters = [{ id, v, remind: [], ...kept, ...more }, ...(s.letters || []).filter((x) => x.id !== id)]; });
   const remind = (d) => { const on = kept?.remind?.includes(d); keep({ remind: on ? kept.remind.filter((x) => x !== d) : [...(kept?.remind || []), d].sort() }); toast(on ? 'Reminder removed.' : `We remind you on ${longDay(d)}, and one week before.`); };
-  const all = [l.one, ...watch.map((x) => `${x[0]}. ${x[1]}`)].join(' ');
+  const all = [l.one, ...watch.map((x) => `${x[0]}. ${hid(x[1])}`)].join(' ');
   return <Screen title={l.name} sub={`${l.type} from ${l.from}, ${plural(l.pages, 'page')}.`}>
     {fr && <Note icon="Globe" title="The original is in French">We explain it in English. The original words stay in French, so you can compare.</Note>}
     {lost.length > 0 && <Note kind="warn" title={`Page 2 of ${l.pages} is missing`}><p>So we can't tell you how to change your mind, or what it costs to leave early.</p><Btn small kind="second" onClick={() => go('letter', { id })}>Add the missing page</Btn></Note>}
     <div class={'answer ' + (l.scam ? 'no' : 'yes')}><Icon n={l.scam ? 'ShieldAlert' : 'MessageSquare'} s={30} /><div><h2>{l.scam ? "Don't pay this" : 'In short'}</h2><p>{l.one}</p></div></div>
-    {'speechSynthesis' in window && <LinkBtn icon="Volume2" onClick={() => read(all)}>Read the explanation aloud</LinkBtn>}
+    <Aloud text={all} label="Read the explanation aloud" />
     {l.scam && <><Btn kind="danger" icon="Flag" onClick={() => go('report-scam', { about: 'A fake letter' })}>Report this letter</Btn></>}
     {l.cost && <section class="sec"><H2>What it costs</H2><Card>{l.cost.map(([k, a, n]) => <div class="costline" key={k}><div class="mini-line"><span>{k}</span><strong>{m(a)}</strong></div>{n && <span class="note">{hid(n)}</span>}</div>)}</Card></section>}
     <section class="sec"><H2>{l.scam ? 'How we can tell' : 'Watch out for'}</H2>{watch.map(([t, x, c]) => <Card key={t}><h3>{t}</h3><p>{hid(x)}</p><Words l={l} c={c} fr={fr} /></Card>)}</section>

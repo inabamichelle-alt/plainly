@@ -188,3 +188,6 @@ header .step{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:c
 .helper{background:var(--lilac);border-color:transparent;text-align:left;gap:6px;padding:16px 14px;justify-content:flex-start}.helper .disc{background:var(--petrol);color:#fff;margin-bottom:4px}.helper strong{font-size:calc(18px*var(--fs));line-height:1.25;overflow-wrap:break-word}.helper .note{color:var(--ink)}
 .photo.blur .doc p i{opacity:.35}
 .photo.paper{height:200px}.photo.paper .doc{width:148px;height:168px;border-radius:8px;padding:18px 16px;background:var(--ground)}.photo.paper .doc:before{display:none}.photo.paper .doc p i:first-child{width:55%;background:var(--coral);opacity:1}.photo.paper .doc p i:last-child{width:70%}
+
+.talking{position:sticky;top:8px;z-index:4;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px!important;border-radius:99px;background:var(--petrol);color:#fff;font-weight:700;text-decoration:none!important;box-shadow:0 0 0 5px var(--ground)}.talking .sq{width:15px;height:15px;border-radius:3px;background:#fff;flex:none}
+.bub .talking{box-shadow:none}

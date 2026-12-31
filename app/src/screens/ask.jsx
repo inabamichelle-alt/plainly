@@ -1,3 +1,4 @@
+import { Aloud } from '../aloud.jsx';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { S, root, act, go, toast, ask as dialog, useF, top } from '../store.js';
 import { Btn, LinkBtn, Icon, TopBar, Screen, Rows, Row, H2, Field, plain, pickOne } from '../ui.jsx';
@@ -21,7 +22,6 @@ export function Ask({ from = 'home', q, pushed }) {
   const send = (e) => { e.preventDefault(); const t = f.t.trim(); if (!t) return; if (t.length > 500) return toast('Please ask a shorter question, up to 500 characters.'); f.set({ t: '' }); say(t, from); input.current?.focus(); };
   const asked = new Set(chat.filter((m) => m.code).map((m) => m.code)), sug = suggestions(from).filter((c) => !asked.has(c));
   const menu = () => pickOne('Conversation', [['new', 'Start again', 'Keeps nothing on the screen'], ['del', 'Delete the conversation', 'It is removed from this browser']]).then((v) => v && dialog({ title: v === 'new' ? 'Start again?' : 'Delete the conversation?', ok: v === 'new' ? 'Start again' : 'Delete', cancel: 'Keep it' }).then((y) => y && act(() => { s.chat = []; s.misses = 0; toast('Done.'); })));
-  const read = (t) => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en'; speechSynthesis.speak(u); } catch { toast("This browser can't read aloud."); } };
   const Q = ({ c }) => <button class="chip" onClick={() => pickCode(c, from)}>{byCode[c].question.replace('[category]', 'groceries').replace('[shop]', 'Marché Vert')}</button>;
   return <div class="screen asks"><TopBar tab={!pushed} /><header><div class="h2"><h1 tabIndex={-1}>Ask Plainly</h1><LinkBtn icon="Ellipsis" onClick={menu}>Menu</LinkBtn></div><p class="note">Prototype with prepared answers, not a real AI</p></header>
     <div class="chat" role="log" aria-live="polite" aria-label="Conversation"><div class="bub">{hello}</div>
@@ -33,7 +33,7 @@ export function Ask({ from = 'home', q, pushed }) {
         {x.second && <div class="chips"><button class="chip" onClick={() => say(x.second, from)}>{x.second}</button></div>}{x.ask && <div class="chips"><button class="chip" onClick={() => say(x.ask, from)}>{x.ask}</button></div>}
         {isLast && x.related && !x.urgent && <div class="chips">{x.related.filter((c) => byCode[c]?.stage <= STAGE).slice(0, x.miss || x.later ? 3 : 2).map((c) => <Q c={c} key={c} />)}</div>}
         {x.misses >= 2 && isLast && <><Btn onClick={() => go('questions')}>See all questions by topic</Btn><Btn kind="second" onClick={() => go('help', { from })}>Get help another way</Btn></>}
-        {isLast && !x.miss && !x.kind && !x.options && !x.urgent && x.code && <div class="fb">{x.fb ? <span class="ok">{x.fb === 'y' ? 'Thank you.' : 'Sorry about that. Try another question, or another way to get help.'}</span> : <><span>Did this help?</span><button onClick={() => act(() => { x.fb = 'y'; })}>Yes</button><button onClick={() => act(() => { x.fb = 'n'; x.misses = 2; })}>No</button></>}{'speechSynthesis' in window && <button onClick={() => read(x.text)}>Read aloud</button>}</div>}
+        {isLast && !x.miss && !x.kind && !x.options && !x.urgent && x.code && <div class="fb">{x.fb ? <span class="ok">{x.fb === 'y' ? 'Thank you.' : 'Sorry about that. Try another question, or another way to get help.'}</span> : <><span>Did this help?</span><button onClick={() => act(() => { x.fb = 'y'; })}>Yes</button><button onClick={() => act(() => { x.fb = 'n'; x.misses = 2; })}>No</button></>}<Aloud chat text={x.text} /></div>}
       </div>; })}
       {last?.me && <div class="bub" aria-hidden="true">…</div>}<div ref={end} /></div>
     {!chat.length && <div class="chips">{sug.map((c) => <Q c={c} key={c} />)}</div>}
